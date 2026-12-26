@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="올인원 허브">
+<meta name="format-detection" content="telephone=no">
+<title>아이패드 미니 올인원 허브</title>
+<style>
+/* =====================================================================
+   아이패드 미니 1세대 (iOS 8.4.1 Safari) 호환 단일 파일 웹앱
+   - 외부 CDN·폰트·라이브러리 0 (이 파일 하나로 자체완결)
+   - CSS: var() · display:grid · gap · env() · position:sticky ·
+          backdrop-filter 미사용. flexbox 는 -webkit- 접두사 병기.
+   - JS : 순수 ES5 (var · function) 만 사용
+   ===================================================================== */
+*{ -webkit-box-sizing:border-box; box-sizing:border-box; }
+html,body{ margin:0; padding:0; }
+html{ height:100%; background:#000; -webkit-text-size-adjust:100%; }
+body{
+  height:100%; background:#000;
+  font-family:-apple-system, "Apple SD Gothic Neo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size:16px; line-height:1.45;
+  -webkit-tap-highlight-color:rgba(0,0,0,0);
+  word-break:break-word;
+  -webkit-user-select:none; user-select:none;
+}
+button{
+  font-family:inherit; font-size:inherit; color:inherit; cursor:pointer;
+  border:0; background:none; padding:0; margin:0;
+  -webkit-appearance:none; appearance:none;
+  -webkit-user-select:none; user-select:none;
+}
+input{
+  font-family:inherit; font-size:inherit; color:inherit;
+  -webkit-appearance:none; appearance:none; border-radius:0;
+  -webkit-user-select:text; user-select:text;
+}
+a{ text-decoration:none; color:inherit; }
+.off{ display:none !important; }
+
+/* ---------------------------------------------------------------- 테마 4종 */
+body.th-amber{ background:#000; color:#C99A55; }
+body.th-amber .tMain{ color:#FFB93E; }
+body.th-amber .tSub{ color:#C99A55; }
+body.th-amber .tMuted{ color:#7C6238; }
+body.th-amber .tAccent{ color:#FFA51F; }
+body.th-amber .tAccentBg{ background:#FFA51F; color:#1B1200; border-color:#FFA51F; }
+body.th-amber .tOn{ background:#FFA51F; color:#1B1200; border-color:#FFA51F; }
+body.th-amber .tSoftBg{ background:#221907; border-color:#3B2C12; }
+body.th-amber .tCard{ background:#14100A; border-color:#3B2C12; }
+body.th-amber .tFill{ background:#FFA51F; }
+body.th-amber .tBrd{ border-color:#3B2C12; }
+body.th-amber #flashPulse{ background:#FFA51F; }
+
+body.th-red{ background:#000; color:#CC6A61; }
+body.th-red .tMain{ color:#FF5B4D; }
+body.th-red .tSub{ color:#CC6A61; }
+body.th-red .tMuted{ color:#7D403B; }
+body.th-red .tAccent{ color:#E04336; }
+body.th-red .tAccentBg{ background:#E04336; color:#1F0605; border-color:#E04336; }
+body.th-red .tOn{ background:#E04336; color:#1F0605; border-color:#E04336; }
+body.th-red .tSoftBg{ background:#260C0A; border-color:#401513; }
+body.th-red .tCard{ background:#150808; border-color:#401513; }
+body.th-red .tFill{ background:#E04336; }
+body.th-red .tBrd{ border-color:#401513; }
+body.th-red #flashPulse{ background:#E04336; }
+
+body.th-green{ background:#000; color:#73B98A; }
+body.th-green .tMain{ color:#5CE08A; }
+body.th-green .tSub{ color:#73B98A; }
+body.th-green .tMuted{ color:#3E6B4E; }
+body.th-green .tAccent{ color:#35C262; }
+body.th-green .tAccentBg{ background:#35C262; color:#03180A; border-color:#35C262; }
+body.th-green .tOn{ background:#35C262; color:#03180A; border-color:#35C262; }
+body.th-green .tSoftBg{ background:#0E2416; border-color:#163D24; }
+body.th-green .tCard{ background:#07150C; border-color:#163D24; }
+body.th-green .tFill{ background:#35C262; }
+body.th-green .tBrd{ border-color:#163D24; }
+body.th-green #flashPulse{ background:#35C262; }
+
+body.th-white{ background:#000; color:#BDBDBD; }
+body.th-white .tMain{ color:#F2F2F2; }
+body.th-white .tSub{ color:#BDBDBD; }
+body.th-white .tMuted{ color:#777777; }
+body.th-white .tAccent{ color:#E6E6E6; }
+body.th-white .tAccentBg{ background:#E6E6E6; color:#111111; border-color:#E6E6E6; }
+body.th-white .tOn{ background:#E6E6E6; color:#111111; border-color:#E6E6E6; }
+body.th-white .tSoftBg{ background:#1E1E1E; border-color:#333333; }
+body.th-white .tCard{ background:#121212; border-color:#333333; }
+body.th-white .tFill{ background:#E6E6E6; }
+body.th-white .tBrd{ border-color:#333333; }
+body.th-white #flashPulse{ background:#E6E6E6; }
+
+/* ---------------------------------------------------------------- 앱 껍데기 */
+#app{
+  height:100%; position:relative;
+  display:-webkit-box; display:-webkit-flex; display:flex;
+  -webkit-box-orient:vertical; -webkit-flex-direction:column; flex-direction:column;
+}
+#nav{
+  -webkit-flex-shrink:0; flex-shrink:0;
+  background:#000; border-bottom:1px solid #1C1C1C;
+  padding:5px 5px 4px; z-index:20;
+}
+.navRow{ display:-webkit-box; display:-webkit-flex; display:flex; }
+.navBtn{
+  display:block; height:46px; line-height:44px; min-width:0;
+  -webkit-box-flex:1; -webkit-flex:1 1 0%; flex:1 1 0%;
+  margin:0 3px; padding:0 4px; border-radius:11px; border:1px solid;
+  font-size:15px; font-weight:800; text-align:center; white-space:nowrap;
+}
+.pane{
+  display:none; min-height:0;
+  -webkit-box-flex:1; -webkit-flex:1 1 auto; flex:1 1 auto;
+  overflow-y:auto; -webkit-overflow-scrolling:touch;
+}
+.pane.on{
+  display:-webkit-box; display:-webkit-flex; display:flex;
+  -webkit-box-orient:vertical; -webkit-flex-direction:column; flex-direction:column;
+}
+
+/* 공용 버튼 */
+.cbtn{
+  display:inline-block; height:44px; line-height:42px; padding:0 13px; margin:0 6px 6px 0;
+  border-radius:10px; border:1px solid; font-size:14px; font-weight:700;
+  text-align:center; white-space:nowrap; vertical-align:top;
+}
+.cbtn:active{ opacity:0.65; }
+.ctlGrp{ display:inline-block; vertical-align:top; }
+.ctlNowrap{ white-space:nowrap; }
+.ctlLabel{
+  display:inline-block; font-size:12px; font-weight:700; letter-spacing:0.04em;
+  line-height:44px; vertical-align:top; margin:0 4px 6px 0;
+}
+
+/* ---------------------------------------------------------------- 🌙 시계 탭 */
+.clockArea{
+  -webkit-box-flex:1; -webkit-flex:1 1 auto; flex:1 1 auto;
+  min-height:150px; overflow:hidden;
+  display:-webkit-box; display:-webkit-flex; display:flex;
+  -webkit-box-align:center; -webkit-align-items:center; align-items:center;
+  -webkit-box-pack:center; -webkit-justify-content:center; justify-content:center;
+  padding:6px 10px 0;
+}
+.clockShift{
+  display:inline-block; text-align:center; max-width:100%;
+  -webkit-transition:-webkit-transform 4s ease-in-out;
+  transition:-webkit-transform 4s ease-in-out, transform 4s ease-in-out;
+}
+.clockAmpm{ font-size:18px; font-weight:800; letter-spacing:0.08em; margin-bottom:2px; }
+.clockRow{ display:block; white-space:nowrap; }
+.clockHM{
+  font-family:"Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight:200; font-size:88px; line-height:1.02; letter-spacing:-2px;
+}
+.clockSec{
+  font-family:"Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight:200; font-size:30px; letter-spacing:0; margin-left:5px;
+}
+.clockDate{ margin-top:6px; font-size:16px; font-weight:700; letter-spacing:0.03em; }
+
+.ddayStrip{ -webkit-flex-shrink:0; flex-shrink:0; padding:6px 8px 0; text-align:center; }
+.ddChip{
+  display:inline-block; min-height:44px; padding:7px 13px; margin:0 4px 6px;
+  border-radius:22px; border:1px solid; font-size:14px; line-height:1.3;
+  vertical-align:top; text-align:left; max-width:100%;
+}
+.ddChip:active{ opacity:0.65; }
+.ddChip b{ font-weight:700; }
+.ddChip em{ font-style:normal; font-weight:800; margin-left:7px; }
+
+.ctlBar{
+  -webkit-flex-shrink:0; flex-shrink:0;
+  background:#050505; border-top:1px solid #1A1A1A;
+  padding:8px 6px 2px; text-align:center;
+}
+.ctlRow{ text-align:center; }
+
+@media (min-width:600px){
+  .clockHM{ font-size:168px; letter-spacing:-4px; }
+  .clockSec{ font-size:50px; margin-left:8px; }
+  .clockDate{ font-size:20px; margin-top:10px; }
+  .clockAmpm{ font-size:24px; }
+}
+@media (min-width:900px){
+  .clockHM{ font-size:224px; letter-spacing:-6px; }
+  .clockSec{ font-size:64px; margin-left:10px; }
+  .clockDate{ font-size:23px; margin-top:12px; }
+  .clockAmpm{ font-size:26px; }
+}
+
+/* ---------------------------------------------------------------- ⏱ 타이머 탭 */
+.timerTop{ -webkit-flex-shrink:0; flex-shrink:0; padding:10px 6px 0; text-align:center; }
+.pbtn{
+  display:inline-block; height:46px; line-height:44px; padding:0 16px; margin:0 4px 6px;
+  border-radius:12px; border:1px solid; font-size:15px; font-weight:800;
+  text-align:center; white-space:nowrap; vertical-align:top;
+}
+.pbtn:active{ opacity:0.65; }
+.timerArea{
+  -webkit-box-flex:1; -webkit-flex:1 1 auto; flex:1 1 auto; min-height:0;
+  display:-webkit-box; display:-webkit-flex; display:flex;
+  -webkit-box-orient:vertical; -webkit-flex-direction:column; flex-direction:column;
+  -webkit-box-align:center; -webkit-align-items:center; align-items:center;
+  -webkit-box-pack:center; -webkit-justify-content:center; justify-content:center;
+  padding:4px 14px; overflow:hidden;
+}
+.timerLabel{ font-size:16px; font-weight:800; letter-spacing:0.05em; text-align:center; }
+.timerDisp{
+  font-family:"Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight:200; font-size:84px; line-height:1.05; letter-spacing:-2px;
+  margin-top:4px; text-align:center; white-space:nowrap;
+}
+.barWrap{
+  width:88%; max-width:660px; height:16px; margin-top:16px;
+  border-radius:8px; border:1px solid; overflow:hidden;
+}
+.timerBar{
+  width:0%; height:100%; border-radius:6px;
+  -webkit-transition:width 0.3s linear; transition:width 0.3s linear;
+}
+.timerBtns{ margin-top:18px; text-align:center; }
+.bbtn{
+  display:inline-block; min-width:104px; height:56px; line-height:54px; padding:0 18px;
+  margin:0 5px 8px; border-radius:14px; border:1px solid;
+  font-size:17px; font-weight:800; text-align:center; white-space:nowrap; vertical-align:top;
+}
+.bbtn:active{ opacity:0.65; }
+.bbtn[disabled], .bbtn:disabled{ opacity:0.4; }
+.timerFoot{
+  -webkit-flex-shrink:0; flex-shrink:0;
+  padding:8px 8px 8px; text-align:center;
+  border-top:1px solid #1A1A1A; background:#050505;
+}
+.minInput{
+  display:inline-block; width:86px; height:44px; line-height:42px; padding:0 6px; margin:0 6px 6px 0;
+  border-radius:10px; border:1px solid; text-align:center; font-size:18px; font-weight:800;
+  vertical-align:top; outline:none;
+}
+.focusCount{ margin-top:2px; font-size:14px; font-weight:700; }
+
+@media (min-width:600px){
+  .timerDisp{ font-size:150px; letter-spacing:-4px; }
+  .timerLabel{ font-size:19px; }
+  .pbtn{ height:50px; line-height:48px; font-size:16px; padding:0 20px; }
+  .bbtn{ height:60px; line-height:58px; font-size:19px; min-width:126px; }
+}
+@media (min-width:900px){
+  .timerDisp{ font-size:196px; letter-spacing:-5px; }
+}
+
+/* ---------------------------------------------------------------- 🔗 도구 탭 */
+#pane-tools.on{ display:block; }
+.toolsWrap{ max-width:880px; margin:0 auto; padding:14px 14px 36px; }
+.secTitle{ font-size:13px; font-weight:800; letter-spacing:0.05em; margin:6px 4px 8px; }
+.cardGrid{
+  display:-webkit-box; display:-webkit-flex; display:flex;
+  -webkit-flex-wrap:wrap; flex-wrap:wrap;
+  -webkit-align-content:flex-start; align-content:flex-start;
+  margin:0 -4px;
+}
+.cell{
+  display:block; width:50%; min-width:0;
+  -webkit-box-sizing:border-box; box-sizing:border-box;
+  padding:0 4px 9px;
+}
+.card{
+  position:relative; display:-webkit-box; display:-webkit-flex; display:flex;
+  -webkit-box-align:center; -webkit-align-items:center; align-items:center;
+  width:100%; min-height:92px; padding:12px 12px 12px 14px;
+  border-radius:14px; border:1px solid;
+}
+.card:active{ opacity:0.65; }
+.cardLink{
+  display:-webkit-box; display:-webkit-flex; display:flex;
+  -webkit-box-align:center; -webkit-align-items:center; align-items:center;
+  -webkit-box-flex:1; -webkit-flex:1 1 auto; flex:1 1 auto; min-width:0;
+  padding-right:42px;
+}
+.cardIcon{
+  font-size:34px; line-height:1; margin-right:12px;
+  -webkit-flex-shrink:0; flex-shrink:0;
+}
+.cardBody{
+  display:block; min-width:0;
+  -webkit-box-flex:1; -webkit-flex:1 1 auto; flex:1 1 auto;
+}
+.cardTitle{ display:block; font-size:20px; font-weight:800; line-height:1.25; }
+.cardSub{ display:block; font-size:13px; margin-top:3px; line-height:1.35; }
+.cardArrow{
+  font-size:28px; line-height:1; margin-left:8px;
+  -webkit-flex-shrink:0; flex-shrink:0;
+}
+.delBtn{
+  position:absolute; top:0; right:0; width:46px; height:46px;
+  line-height:46px; text-align:center; font-size:16px; font-weight:800; border-radius:0 14px 0 12px;
+}
+.delBtn:active{ opacity:0.55; }
+.addBox, .memoBox{ margin-top:14px; padding:12px 14px 12px; border-radius:14px; border:1px solid; }
+.addBox .secTitle, .memoBox .secTitle{ margin:0 2px 8px; }
+.fld{
+  display:block; width:100%; height:46px; line-height:44px;
+  padding:0 12px; margin:0 0 8px;
+  border:1px solid #2B2B2B; border-radius:10px; background:#0A0A0A;
+  font-size:16px; outline:none;
+}
+.fld::-webkit-input-placeholder{ color:#6B6B6B; }
+.fld:focus{ border-color:#6E6E6E; }
+.fldRow{ display:-webkit-box; display:-webkit-flex; display:flex; }
+.fldRow .fld{ -webkit-box-flex:1; -webkit-flex:1 1 auto; flex:1 1 auto; min-width:0; margin:0 6px 8px 0; }
+.fldRow .cbtn{ -webkit-flex-shrink:0; flex-shrink:0; margin:0 0 8px; }
+.hint{ font-size:12.5px; line-height:1.5; margin:-2px 2px 0; }
+@media (max-width:560px){
+  .cell{ width:100%; }
+}
+
+/* ---------------------------------------------------------------- D-Day 관리 모달 */
+.modal{
+  position:fixed; top:0; left:0; right:0; bottom:0; z-index:110;
+  background:rgba(0,0,0,0.88);
+  overflow-y:auto; -webkit-overflow-scrolling:touch;
+  padding:16px 10px 44px;
+}
+.modalBox{ max-width:560px; margin:0 auto; padding:14px 14px 16px; border-radius:16px; border:1px solid; }
+.modalHead{
+  display:-webkit-box; display:-webkit-flex; display:flex;
+  -webkit-box-align:center; -webkit-align-items:center; align-items:center;
+  -webkit-box-pack:justify; -webkit-justify-content:space-between; justify-content:space-between;
+  margin-bottom:6px;
+}
+.modalTitle{ font-size:21px; font-weight:800; }
+.modalHead .cbtn{ margin:0; }
+.ddRow{
+  display:-webkit-box; display:-webkit-flex; display:flex;
+  -webkit-box-align:center; -webkit-align-items:center; align-items:center;
+  padding:10px 10px 10px 12px; margin-top:8px; border-radius:12px; border:1px solid;
+}
+.ddInfo{ -webkit-box-flex:1; -webkit-flex:1 1 auto; flex:1 1 auto; min-width:0; }
+.ddName{ font-size:16.5px; font-weight:800; line-height:1.3; }
+.ddMeta{ font-size:12.5px; margin-top:2px; }
+.ddActs{ -webkit-flex-shrink:0; flex-shrink:0; white-space:nowrap; margin-left:6px; }
+.ddActs .cbtn{ margin:0 0 0 5px; padding:0 11px; }
+.ddDel{ color:#E0564B; }
+.ddEmpty{ padding:18px 6px 6px; font-size:14px; text-align:center; }
+.ddForm{ margin-top:16px; padding-top:14px; border-top:1px solid #2A2A2A; }
+.ddForm .fld{ color:inherit; }
+.ddFormBtns{ margin-top:2px; }
+
+/* ---------------------------------------------------------------- 어둡게 · 플래시 · 토스트 */
+#dim{
+  position:fixed; top:0; left:0; right:0; bottom:0; z-index:200;
+  background:#000; opacity:0; pointer-events:none;
+  -webkit-transition:opacity 0.3s linear; transition:opacity 0.3s linear;
+}
+#flash{
+  position:fixed; top:0; left:0; right:0; bottom:0; z-index:300;
+  display:none; background:#000; text-align:center; overflow:hidden;
+}
+#flash.on{
+  display:-webkit-box; display:-webkit-flex; display:flex;
+  -webkit-box-align:center; -webkit-align-items:center; align-items:center;
+  -webkit-box-pack:center; -webkit-justify-content:center; justify-content:center;
+}
+#flashPulse{
+  position:absolute; top:0; left:0; right:0; bottom:0; opacity:0;
+  -webkit-animation:flashPulse 0.9s linear infinite;
+  animation:flashPulse 0.9s linear infinite;
+}
+@-webkit-keyframes flashPulse{ 0%{ opacity:0.06; } 50%{ opacity:0.6; } 100%{ opacity:0.06; } }
+@keyframes flashPulse{ 0%{ opacity:0.06; } 50%{ opacity:0.6; } 100%{ opacity:0.06; } }
+.flashInner{ position:relative; z-index:2; padding:20px; max-width:100%; }
+.flashTitle{ font-size:46px; font-weight:900; color:#FFFFFF; line-height:1.2; }
+.flashMsg{ font-size:20px; font-weight:700; color:#FFFFFF; margin-top:12px; line-height:1.4; }
+.flashHint{ font-size:14px; color:#BDBDBD; margin-top:22px; }
+@media (max-width:560px){
+  .flashTitle{ font-size:34px; }
+  .flashMsg{ font-size:17px; }
+}
+#toast{
+  position:fixed; left:50%; bottom:26px; z-index:320; max-width:88%;
+  padding:11px 18px; border-radius:22px;
+  background:rgba(48,48,48,0.96); color:#FFFFFF; font-size:14.5px; font-weight:700;
+  text-align:center; line-height:1.4; pointer-events:none;
+  opacity:0;
+  -webkit-transform:translate(-50%, 10px); transform:translate(-50%, 10px);
+  -webkit-transition:opacity 0.2s linear, -webkit-transform 0.2s linear;
+  transition:opacity 0.2s linear, -webkit-transform 0.2s linear, transform 0.2s linear;
+}
+#toast.on{
+  opacity:1;
+  -webkit-transform:translate(-50%, 0); transform:translate(-50%, 0);
+}
+</style>
+</head>
+<body class="th-amber">
+<div id="app">
+
+  <!-- ============================== 상단 탭 ============================== -->
+  <header id="nav">
+    <div class="navRow">
+      <button type="button" id="tab-clock" class="navBtn tOn">🌙 시계</button>
+      <button type="button" id="tab-timer" class="navBtn tSoftBg tSub">⏱ 타이머</button>
+      <button type="button" id="tab-tools" class="navBtn tSoftBg tSub">🔗 도구</button>
+    </div>
+  </header>
+
+  <!-- ============================== 🌙 시계 ============================== -->
+  <section id="pane-clock" class="pane on">
+    <div class="clockArea">
+      <div id="clockShift" class="clockShift">
+        <div id="clockAmpm" class="tSub clockAmpm off">오후</div>
+        <div class="clockRow">
+          <span id="clockHM" class="tMain clockHM">--:--</span><span id="clockSec" class="tMain clockSec">00</span>
+        </div>
+        <div id="clockDate" class="tSub clockDate">2026년 12월 26일 토요일</div>
+      </div>
+    </div>
+
+    <div id="ddayStrip" class="ddayStrip"></div>
+
+    <div class="ctlBar">
+      <div class="ctlRow">
+        <button type="button" id="btnFmt" class="cbtn tSoftBg tSub">24시간제</button>
+        <button type="button" id="btnSec" class="cbtn tOn">초 표시 켬</button>
+        <button type="button" id="btnBurn" class="cbtn tOn">번인 방지 켬</button>
+        <button type="button" id="btnDday" class="cbtn tSoftBg tSub">D-Day 편집</button>
+      </div>
+      <div class="ctlRow">
+        <span class="ctlGrp ctlNowrap">
+          <span class="ctlLabel tMuted">테마</span>
+          <button type="button" class="cbtn tOn thBtn" data-theme="amber">앰버</button>
+          <button type="button" class="cbtn tSoftBg tSub thBtn" data-theme="red">레드</button>
+          <button type="button" class="cbtn tSoftBg tSub thBtn" data-theme="green">그린</button>
+          <button type="button" class="cbtn tSoftBg tSub thBtn" data-theme="white">화이트</button>
+        </span>
+        <span class="ctlGrp ctlNowrap">
+          <span class="ctlLabel tMuted">어둡게</span>
+          <button type="button" class="cbtn tOn dimBtn" data-dim="0">0%</button>
+          <button type="button" class="cbtn tSoftBg tSub dimBtn" data-dim="0.25">25%</button>
+          <button type="button" class="cbtn tSoftBg tSub dimBtn" data-dim="0.5">50%</button>
+          <button type="button" class="cbtn tSoftBg tSub dimBtn" data-dim="0.7">70%</button>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== ⏱ 타이머 ============================== -->
+  <section id="pane-timer" class="pane">
+    <div class="timerTop">
+      <button type="button" class="pbtn tOn presetBtn" data-key="p25" data-min="25" data-type="focus" data-label="25분 집중">25분 집중</button>
+      <button type="button" class="pbtn tSoftBg tSub presetBtn" data-key="p50" data-min="50" data-type="focus" data-label="50분 딥워크">50분 딥워크</button>
+      <button type="button" class="pbtn tSoftBg tSub presetBtn" data-key="p10" data-min="10" data-type="break" data-label="10분 휴식">10분 휴식</button>
+      <button type="button" class="pbtn tSoftBg tSub presetBtn" data-key="p5" data-min="5" data-type="break" data-label="5분 휴식">5분 휴식</button>
+    </div>
+
+    <div class="timerArea">
+      <div id="timerLabel" class="tSub timerLabel">25분 집중</div>
+      <div id="timerDisp" class="tMain timerDisp">25:00</div>
+      <div class="barWrap tSoftBg"><div id="timerBar" class="tFill timerBar"></div></div>
+      <div class="timerBtns">
+        <button type="button" id="btnStart" class="bbtn tAccentBg">▶ 시작</button>
+        <button type="button" id="btnPause" class="bbtn tSoftBg tSub" disabled>⏸ 일시정지</button>
+        <button type="button" id="btnReset" class="bbtn tSoftBg tSub">↺ 초기화</button>
+      </div>
+    </div>
+
+    <div class="timerFoot">
+      <div class="customRow">
+        <span class="ctlLabel tMuted">직접 입력</span>
+        <input id="customMin" class="minInput tSoftBg tMain" type="number" min="1" max="180" inputmode="numeric" pattern="[0-9]*" placeholder="분">
+        <span class="ctlLabel tMuted">분</span>
+        <button type="button" id="btnCustom" class="cbtn tSoftBg tSub">설정</button>
+      </div>
+      <div id="focusCount" class="tSub focusCount">🔥 오늘 완료한 집중 세션 0회</div>
+    </div>
+  </section>
+
+  <!-- ============================== 🔗 도구 ============================== -->
+  <section id="pane-tools" class="pane">
+    <div class="toolsWrap">
+      <div class="secTitle tSub">바로가기</div>
+      <div class="cardGrid">
+        <a class="cell" href="https://pjh1769.github.io/ebook-library-reader/">
+          <span class="card tCard">
+            <span class="cardIcon">📚</span>
+            <span class="cardBody">
+              <span class="cardTitle tMain">eBook 서재</span>
+              <span class="cardSub tMuted">아이패드 미니 eBook 리더</span>
+            </span>
+            <span class="cardArrow tMuted">›</span>
+          </span>
+        </a>
+        <a class="cell" href="https://pjh1769.github.io/shared-memo/">
+          <span class="card tCard">
+            <span class="cardIcon">📝</span>
+            <span class="cardBody">
+              <span class="cardTitle tMain">공유 메모장</span>
+              <span class="cardSub tMuted">짧은 주소 is.gd/yHnzPA</span>
+            </span>
+            <span class="cardArrow tMuted">›</span>
+          </span>
+        </a>
+      </div>
+
+      <div id="customCards" class="cardGrid"></div>
+
+      <div class="addBox tCard">
+        <div class="secTitle tSub">➕ 나만의 바로가기 추가</div>
+        <input id="scName" class="fld tMain" type="text" placeholder="이름 (예: 투자 대시보드)" maxlength="40">
+        <div class="fldRow">
+          <input id="scUrl" class="fld tMain" type="url" placeholder="https://..." maxlength="500">
+          <button type="button" id="scAdd" class="cbtn tAccentBg">추가</button>
+        </div>
+      </div>
+
+      <div class="memoBox tCard">
+        <div class="secTitle tSub">📝 로컬 한 줄 메모</div>
+        <input id="memoInput" class="fld tMain" type="text" placeholder="이 기기에만 저장되는 한 줄 메모" maxlength="200">
+        <div class="hint"><span id="memoState" class="tMuted">자동 저장</span><span class="tMuted"> · 기기 간 공유는 공유 메모장 이용</span></div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /#app -->
+
+<!-- ============================== D-Day 관리 모달 ============================== -->
+<div id="ddayModal" class="modal off">
+  <div class="modalBox tCard">
+    <div class="modalHead">
+      <span class="modalTitle tMain">🌙 D-Day 관리</span>
+      <button type="button" id="ddayClose" class="cbtn tSoftBg tSub">닫기</button>
+    </div>
+    <div id="ddayList"></div>
+    <div class="ddForm">
+      <div id="ddFormTitle" class="secTitle tSub">새 D-Day 추가</div>
+      <input id="ddName" class="fld tMain" type="text" placeholder="이름 (예: 연말정산 마감)" maxlength="30">
+      <input id="ddDate" class="fld tMain" type="date">
+      <div class="ddFormBtns">
+        <button type="button" id="ddSave" class="cbtn tAccentBg">추가</button>
+        <button type="button" id="ddCancel" class="cbtn tSoftBg tSub off">취소</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================== 오버레이들 ============================== -->
+<div id="dim"></div>
+
+<div id="flash">
+  <div id="flashPulse"></div>
+  <div class="flashInner">
+    <div id="flashTitle" class="flashTitle">⏱ 시간 종료</div>
+    <div id="flashMsg" class="flashMsg"></div>
+    <div class="flashHint">화면을 누르면 닫힙니다</div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<noscript>
+  <div style="color:#FFB93E; padding:24px; text-align:center; font-size:16px;">이 허브는 자바스크립트가 필요해요. 사파리 설정에서 JavaScript를 켜 주세요.</div>
+</noscript>
+
+<script>
+/* =====================================================================
+   아이패드 미니 올인원 허브 — 클라이언트 (100% ES5: var · function 만 사용)
+   iOS 8.4.1 Safari 호환을 위해 화살표 함수·let/const·Promise·fetch·
+   템플릿 리터럴·class·Object.assign·Array.includes 등 ES6 이상을 쓰지 않는다.
+   저장은 localStorage 만 사용하며, 저장이 막힌 환경(사생활 보호 모드 등)에서는
+   메모리 저장으로 조용히 대체한다.
+   ===================================================================== */
+(function () {
+  'use strict';
+
+  var LS_TAB = 'ipadhub.v1.tab';
+  var LS_THEME = 'ipadhub.v1.theme';
+  var LS_CLOCK = 'ipadhub.v1.clock';
+  var LS_DDAYS = 'ipadhub.v1.ddays';
+  var LS_TIMER = 'ipadhub.v1.timer';
+  var LS_FOCUS = 'ipadhub.v1.focus';
+  var LS_SHORTCUTS = 'ipadhub.v1.shortcuts';
+  var LS_MEMO = 'ipadhub.v1.memo';
+
+  var THEMES = ['amber', 'red', 'green', 'white'];
+  var DIMS = [0, 0.25, 0.5, 0.7];
+  var WEEK = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
+  /* 번인 방지: 5분마다 옮겨 가는 위치(px). 화면 안쪽을 작게 돈다. */
+  var BURN_OFFSETS = [[0, 0], [7, 4], [-7, 5], [6, -5], [-6, -4], [0, 5], [7, -3], [-8, 1]];
+  var MAX_CUSTOM_MIN = 180;
+  var FLASH_MS = 8000;
+  var TOAST_MS = 2600;
+
+  /* ------------------------------------------------------------ 기본 도우미 */
+  var MEM = {};
+
+  function byId(id) { return document.getElementById(id); }
+  function on(el, ev, fn, cap) { if (el && el.addEventListener) el.addEventListener(ev, fn, !!cap); }
+  function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+  function trim(s) { return String(s == null ? '' : s).replace(/^\s+|\s+$/g, ''); }
+  function hasClass(el, c) { return (' ' + el.className + ' ').indexOf(' ' + c + ' ') >= 0; }
+  function isArray(v) { return Object.prototype.toString.call(v) === '[object Array]'; }
+
+  function lsGet(k) {
+    try {
+      var v = window.localStorage.getItem(k);
+      if (v !== null) return v;
+    } catch (e) {}
+    return MEM.hasOwnProperty(k) ? MEM[k] : null;
+  }
+  function lsSet(k, v) {
+    MEM[k] = v;
+    try { window.localStorage.setItem(k, v); } catch (e) {}
+  }
+  function parseJson(s, fb) {
+    if (!s) return fb;
+    try { var v = JSON.parse(s); return v == null ? fb : v; } catch (e) { return fb; }
+  }
+  function todayStr() {
+    var d = new Date();
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+
+  /* ------------------------------------------------------------ 상태 */
+  var clk = { h24: true, sec: true, dim: 0, burn: true };
+  var theme = 'amber';
+  var tab = 'clock';
+  var ddays = [];          /* [{ id, name, date:'YYYY-MM-DD' }] */
+  var editingDd = null;    /* 수정 중인 D-Day id */
+  var shortcuts = [];      /* [{ id, name, url }] */
+  var timer = {
+    total: 1500, remaining: 1500, running: false, endAt: 0,
+    type: 'focus', label: '25분 집중', preset: 'p25', done: false
+  };
+  var focus = { date: todayStr(), count: 0 };
+  var audioCtx = null;
+  var audioUnlocked = false;
+  var lastClockKey = '';
+  var lastDdayDay = '';
+  var lastBurnSlot = -1;
+  var flashTimer = null;
+  var toastTimer = null;
+  var memoTimer = null;
+
+  /* ============================================================ 탭 */
+  function showTab(name) {
+    if (name !== 'clock' && name !== 'timer' && name !== 'tools') name = 'clock';
+    tab = name;
+    lsSet(LS_TAB, name);
+    var names = ['clock', 'timer', 'tools'];
+    for (var i = 0; i < names.length; i++) {
+      var p = byId('pane-' + names[i]);
+      var b = byId('tab-' + names[i]);
+      if (names[i] === name) {
+        p.className = 'pane on';
+        b.className = 'navBtn tOn';
+      } else {
+        p.className = 'pane';
+        b.className = 'navBtn tSoftBg tSub';
+      }
+    }
+  }
+
+  /* ============================================================ 🌙 시계 */
+  function loadClock() {
+    var o = parseJson(lsGet(LS_CLOCK), null);
+    if (o && typeof o === 'object') {
+      if (typeof o.h24 === 'boolean') clk.h24 = o.h24;
+      if (typeof o.sec === 'boolean') clk.sec = o.sec;
+      if (typeof o.dim === 'number') {
+        for (var i = 0; i < DIMS.length; i++) {
+          if (Math.abs(DIMS[i] - o.dim) < 0.001) clk.dim = DIMS[i];
+        }
+      }
+      if (typeof o.burn === 'boolean') clk.burn = o.burn;
+    }
+    var t = lsGet(LS_THEME);
+    if (t === 'amber' || t === 'red' || t === 'green' || t === 'white') theme = t;
+    var tb = lsGet(LS_TAB);
+    if (tb === 'clock' || tb === 'timer' || tb === 'tools') tab = tb;
+  }
+  function saveClock() {
+    lsSet(LS_CLOCK, JSON.stringify({ h24: clk.h24, sec: clk.sec, dim: clk.dim, burn: clk.burn }));
+  }
+
+  function applyTheme(name) {
+    if (THEMES.indexOf(name) < 0) name = 'amber';
+    theme = name;
+    document.body.className = 'th-' + name;
+    lsSet(LS_THEME, name);
+    var bts = document.querySelectorAll('.thBtn');
+    for (var i = 0; i < bts.length; i++) {
+      bts[i].className = (bts[i].getAttribute('data-theme') === name) ? 'cbtn tOn thBtn' : 'cbtn tSoftBg tSub thBtn';
+    }
+  }
+
+  function applyDim() {
+    var el = byId('dim');
+    el.style.opacity = String(clk.dim);
+    var bs = document.querySelectorAll('.dimBtn');
+    for (var i = 0; i < bs.length; i++) {
+      var v = parseFloat(bs[i].getAttribute('data-dim'));
+      bs[i].className = (Math.abs(v - clk.dim) < 0.001) ? 'cbtn tOn dimBtn' : 'cbtn tSoftBg tSub dimBtn';
+    }
+  }
+
+  function renderClockButtons() {
+    byId('btnFmt').textContent = clk.h24 ? '24시간제' : '12시간제';
+    byId('btnFmt').className = 'cbtn tSoftBg tSub';
+    byId('btnSec').textContent = clk.sec ? '초 표시 켬' : '초 표시 끔';
+    byId('btnSec').className = clk.sec ? 'cbtn tOn' : 'cbtn tSoftBg tSub';
+    byId('btnBurn').textContent = clk.burn ? '번인 방지 켬' : '번인 방지 끔';
+    byId('btnBurn').className = clk.burn ? 'cbtn tOn' : 'cbtn tSoftBg tSub';
+    byId('btnDday').className = 'cbtn tSoftBg tSub';
+    byId('clockSec').className = clk.sec ? 'tMain clockSec' : 'tMain clockSec off';
+  }
+
+  function applyBurn(ms) {
+    var el = byId('clockShift');
+    if (!clk.burn) {
+      if (lastBurnSlot !== -2) {
+        lastBurnSlot = -2;
+        el.style.webkitTransform = 'translate(0px,0px)';
+        el.style.transform = 'translate(0px,0px)';
+      }
+      return;
+    }
+    var slot = Math.floor(ms / 300000) % BURN_OFFSETS.length;
+    if (slot !== lastBurnSlot) {
+      lastBurnSlot = slot;
+      var o = BURN_OFFSETS[slot];
+      el.style.webkitTransform = 'translate(' + o[0] + 'px,' + o[1] + 'px)';
+      el.style.transform = 'translate(' + o[0] + 'px,' + o[1] + 'px)';
+    }
+  }
+
+  function renderClock(now) {
+    var key = now.getFullYear() + '-' + now.getMonth() + '-' + now.getDate() + ' ' +
+      now.getHours() + ':' + now.getMinutes() + ':' + now.getSeconds();
+    if (key === lastClockKey) return;
+    lastClockKey = key;
+
+    var hh = now.getHours(), mm = now.getMinutes(), ss = now.getSeconds();
+    var hm;
+    if (clk.h24) {
+      hm = pad2(hh) + ':' + pad2(mm);
+      byId('clockAmpm').className = 'tSub clockAmpm off';
+    } else {
+      var ap = hh < 12 ? '오전' : '오후';
+      var h12 = hh % 12;
+      if (h12 === 0) h12 = 12;
+      hm = h12 + ':' + pad2(mm);
+      var a = byId('clockAmpm');
+      a.textContent = ap;
+      a.className = 'tSub clockAmpm';
+    }
+    byId('clockHM').textContent = hm;
+    byId('clockSec').textContent = pad2(ss);
+    byId('clockDate').textContent = now.getFullYear() + '년 ' + (now.getMonth() + 1) + '월 ' +
+      now.getDate() + '일 ' + WEEK[now.getDay()];
+    applyBurn(now.getTime());
+
+    var dkey = now.getFullYear() + '-' + now.getMonth() + '-' + now.getDate();
+    if (dkey !== lastDdayDay) {
+      lastDdayDay = dkey;
+      renderDdays();
+      syncFocusDay();
+      if (!hasClass(byId('ddayModal'), 'off')) renderDdayList();
+    }
+  }
+
+  /* ============================================================ D-Day */
+  function defaultDdays() {
+    return [
+      { id: 'dd-yearend', name: '연말정산 마감', date: '2026-12-31' },
+      { id: 'dd-newyear', name: '2027 새해', date: '2027-01-01' }
+    ];
+  }
+  function saveDdays() { lsSet(LS_DDAYS, JSON.stringify(ddays)); }
+  function loadDdays() {
+    var arr = parseJson(lsGet(LS_DDAYS), null);
+    if (isArray(arr)) {
+      ddays = [];
+      for (var i = 0; i < arr.length; i++) {
+        var it = arr[i];
+        if (it && typeof it.name === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(it.date || '') && parseYmd(it.date)) {
+          ddays.push({ id: String(it.id || ('dd-' + i)), name: String(it.name), date: it.date });
+        }
+      }
+    } else {
+      ddays = defaultDdays();
+      saveDdays();
+    }
+  }
+  function parseYmd(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s == null ? '' : s));
+    if (!m) return null;
+    var y = parseInt(m[1], 10), mo = parseInt(m[2], 10), d = parseInt(m[3], 10);
+    var dt = new Date(y, mo - 1, d);
+    if (dt.getFullYear() !== y || dt.getMonth() !== mo - 1 || dt.getDate() !== d) return null;
+    return dt;
+  }
+  function diffDays(dateStr) {
+    var t = parseYmd(dateStr);
+    if (!t) return null;
+    var now = new Date();
+    var todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+    var targetMid = new Date(t.getFullYear(), t.getMonth(), t.getDate()).getTime();
+    return Math.round((targetMid - todayMid) / 86400000);
+  }
+  function ddLabel(diff) {
+    if (diff === null) return '';
+    if (diff > 0) return 'D-' + diff;
+    if (diff === 0) return 'D-DAY';
+    return 'D+' + (-diff);
+  }
+  function ddaySortKey(it) {
+    var d = diffDays(it.date);
+    if (d === null) return 999999;
+    return d >= 0 ? d : 1000000 + (-d);
+  }
+  function sortedDdays() {
+    var copy = ddays.slice(0);
+    copy.sort(function (a, b) { return ddaySortKey(a) - ddaySortKey(b); });
+    return copy;
+  }
+
+  function renderDdays() {
+    var strip = byId('ddayStrip');
+    while (strip.firstChild) strip.removeChild(strip.firstChild);
+    var list = sortedDdays();
+    if (!list.length) { strip.className = 'ddayStrip off'; return; }
+    strip.className = 'ddayStrip';
+    for (var i = 0; i < list.length; i++) {
+      var it = list[i];
+      var b = document.createElement('button');
+      b.setAttribute('type', 'button');
+      b.className = 'ddChip tCard';
+      b.setAttribute('data-id', it.id);
+      var nm = document.createElement('b');
+      nm.textContent = it.name;
+      var em = document.createElement('em');
+      em.className = 'tAccent';
+      em.textContent = ddLabel(diffDays(it.date));
+      b.appendChild(nm);
+      b.appendChild(em);
+      on(b, 'click', openDdayModal);
+      strip.appendChild(b);
+    }
+  }
+
+  function openDdayModal() {
+    byId('ddayModal').className = 'modal';
+    editingDd = null;
+    resetDdForm();
+    renderDdayList();
+  }
+  function closeDdayModal() { byId('ddayModal').className = 'modal off'; }
+  function resetDdForm() {
+    byId('ddName').value = '';
+    byId('ddDate').value = '';
+    byId('ddFormTitle').textContent = '새 D-Day 추가';
+    byId('ddSave').textContent = '추가';
+    byId('ddCancel').className = 'cbtn tSoftBg tSub off';
+  }
+  function findDday(id) {
+    for (var i = 0; i < ddays.length; i++) {
+      if (ddays[i].id === id) return ddays[i];
+    }
+    return null;
+  }
+
+  function renderDdayList() {
+    var box = byId('ddayList');
+    while (box.firstChild) box.removeChild(box.firstChild);
+    var list = sortedDdays();
+    if (!list.length) {
+      var e = document.createElement('div');
+      e.className = 'ddEmpty tMuted';
+      e.textContent = '저장된 D-Day가 없어요. 아래에서 추가해 보세요.';
+      box.appendChild(e);
+      return;
+    }
+    for (var i = 0; i < list.length; i++) {
+      (function (it) {
+        var diff = diffDays(it.date);
+        var row = document.createElement('div');
+        row.className = 'ddRow tSoftBg';
+        var info = document.createElement('div');
+        info.className = 'ddInfo';
+        var nm = document.createElement('div');
+        nm.className = 'ddName tMain';
+        nm.textContent = it.name;
+        var meta = document.createElement('div');
+        meta.className = 'ddMeta tMuted';
+        meta.textContent = it.date + ' · ' + ddLabel(diff);
+        info.appendChild(nm);
+        info.appendChild(meta);
+        var acts = document.createElement('div');
+        acts.className = 'ddActs';
+        var edit = document.createElement('button');
+        edit.setAttribute('type', 'button');
+        edit.className = 'cbtn tSoftBg tSub ddEdit';
+        edit.setAttribute('data-id', it.id);
+        edit.textContent = '수정';
+        on(edit, 'click', function () { startEditDday(it.id); });
+        var del = document.createElement('button');
+        del.setAttribute('type', 'button');
+        del.className = 'cbtn tSoftBg ddDel ddDelete';
+        del.setAttribute('data-id', it.id);
+        del.textContent = '삭제';
+        on(del, 'click', function () { removeDday(it.id); });
+        acts.appendChild(edit);
+        acts.appendChild(del);
+        row.appendChild(info);
+        row.appendChild(acts);
+        box.appendChild(row);
+      })(list[i]);
+    }
+  }
+
+  function startEditDday(id) {
+    var it = findDday(id);
+    if (!it) return;
+    editingDd = id;
+    byId('ddName').value = it.name;
+    byId('ddDate').value = it.date;
+    byId('ddFormTitle').textContent = 'D-Day 수정';
+    byId('ddSave').textContent = '수정 저장';
+    byId('ddCancel').className = 'cbtn tSoftBg tSub';
+  }
+  function cancelEditDday() {
+    editingDd = null;
+    resetDdForm();
+  }
+  function saveDdayForm() {
+    var name = trim(byId('ddName').value);
+    var date = trim(byId('ddDate').value);
+    if (!name) { toast('D-Day 이름을 입력해 주세요.'); byId('ddName').focus(); return; }
+    if (!parseYmd(date)) { toast('날짜를 선택해 주세요.'); byId('ddDate').focus(); return; }
+    if (name.length > 30) name = name.substring(0, 30);
+    if (editingDd) {
+      var it = findDday(editingDd);
+      if (it) { it.name = name; it.date = date; }
+      toast('D-Day를 수정했어요.');
+    } else {
+      ddays.push({
+        id: 'dd-' + new Date().getTime() + '-' + Math.floor(Math.random() * 1000),
+        name: name, date: date
+      });
+      toast('D-Day를 추가했어요.');
+    }
+    saveDdays();
+    cancelEditDday();
+    renderDdays();
+    renderDdayList();
+  }
+  function removeDday(id) {
+    for (var i = 0; i < ddays.length; i++) {
+      if (ddays[i].id === id) { ddays.splice(i, 1); break; }
+    }
+    if (editingDd === id) cancelEditDday();
+    saveDdays();
+    renderDdays();
+    renderDdayList();
+    toast('D-Day를 삭제했어요.');
+  }
+
+  /* ============================================================ ⏱ 타이머 */
+  function fmtSec(sec) {
+    sec = Math.max(0, Math.round(sec));
+    var m = Math.floor(sec / 60), s = sec % 60;
+    return pad2(m) + ':' + pad2(s);
+  }
+  function saveTimer() {
+    lsSet(LS_TIMER, JSON.stringify({
+      total: timer.total, remaining: timer.remaining, running: timer.running,
+      endAt: timer.endAt, type: timer.type, label: timer.label, preset: timer.preset, done: timer.done
+    }));
+  }
+  function loadTimer() {
+    var o = parseJson(lsGet(LS_TIMER), null);
+    if (o && typeof o === 'object') {
+      if (typeof o.total === 'number' && o.total >= 60 && o.total <= MAX_CUSTOM_MIN * 60) timer.total = Math.floor(o.total);
+      if (typeof o.remaining === 'number' && o.remaining >= 0 && o.remaining <= timer.total) timer.remaining = Math.floor(o.remaining);
+      timer.type = (o.type === 'break') ? 'break' : 'focus';
+      if (typeof o.label === 'string' && o.label.length > 0 && o.label.length <= 40) timer.label = o.label;
+      if (typeof o.preset === 'string' && o.preset.length <= 20) timer.preset = o.preset;
+      timer.done = (o.done === true);
+      if (o.running === true && typeof o.endAt === 'number' && o.endAt > 0) {
+        timer.running = true;
+        timer.endAt = o.endAt;
+      }
+    }
+    if (timer.running) {
+      var now = new Date().getTime();
+      if (timer.endAt > now) {
+        timer.remaining = Math.ceil((timer.endAt - now) / 1000);
+      } else {
+        /* 앱이 닫혀 있는 동안 끝난 타이머: 완료 처리하고 알림 */
+        timer.running = false;
+        timer.endAt = 0;
+        timer.remaining = 0;
+        finishTimer();
+      }
+    }
+  }
+
+  function updateTimerUI() {
+    byId('timerDisp').textContent = fmtSec(timer.remaining);
+    byId('timerLabel').textContent = timer.done ? '완료' : timer.label;
+    var pct = 0;
+    if (timer.total > 0) pct = Math.round((timer.total - timer.remaining) / timer.total * 100);
+    if (pct < 0) pct = 0;
+    if (pct > 100) pct = 100;
+    byId('timerBar').style.width = pct + '%';
+
+    var start = byId('btnStart'), pause = byId('btnPause');
+    start.className = 'bbtn tAccentBg';
+    pause.className = 'bbtn tSoftBg tSub';
+    if (timer.running) {
+      start.disabled = true;
+      start.textContent = '실행 중';
+      pause.disabled = false;
+    } else {
+      start.disabled = false;
+      pause.disabled = true;
+      if (timer.remaining > 0 && timer.remaining < timer.total) start.textContent = '▶ 계속';
+      else if (timer.done) start.textContent = '▶ 다시 시작';
+      else start.textContent = '▶ 시작';
+    }
+    var pb = document.querySelectorAll('.presetBtn');
+    for (var i = 0; i < pb.length; i++) {
+      var isOn = pb[i].getAttribute('data-key') === timer.preset;
+      pb[i].className = isOn ? 'pbtn tOn presetBtn' : 'pbtn tSoftBg tSub presetBtn';
+    }
+  }
+
+  function timerStart() {
+    unlockAudio();
+    if (timer.running) return;
+    if (timer.remaining <= 0) { timer.remaining = timer.total; }
+    timer.running = true;
+    timer.done = false;
+    timer.endAt = new Date().getTime() + timer.remaining * 1000;
+    saveTimer();
+    updateTimerUI();
+  }
+  function timerPause() {
+    if (!timer.running) return;
+    var rem = Math.ceil((timer.endAt - new Date().getTime()) / 1000);
+    timer.remaining = rem > 0 ? rem : 0;
+    timer.running = false;
+    timer.endAt = 0;
+    saveTimer();
+    updateTimerUI();
+  }
+  function timerReset() {
+    timer.running = false;
+    timer.endAt = 0;
+    timer.remaining = timer.total;
+    timer.done = false;
+    saveTimer();
+    updateTimerUI();
+  }
+  function setPreset(min, type, label, key) {
+    timer.running = false;
+    timer.endAt = 0;
+    timer.done = false;
+    timer.total = min * 60;
+    timer.remaining = timer.total;
+    timer.type = type;
+    timer.label = label;
+    timer.preset = key;
+    saveTimer();
+    updateTimerUI();
+  }
+  function applyCustom() {
+    var v = trim(byId('customMin').value);
+    if (!/^\d{1,3}$/.test(v)) { toast('1~180 사이의 숫자(분)를 입력해 주세요.'); return; }
+    var n = parseInt(v, 10);
+    if (n < 1 || n > MAX_CUSTOM_MIN) { toast('1~180분 사이만 입력할 수 있어요.'); return; }
+    setPreset(n, 'focus', n + '분 집중', 'custom');
+    toast(n + '분 집중으로 설정했어요.');
+  }
+
+  function tickTimer(nowMs) {
+    if (!timer.running) return;
+    var rem = Math.ceil((timer.endAt - nowMs) / 1000);
+    if (rem <= 0) {
+      timer.remaining = 0;
+      finishTimer();
+      return;
+    }
+    if (rem !== timer.remaining) {
+      timer.remaining = rem;
+      updateTimerUI();
+    }
+  }
+
+  function finishTimer() {
+    timer.running = false;
+    timer.endAt = 0;
+    timer.remaining = 0;
+    timer.done = true;
+    saveTimer();
+    updateTimerUI();
+    var isFocus = (timer.type === 'focus');
+    if (isFocus) bumpFocus();
+    if (isFocus) {
+      showFlash('🎉 집중 완료!', timer.label + ' 세션을 마쳤어요.');
+    } else {
+      showFlash('☕ 휴식 끝!', timer.label + '을 마쳤어요. 다시 집중해 볼까요?');
+    }
+    playChime();
+  }
+
+  /* ------------------------------------------------------------ 집중 세션 카운트 */
+  function loadFocus() {
+    var o = parseJson(lsGet(LS_FOCUS), null);
+    if (o && typeof o === 'object') {
+      if (typeof o.count === 'number' && o.count >= 0 && o.count < 10000) focus.count = Math.floor(o.count);
+      if (typeof o.date === 'string' && o.date.length === 10) focus.date = o.date;
+    }
+    syncFocusDay();
+    renderFocus();
+  }
+  function syncFocusDay() {
+    var t = todayStr();
+    if (focus.date !== t) {
+      focus.date = t;
+      focus.count = 0;
+      lsSet(LS_FOCUS, JSON.stringify(focus));
+      renderFocus();
+    }
+  }
+  function bumpFocus() {
+    if (focus.date !== todayStr()) { focus.date = todayStr(); focus.count = 0; }
+    focus.count = focus.count + 1;
+    lsSet(LS_FOCUS, JSON.stringify(focus));
+    renderFocus();
+  }
+  function renderFocus() {
+    byId('focusCount').textContent = '🔥 오늘 완료한 집중 세션 ' + focus.count + '회';
+  }
+
+  /* ------------------------------------------------------------ 플래시 배너 · 토스트 */
+  function showFlash(title, msg) {
+    byId('flashTitle').textContent = title;
+    byId('flashMsg').textContent = msg;
+    byId('flash').className = 'on';
+    if (flashTimer) clearTimeout(flashTimer);
+    flashTimer = setTimeout(hideFlash, FLASH_MS);
+  }
+  function hideFlash() {
+    byId('flash').className = '';
+    if (flashTimer) { clearTimeout(flashTimer); flashTimer = null; }
+  }
+  function toast(msg) {
+    var t = byId('toast');
+    t.textContent = msg;
+    t.className = 'on';
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.className = ''; }, TOAST_MS);
+  }
+
+  /* ------------------------------------------------------------ Web Audio 알림음
+     iOS 8 사파리 정책: 첫 사용자 터치 안에서 AudioContext 를 만들고 무음 버퍼를
+     한 번 재생해 unlock 해 둔다. AudioContext 가 없으면 조용히 시각 알림만 동작. */
+  function unlockAudio() {
+    try {
+      if (audioUnlocked && audioCtx) {
+        if (audioCtx.state === 'suspended' && audioCtx.resume) { try { audioCtx.resume(); } catch (e0) {} }
+        return;
+      }
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!audioCtx) audioCtx = new AC();
+      var silent = audioCtx.createBuffer(1, 1, 22050);
+      var src = audioCtx.createBufferSource();
+      src.buffer = silent;
+      src.connect(audioCtx.destination);
+      if (src.start) src.start(0);
+      else if (src.noteOn) src.noteOn(0);
+      if (audioCtx.state === 'suspended' && audioCtx.resume) { try { audioCtx.resume(); } catch (e1) {} }
+      audioUnlocked = true;
+    } catch (e) {}
+  }
+  function playTone(freq, when, dur, vol) {
+    try {
+      var osc = audioCtx.createOscillator();
+      var g = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = freq;
+      g.gain.setValueAtTime(0.0001, when);
+      g.gain.exponentialRampToValueAtTime(vol, when + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, when + dur);
+      osc.connect(g);
+      g.connect(audioCtx.destination);
+      if (osc.start) osc.start(when);
+      else if (osc.noteOn) osc.noteOn(when);
+      if (osc.stop) osc.stop(when + dur + 0.06);
+      else if (osc.noteOff) osc.noteOff(when + dur + 0.06);
+    } catch (e) {}
+  }
+  function playChime() {
+    try {
+      unlockAudio();
+      if (!audioCtx) return;
+      if (audioCtx.state === 'suspended' && audioCtx.resume) { try { audioCtx.resume(); } catch (e1) {} }
+      var t0 = audioCtx.currentTime + 0.05;
+      var whens = [0, 0.25, 0.5, 1.2, 1.45, 1.7];
+      var freqs = [880, 1108.73, 1318.51, 880, 1108.73, 1318.51];
+      for (var i = 0; i < whens.length; i++) {
+        playTone(freqs[i], t0 + whens[i], 0.42, 0.3);
+      }
+    } catch (e) {}
+  }
+
+  /* ============================================================ 🔗 도구 */
+  function loadShortcuts() {
+    var arr = parseJson(lsGet(LS_SHORTCUTS), null);
+    shortcuts = [];
+    if (isArray(arr)) {
+      for (var i = 0; i < arr.length; i++) {
+        var it = arr[i];
+        if (it && typeof it.name === 'string' && typeof it.url === 'string' && /^https?:\/\//i.test(it.url)) {
+          shortcuts.push({ id: String(it.id || ('sc-' + i)), name: String(it.name), url: String(it.url) });
+        }
+      }
+    }
+  }
+  function saveShortcuts() { lsSet(LS_SHORTCUTS, JSON.stringify(shortcuts)); }
+  function hostOf(url) {
+    var m = /^https?:\/\/([^\/?#]+)/i.exec(String(url));
+    return m ? m[1] : String(url);
+  }
+  function normalizeUrl(raw) {
+    var u = trim(raw);
+    if (!u || u.length > 500) return '';
+    if (/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(u)) {
+      if (!/^https?:\/\//i.test(u)) return '';
+    } else {
+      u = 'https://' + u;
+    }
+    if (/\s/.test(u)) return '';
+    var m = /^https?:\/\/([^\/?#]+)([\/?#].*)?$/i.exec(u);
+    if (!m) return '';
+    var host = m[1];
+    if (!/^[A-Za-z0-9.-]+(:\d+)?$/.test(host) || host.indexOf('.') < 0) return '';
+    return u;
+  }
+  function renderShortcuts() {
+    var box = byId('customCards');
+    while (box.firstChild) box.removeChild(box.firstChild);
+    for (var i = 0; i < shortcuts.length; i++) {
+      (function (it) {
+        var cell = document.createElement('div');
+        cell.className = 'cell';
+        var card = document.createElement('div');
+        card.className = 'card tCard customCard';
+        var a = document.createElement('a');
+        a.className = 'cardLink';
+        a.setAttribute('href', it.url);
+        var icon = document.createElement('span');
+        icon.className = 'cardIcon';
+        icon.textContent = '🔗';
+        var body = document.createElement('span');
+        body.className = 'cardBody';
+        var title = document.createElement('span');
+        title.className = 'cardTitle tMain';
+        title.textContent = it.name;
+        var sub = document.createElement('span');
+        sub.className = 'cardSub tMuted';
+        sub.textContent = hostOf(it.url);
+        body.appendChild(title);
+        body.appendChild(sub);
+        var arrow = document.createElement('span');
+        arrow.className = 'cardArrow tMuted';
+        arrow.textContent = '›';
+        a.appendChild(icon);
+        a.appendChild(body);
+        a.appendChild(arrow);
+        var del = document.createElement('button');
+        del.setAttribute('type', 'button');
+        del.className = 'delBtn tMuted';
+        del.setAttribute('data-id', it.id);
+        del.setAttribute('aria-label', '바로가기 삭제');
+        del.textContent = '✕';
+        on(del, 'click', function (ev) {
+          if (ev && ev.stopPropagation) ev.stopPropagation();
+          removeShortcut(it.id);
+        });
+        card.appendChild(a);
+        card.appendChild(del);
+        cell.appendChild(card);
+        box.appendChild(cell);
+      })(shortcuts[i]);
+    }
+  }
+  function addShortcut() {
+    var name = trim(byId('scName').value);
+    var url = normalizeUrl(byId('scUrl').value);
+    if (!url) { toast('주소를 확인해 주세요. http:// 또는 https:// 주소만 추가할 수 있어요.'); byId('scUrl').focus(); return; }
+    if (!name) name = hostOf(url);
+    if (name.length > 40) name = name.substring(0, 40);
+    shortcuts.push({
+      id: 'sc-' + new Date().getTime() + '-' + Math.floor(Math.random() * 1000),
+      name: name, url: url
+    });
+    saveShortcuts();
+    renderShortcuts();
+    byId('scName').value = '';
+    byId('scUrl').value = '';
+    toast('바로가기를 추가했어요.');
+  }
+  function removeShortcut(id) {
+    for (var i = 0; i < shortcuts.length; i++) {
+      if (shortcuts[i].id === id) { shortcuts.splice(i, 1); break; }
+    }
+    saveShortcuts();
+    renderShortcuts();
+    toast('바로가기를 삭제했어요.');
+  }
+  function loadMemo() {
+    var v = lsGet(LS_MEMO);
+    byId('memoInput').value = v == null ? '' : v;
+  }
+  function onMemoInput() {
+    if (memoTimer) clearTimeout(memoTimer);
+    memoTimer = setTimeout(function () {
+      lsSet(LS_MEMO, byId('memoInput').value);
+      byId('memoState').textContent = '저장됨 ✓';
+    }, 200);
+  }
+
+  /* ============================================================ 이벤트 묶기 */
+  function bind() {
+    on(byId('tab-clock'), 'click', function () { showTab('clock'); });
+    on(byId('tab-timer'), 'click', function () { showTab('timer'); });
+    on(byId('tab-tools'), 'click', function () { showTab('tools'); });
+
+    on(byId('btnFmt'), 'click', function () {
+      clk.h24 = !clk.h24; saveClock(); renderClockButtons();
+      lastClockKey = ''; renderClock(new Date());
+    });
+    on(byId('btnSec'), 'click', function () {
+      clk.sec = !clk.sec; saveClock(); renderClockButtons();
+    });
+    on(byId('btnBurn'), 'click', function () {
+      clk.burn = !clk.burn; saveClock(); renderClockButtons();
+      applyBurn(new Date().getTime());
+    });
+    on(byId('btnDday'), 'click', openDdayModal);
+
+    var tbs = document.querySelectorAll('.thBtn');
+    for (var i = 0; i < tbs.length; i++) {
+      (function (btn) {
+        on(btn, 'click', function () { applyTheme(btn.getAttribute('data-theme')); });
+      })(tbs[i]);
+    }
+    var dbs = document.querySelectorAll('.dimBtn');
+    for (var j = 0; j < dbs.length; j++) {
+      (function (btn) {
+        on(btn, 'click', function () {
+          var v = parseFloat(btn.getAttribute('data-dim'));
+          if (!isNaN(v)) clk.dim = v;
+          saveClock();
+          applyDim();
+        });
+      })(dbs[j]);
+    }
+
+    on(byId('ddayClose'), 'click', closeDdayModal);
+    on(byId('ddSave'), 'click', saveDdayForm);
+    on(byId('ddCancel'), 'click', function () { cancelEditDday(); });
+    on(byId('ddayModal'), 'click', function (ev) {
+      if (ev && ev.target === byId('ddayModal')) closeDdayModal();
+    });
+
+    var pbs = document.querySelectorAll('.presetBtn');
+    for (var k = 0; k < pbs.length; k++) {
+      (function (btn) {
+        on(btn, 'click', function () {
+          unlockAudio();
+          setPreset(parseInt(btn.getAttribute('data-min'), 10),
+            btn.getAttribute('data-type') === 'break' ? 'break' : 'focus',
+            btn.getAttribute('data-label'), btn.getAttribute('data-key'));
+        });
+      })(pbs[k]);
+    }
+    on(byId('btnStart'), 'click', timerStart);
+    on(byId('btnPause'), 'click', timerPause);
+    on(byId('btnReset'), 'click', timerReset);
+    on(byId('btnCustom'), 'click', applyCustom);
+    on(byId('customMin'), 'keyup', function (ev) {
+      if (ev && ev.keyCode === 13) applyCustom();
+    });
+
+    on(byId('scAdd'), 'click', addShortcut);
+    on(byId('scUrl'), 'keyup', function (ev) { if (ev && ev.keyCode === 13) addShortcut(); });
+    on(byId('scName'), 'keyup', function (ev) { if (ev && ev.keyCode === 13) addShortcut(); });
+
+    on(byId('memoInput'), 'input', onMemoInput);
+    on(byId('memoInput'), 'change', onMemoInput);
+
+    on(byId('flash'), 'click', hideFlash);
+    on(document, 'touchstart', unlockAudio, true);
+    on(document, 'click', unlockAudio, true);
+  }
+
+  /* ============================================================ 시작 */
+  function mainLoop() {
+    var now = new Date();
+    renderClock(now);
+    tickTimer(now.getTime());
+  }
+
+  function init() {
+    loadClock();
+    loadDdays();
+    loadShortcuts();
+    loadMemo();
+    loadFocus();
+    loadTimer();
+
+    bind();
+    applyTheme(theme);
+    applyDim();
+    renderClockButtons();
+    renderDdays();
+    renderShortcuts();
+    renderFocus();
+    updateTimerUI();
+    showTab(tab);
+
+    renderClock(new Date());
+    setInterval(mainLoop, 250);
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
