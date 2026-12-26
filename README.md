@@ -26,10 +26,16 @@ GitHub Pages에서 그대로 열립니다.
 ### 🔗 도구
 - 고정 카드: 📚 eBook 서재(https://pjh1769.github.io/ebook-library-reader/), 📝 공유 메모장(https://pjh1769.github.io/shared-memo/, 짧은 주소 `is.gd/yHnzPA`)
 - ➕ 나만의 바로가기 추가·삭제(이름 + URL)
+- ▶️ 유튜브 링크 바로 재생기
+  - 유튜브 주소(`youtube.com/watch?v=…`, `youtu.be/…`, `m.youtube.com/…`, `youtube.com/shorts/…`, `youtube.com/embed/…`) 또는 11자리 영상 ID를 입력하면 영상 ID만 안전하게 추출합니다(유효하지 않으면 안내 표시, 링크 비활성).
+  - `단독 화면으로 열기`: `youtube-nocookie.com/embed/{ID}?rel=0&playsinline=1&autoplay=0` 를 새 창으로 열어 피드·댓글·추천을 건너뜁니다.
+  - `여기에서 재생` / `닫기`: 허브 안에 16:9 `<iframe>`을 만들고, 닫으면 `about:blank`로 보낸 뒤 DOM에서 제거해 구형 아이패드 메모리를 회수합니다. 입력칸에서 Enter로도 재생됩니다.
+  - 최근 재생 목록: `localStorage` 키 `ipadhub.v1.ytHistory`에 최근 5개(최신이 위, 중복은 맨 위로 이동). 각 항목에 `열기`·`여기 재생`·`삭제`, `전체 지우기` 버튼.
+  - 안내: 피드·추천 없이 영상만 가볍게 엽니다. iOS 8.4.1 사파리에서는 일부 영상이 제한될 수 있어요.
 - 📝 로컬 한 줄 메모(이 기기에만 자동 저장, 기기 간 공유는 공유 메모장 이용)
 
 ## 사용 메모
 - 아이패드 사파리에서 공유 → **홈 화면에 추가**를 하면 전체 화면 앱처럼 실행됩니다(`apple-mobile-web-app-capable`).
-- 모든 설정·D-Day·바로가기·메모는 기기 `localStorage`에 저장됩니다. 사파리 방문 기록/데이터를 지우면 초기화됩니다.
+- 모든 설정·D-Day·바로가기·메모·유튜브 최근 목록은 기기 `localStorage`에 저장됩니다. 사파리 방문 기록/데이터를 지우면 초기화됩니다.
 - 아이폰 폭(375px)에서도 열리며, 가로 1024×768 · 세로 768×1024에 맞춰 글자 크기가 조정됩니다.
 - 실기기(아이패드 미니 1세대 iOS 8.4.1)에서의 육안 확인은 아직 별도입니다. 검증은 ES5 정적 검사(esprima)와 데스크톱 Chromium(Playwright)으로 했습니다.

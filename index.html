@@ -314,6 +314,31 @@ body.th-white #flashPulse{ background:#E6E6E6; }
 .fldRow .fld{ -webkit-box-flex:1; -webkit-flex:1 1 auto; flex:1 1 auto; min-width:0; margin:0 6px 8px 0; }
 .fldRow .cbtn{ -webkit-flex-shrink:0; flex-shrink:0; margin:0 0 8px; }
 .hint{ font-size:12.5px; line-height:1.5; margin:-2px 2px 0; }
+
+/* ▶️ 유튜브 링크 바로 재생기 */
+.ytBox{ margin-top:14px; padding:12px 14px 12px; border-radius:14px; border:1px solid; }
+.ytBox .secTitle{ margin:0 2px 8px; }
+.ytMsg{ font-size:12.5px; line-height:1.5; margin:-2px 2px 8px; min-height:19px; }
+.ytErr{ color:#E0564B; }
+.ytBtns{ margin-bottom:2px; }
+.ytDisabled{ opacity:0.4; }
+.ytStage{ margin:2px 0 10px; }
+.ytFrameWrap{ position:relative; width:100%; height:0; padding-bottom:56.25%; overflow:hidden; border-radius:10px; background:#000; border:1px solid; }
+.ytFrame{ position:absolute; top:0; left:0; width:100%; height:100%; border:0; display:block; }
+.ytHistHead{
+  display:-webkit-box; display:-webkit-flex; display:flex;
+  -webkit-box-align:center; -webkit-align-items:center; align-items:center;
+  -webkit-box-pack:justify; -webkit-justify-content:space-between; justify-content:space-between;
+  margin:8px 2px 4px;
+}
+.ytHistTitle{ font-size:13px; font-weight:800; letter-spacing:0.05em; }
+.ytHistHead .cbtn{ margin:0; padding:0 11px; }
+.ytRow{ margin-top:6px; padding:8px 10px 3px 12px; border-radius:12px; border:1px solid; }
+.ytRowId{ font-size:15px; font-weight:800; line-height:1.3; word-break:break-all; letter-spacing:0.02em; }
+.ytRowActs{ white-space:nowrap; margin-top:2px; }
+.ytRowActs .cbtn{ padding:0 10px; margin:0 5px 6px 0; }
+.ytDel{ color:#E0564B; }
+.ytEmpty{ font-size:13px; padding:4px 2px 2px; }
 @media (max-width:560px){
   .cell{ width:100%; }
 }
@@ -517,6 +542,26 @@ body.th-white #flashPulse{ background:#E6E6E6; }
         </div>
       </div>
 
+      <div id="ytBox" class="ytBox tCard">
+        <div class="secTitle tSub">▶️ 유튜브 링크 바로 재생</div>
+        <input id="ytInput" class="fld tMain" type="url" placeholder="유튜브 주소 또는 11자리 영상 ID" maxlength="500" autocomplete="off" autocapitalize="off" autocorrect="off">
+        <div id="ytMsg" class="ytMsg tMuted">주소를 붙여넣거나 11자리 영상 ID를 직접 입력하세요.</div>
+        <div class="ytBtns">
+          <a id="ytOpen" class="cbtn tAccentBg ytOpenBtn ytDisabled" target="_blank" rel="noopener noreferrer">단독 화면으로 열기</a>
+          <button type="button" id="ytPlay" class="cbtn tSoftBg tSub">여기에서 재생</button>
+          <button type="button" id="ytClose" class="cbtn tSoftBg tSub off">닫기</button>
+        </div>
+        <div id="ytStage" class="ytStage off">
+          <div id="ytFrameWrap" class="ytFrameWrap tBrd"></div>
+        </div>
+        <div class="hint"><span class="tMuted">피드·추천 없이 영상만 가볍게 엽니다. iOS 8.4.1 사파리에서는 일부 영상이 제한될 수 있어요.</span></div>
+        <div class="ytHistHead">
+          <span class="ytHistTitle tSub">최근 재생</span>
+          <button type="button" id="ytClear" class="cbtn tSoftBg tSub off">전체 지우기</button>
+        </div>
+        <div id="ytHist" class="ytHist"></div>
+      </div>
+
       <div class="memoBox tCard">
         <div class="secTitle tSub">📝 로컬 한 줄 메모</div>
         <input id="memoInput" class="fld tMain" type="text" placeholder="이 기기에만 저장되는 한 줄 메모" maxlength="200">
@@ -584,6 +629,7 @@ body.th-white #flashPulse{ background:#E6E6E6; }
   var LS_FOCUS = 'ipadhub.v1.focus';
   var LS_SHORTCUTS = 'ipadhub.v1.shortcuts';
   var LS_MEMO = 'ipadhub.v1.memo';
+  var LS_YT = 'ipadhub.v1.ytHistory';
 
   var THEMES = ['amber', 'red', 'green', 'white'];
   var DIMS = [0, 0.25, 0.5, 0.7];
@@ -1337,6 +1383,202 @@ body.th-white #flashPulse{ background:#E6E6E6; }
     }, 200);
   }
 
+  /* ------------------------------------------------------------ ▶️ 유튜브 링크 바로 재생 */
+  var YT_MAX = 5;
+  var YT_EMBED_BASE = 'https://www.youtube-nocookie.com/embed/';
+  var ytHistory = [];      /* [ '11자리ID', ... ] 최근 5개, 최신이 맨 앞 */
+  var ytCurrentId = '';    /* 입력칸에서 파싱된 유효 영상 ID */
+  var ytIframe = null;     /* 재생 중인 iframe (닫을 때 about:blank 로 보내고 제거) */
+
+  function isYtId(s) { return /^[A-Za-z0-9_-]{11}$/.test(String(s == null ? '' : s)); }
+
+  /* 유튜브 URL 또는 11자리 ID 에서 영상 ID만 추출. 유효하지 않으면 '' */
+  function parseYtId(raw) {
+    var s = trim(raw);
+    if (!s || s.length > 500) return '';
+    if (isYtId(s)) return s;
+    if (/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(s)) {
+      if (!/^https?:\/\//i.test(s)) return '';   /* javascript: 등 미허용 스킴 거부 */
+    } else {
+      s = 'https://' + s;
+    }
+    var m = /^https?:\/\/([^\/?#\s]+)([\/?#][^\s]*)?$/i.exec(s);
+    if (!m) return '';
+    var host = m[1].toLowerCase();
+    if (host.indexOf('www.') === 0) host = host.substring(4);
+    if (host.indexOf('m.') === 0) host = host.substring(2);
+    var rest = m[2] || '';
+    var qpos = rest.search(/[?#]/);
+    var path = qpos >= 0 ? rest.substring(0, qpos) : rest;
+    var query = qpos >= 0 ? rest.substring(qpos) : '';
+    if (host === 'youtu.be') {
+      var ym = /^\/([A-Za-z0-9_-]{11})(\/|$)/.exec(path);
+      return ym ? ym[1] : '';
+    }
+    if (host !== 'youtube.com' && host !== 'youtube-nocookie.com') return '';
+    var pm = /^\/(?:shorts|embed|live|v)\/([A-Za-z0-9_-]{11})(\/|$)/.exec(path);
+    if (pm) return pm[1];
+    if (path === '/watch' || path === '/watch/') {
+      var vm = /(?:^\?|&)v=([A-Za-z0-9_-]{11})(?:&|#|$)/.exec(query);
+      if (vm) return vm[1];
+    }
+    return '';
+  }
+  function ytEmbedUrl(id, autoplay) {
+    return YT_EMBED_BASE + id + '?rel=0&playsinline=1&autoplay=' + (autoplay ? '1' : '0');
+  }
+  function loadYtHistory() {
+    var arr = parseJson(lsGet(LS_YT), null);
+    ytHistory = [];
+    if (!isArray(arr)) return;
+    for (var i = 0; i < arr.length && ytHistory.length < YT_MAX; i++) {
+      var id = (typeof arr[i] === 'string') ? arr[i] : '';
+      if (isYtId(id) && ytHistory.indexOf(id) < 0) ytHistory.push(id);
+    }
+  }
+  function saveYtHistory() { lsSet(LS_YT, JSON.stringify(ytHistory)); }
+  function rememberYt(id) {
+    if (!isYtId(id)) return;
+    var out = [id];
+    for (var i = 0; i < ytHistory.length && out.length < YT_MAX; i++) {
+      if (ytHistory[i] !== id) out.push(ytHistory[i]);
+    }
+    ytHistory = out;
+    saveYtHistory();
+    renderYtHistory();
+  }
+  function removeYt(id) {
+    for (var i = 0; i < ytHistory.length; i++) {
+      if (ytHistory[i] === id) { ytHistory.splice(i, 1); break; }
+    }
+    saveYtHistory();
+    renderYtHistory();
+    toast('최근 목록에서 삭제했어요.');
+  }
+  function clearYt() {
+    ytHistory = [];
+    saveYtHistory();
+    renderYtHistory();
+    toast('최근 재생 목록을 모두 지웠어요.');
+  }
+  function renderYtHistory() {
+    var box = byId('ytHist');
+    while (box.firstChild) box.removeChild(box.firstChild);
+    byId('ytClear').className = ytHistory.length ? 'cbtn tSoftBg tSub' : 'cbtn tSoftBg tSub off';
+    if (!ytHistory.length) {
+      var e = document.createElement('div');
+      e.className = 'ytEmpty tMuted';
+      e.textContent = '아직 재생한 영상이 없어요.';
+      box.appendChild(e);
+      return;
+    }
+    for (var i = 0; i < ytHistory.length; i++) {
+      (function (id) {
+        var row = document.createElement('div');
+        row.className = 'ytRow tSoftBg';
+        row.setAttribute('data-id', id);
+        var lab = document.createElement('div');
+        lab.className = 'ytRowId tMain';
+        lab.textContent = '▶ ' + id;
+        var acts = document.createElement('div');
+        acts.className = 'ytRowActs';
+        var open = document.createElement('a');
+        open.className = 'cbtn tSoftBg tSub ytHistOpen';
+        open.setAttribute('href', ytEmbedUrl(id, false));
+        open.setAttribute('target', '_blank');
+        open.setAttribute('rel', 'noopener noreferrer');
+        open.setAttribute('data-id', id);
+        open.textContent = '열기';
+        on(open, 'click', function () {
+          /* 새 탭 이동은 그대로 두고 목록 순서만 맨 위로 */
+          setTimeout(function () { rememberYt(id); }, 0);
+        });
+        var play = document.createElement('button');
+        play.setAttribute('type', 'button');
+        play.className = 'cbtn tSoftBg tSub ytHistPlay';
+        play.setAttribute('data-id', id);
+        play.textContent = '여기 재생';
+        on(play, 'click', function () { useYt(id, true); });
+        var del = document.createElement('button');
+        del.setAttribute('type', 'button');
+        del.className = 'cbtn tSoftBg ytDel ytHistDel';
+        del.setAttribute('data-id', id);
+        del.textContent = '삭제';
+        on(del, 'click', function () { removeYt(id); });
+        acts.appendChild(open);
+        acts.appendChild(play);
+        acts.appendChild(del);
+        row.appendChild(lab);
+        row.appendChild(acts);
+        box.appendChild(row);
+      })(ytHistory[i]);
+    }
+  }
+  function updateYtState() {
+    var raw = byId('ytInput').value;
+    var id = parseYtId(raw);
+    ytCurrentId = id;
+    var open = byId('ytOpen');
+    var msg = byId('ytMsg');
+    if (!trim(raw)) {
+      open.removeAttribute('href');
+      open.className = 'cbtn tAccentBg ytOpenBtn ytDisabled';
+      msg.className = 'ytMsg tMuted';
+      msg.textContent = '주소를 붙여넣거나 11자리 영상 ID를 직접 입력하세요.';
+      return;
+    }
+    if (!id) {
+      open.removeAttribute('href');
+      open.className = 'cbtn tAccentBg ytOpenBtn ytDisabled';
+      msg.className = 'ytMsg ytErr';
+      msg.textContent = '유튜브 영상 주소를 찾지 못했어요. youtube.com/watch?v=… · youtu.be/… · shorts/… 또는 11자리 ID를 넣어 주세요.';
+      return;
+    }
+    open.setAttribute('href', ytEmbedUrl(id, false));
+    open.className = 'cbtn tAccentBg ytOpenBtn';
+    msg.className = 'ytMsg tAccent';
+    msg.textContent = '영상 ID 확인: ' + id;
+  }
+  function destroyYtFrame() {
+    if (ytIframe) {
+      try { ytIframe.setAttribute('src', 'about:blank'); } catch (e) {}
+      try { if (ytIframe.parentNode) ytIframe.parentNode.removeChild(ytIframe); } catch (e2) {}
+      ytIframe = null;
+    }
+    var wrap = byId('ytFrameWrap');
+    while (wrap.firstChild) wrap.removeChild(wrap.firstChild);
+  }
+  function playYtInline(id) {
+    if (!isYtId(id)) return;
+    destroyYtFrame();
+    var f = document.createElement('iframe');
+    f.setAttribute('id', 'ytFrame');
+    f.className = 'ytFrame';
+    f.setAttribute('frameborder', '0');
+    f.setAttribute('allowfullscreen', '');
+    f.setAttribute('webkitallowfullscreen', '');
+    f.setAttribute('mozallowfullscreen', '');
+    f.setAttribute('title', 'YouTube 영상 ' + id);
+    f.setAttribute('src', ytEmbedUrl(id, true));
+    byId('ytFrameWrap').appendChild(f);
+    ytIframe = f;
+    byId('ytStage').className = 'ytStage';
+    byId('ytClose').className = 'cbtn tSoftBg tSub';
+    try { byId('ytStage').scrollIntoView(true); } catch (e3) {}
+  }
+  function closeYtInline() {
+    destroyYtFrame();
+    byId('ytStage').className = 'ytStage off';
+    byId('ytClose').className = 'cbtn tSoftBg tSub off';
+  }
+  function useYt(id, inline) {
+    if (!isYtId(id)) return;
+    if (trim(byId('ytInput').value) !== id) byId('ytInput').value = id;
+    updateYtState();
+    if (inline) playYtInline(id);
+    rememberYt(id);
+  }
+
   /* ============================================================ 이벤트 묶기 */
   function bind() {
     on(byId('tab-clock'), 'click', function () { showTab('clock'); });
@@ -1407,6 +1649,30 @@ body.th-white #flashPulse{ background:#E6E6E6; }
     on(byId('memoInput'), 'input', onMemoInput);
     on(byId('memoInput'), 'change', onMemoInput);
 
+    on(byId('ytInput'), 'input', updateYtState);
+    on(byId('ytInput'), 'change', updateYtState);
+    on(byId('ytInput'), 'keyup', function (ev) {
+      if (ev && ev.keyCode === 13) {
+        if (ytCurrentId) { useYt(ytCurrentId, true); }
+        else { toast('유튜브 주소나 11자리 영상 ID를 확인해 주세요.'); byId('ytInput').focus(); }
+      }
+    });
+    on(byId('ytOpen'), 'click', function (ev) {
+      if (!ytCurrentId) {
+        if (ev && ev.preventDefault) ev.preventDefault();
+        toast('유튜브 주소나 11자리 영상 ID를 확인해 주세요.');
+        byId('ytInput').focus();
+        return;
+      }
+      rememberYt(ytCurrentId);
+    });
+    on(byId('ytPlay'), 'click', function () {
+      if (!ytCurrentId) { toast('유튜브 주소나 11자리 영상 ID를 확인해 주세요.'); byId('ytInput').focus(); return; }
+      useYt(ytCurrentId, true);
+    });
+    on(byId('ytClose'), 'click', closeYtInline);
+    on(byId('ytClear'), 'click', clearYt);
+
     on(byId('flash'), 'click', hideFlash);
     on(document, 'touchstart', unlockAudio, true);
     on(document, 'click', unlockAudio, true);
@@ -1424,6 +1690,7 @@ body.th-white #flashPulse{ background:#E6E6E6; }
     loadDdays();
     loadShortcuts();
     loadMemo();
+    loadYtHistory();
     loadFocus();
     loadTimer();
 
@@ -1433,6 +1700,8 @@ body.th-white #flashPulse{ background:#E6E6E6; }
     renderClockButtons();
     renderDdays();
     renderShortcuts();
+    renderYtHistory();
+    updateYtState();
     renderFocus();
     updateTimerUI();
     showTab(tab);
