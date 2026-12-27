@@ -53,9 +53,20 @@ GitHub Pages에서 그대로 열립니다.
   - 안내: 피드·추천 없이 영상만 가볍게 엽니다. iOS 8.4.1 사파리에서는 일부 영상이 제한될 수 있어요.
 - 📝 로컬 한 줄 메모(이 기기에만 자동 저장, 기기 간 공유는 공유 메모장 이용)
 - 📰 오늘의 뉴스 (글자 전용, 도구 탭 맨 아래)
-  - 같은 출처 스냅샷 `news.json`(날씨 `weather.json`과 같은 구조·같은 주기)을 읽어 제목·출처·시각·원문 링크만 최대 30건 표시합니다(이미지·본문 없음, 전부 텍스트).
-  - 제목은 `<a target="_blank" rel="noopener noreferrer">` — 새 창으로 원문이 열립니다.
-  - 10분마다 자동 확인(`ipadhub.v1.news`에 캐시), ↻ 버튼으로 즉시 새로고침. 90분 넘으면 `오래된 정보`, 실패 시 `뉴스 연결 실패 (HTTP 0 / XHR)` 같은 간결한 원인 힌트를 표시합니다(날씨와 같은 어투).
+  - 같은 출처 스냅샷 `news.json`(날씨 `weather.json`과 같은 구조·같은 주기)을 읽어 제목·출처·시각·**짧은 본문 요약**을 최대 30건 표시합니다(이미지·HTML 없음, 전부 텍스트).
+  - **인앱 기사 뷰어(`#newsReader`)**: 기사 행(버튼)을 누르면 외부 사이트로 튕기지 않고 `#newsBox` 안에서 바로 **제목 · 출처 · 날짜/시각 · 글자 전용 본문**을 보여 줍니다. 상·하단에 `← 목록으로`(44px)와 `원문 열기 ↗`(`<a target="_blank" rel="noopener noreferrer">`, 정규화된 `https://` 링크가 있을 때만 표시) 버튼.
+  - 요약이 짧은 기사에는 `전체 기사는 '원문 열기'에서 확인하세요.` 한 줄 안내를 함께 보여 주고, 요약이 아예 없는 기사는 `이 기사는 요약이 없어요…` 안내를 보여 줍니다.
+  - 도구 탭 글자 크기(`작게`~`아주 크게`)가 뉴스 목록과 인앱 기사 본문에도 그대로 적용됩니다.
+  - 10분마다 자동 확인(`ipadhub.v1.news`에 캐시), ↻ 버튼으로 즉시 새로고침(읽던 기사는 그대로 유지). 90분 넘으면 `오래된 정보`, 실패 시 `뉴스 연결 실패 (HTTP 0 / XHR)` 같은 간결한 원인 힌트를 표시합니다(날씨와 같은 어투).
+  - 참고: 예전처럼 기사 행이 `target="_blank"` 링크였다면 iOS 8.4.1 홈 화면 웹앱(standalone)에서는 새 창이 열리지 않거나 원문 사이트가 구형 TLS로 막혀 "링크가 연결되지 않는" 것처럼 보일 수 있어, 기사 보기를 허브 안으로 옮겼습니다. 원문은 뷰어의 `원문 열기 ↗`로 엽니다.
+
+### 🔤 탭별 글자 크기
+- 5개 탭(`시계`·`타이머`·`도구`·`라디오`·`캘린더`) **각각 따로** 글자 크기를 기억합니다(`localStorage` 키 `ipadhub.v1.fontScale`, 예: `{"clock":1,"timer":1,"tools":1,"radio":1,"calendar":1}`).
+- 단계 4종: `작게`(0 · `fs-sm`) · `보통`(1 · 기본) · `크게`(2 · `fs-lg`) · `아주 크게`(3 · `fs-xl`). 현재 단계 버튼이 테마 강조색(`tOn`)으로 표시되고, 버튼 높이는 44px입니다.
+- 조절 바: 시계 탭은 기존 설정 바의 첫 줄(전체화면·D-Day 옆)에 `가` 라벨과 4버튼, 나머지 4탭은 패널 맨 위에 깔끔한 1줄 바(`#fsBar-timer`·`#fsBar-tools`·`#fsBar-radio`·`#fsBar-calendar`).
+- CSS 변수 없이 **클래스 기반**으로 구현: 각 패널 루트(`#pane-clock` 등)에 `fs-sm` / (기본) / `fs-lg` / `fs-xl` 클래스를 붙여 그 탭의 글자만 바꿉니다(iOS 8.4.1 안전).
+- 시계 탭 **전체화면**에서는 글자 크기 바가 숨겨지고, 확대 비율만 시계 숫자에 반영됩니다(1024×768처럼 높이가 짧은 화면·12시간제에서도 세로로 잘리지 않게 확대 폭을 조정).
+- 세 뷰포트(1024×768 · 768×1024 · 375×667)에서 `아주 크게`까지 가로 넘침 0 · 버튼 잘림 0.
 
 ### 📅 캘린더 (PIN 잠금 · 비공개 연동)
 - 다섯 번째 탭 `📅 캘린더` — **PIN 잠금** 뒤에서만 개인 일정을 봅니다. 공개 저장소(이 저장소)에는 **일정 데이터도 PIN도 전혀 들어 있지 않습니다.**
@@ -75,9 +86,9 @@ GitHub Pages에서 그대로 열립니다.
 
 ## 사용 메모
 - 아이패드 사파리에서 공유 → **홈 화면에 추가**를 하면 전체 화면 앱처럼 실행됩니다(`apple-mobile-web-app-capable`, `apple-mobile-web-app-title` = `미니 허브`, `status-bar-style` = `black`).
-- 모든 설정·D-Day·바로가기·메모·유튜브 최근 목록·날씨 위치와 캐시는 기기 `localStorage`에 저장됩니다(`ipadhub.v1.*`). 사파리 방문 기록/데이터를 지우면 초기화됩니다.
+- 모든 설정·D-Day·바로가기·메모·유튜브 최근 목록·날씨 위치와 캐시·탭별 글자 크기(`ipadhub.v1.fontScale`)는 기기 `localStorage`에 저장됩니다(`ipadhub.v1.*`). 사파리 방문 기록/데이터를 지우면 초기화됩니다.
 - 📅 캘린더는 예외로, PIN과 일정은 `sessionStorage`·메모리에만 두고 `localStorage`에는 캐시를 남기지 않습니다. 서버 주소만 `ipadhub.v1.calServer`에 저장됩니다.
 - 아이폰 폭(375px)에서도 열리며, 가로 1024×768 · 세로 768×1024에 맞춰 글자 크기가 조정됩니다.
 - 날씨 데이터: `.github/workflows/weather.yml`(매 10분) + `scripts/weather_snapshot.py` → `gh-pages`의 `weather.json`. Actions가 멈추면 `weather.json`이 낡아(90분 후 `오래된 정보`) 앱은 Open-Meteo 직접 호출(인증서 신뢰되는 기기만)과 캐시로 버팁니다.
-- 뉴스 데이터: 같은 워크플로가 `scripts/news_snapshot.py`로 연합뉴스·SBS·한겨레·경향·조선·매일경제·노컷·오마이·BBC 코리아의 공개 RSS를 서버에서 읽어 `gh-pages`의 `news.json`에 커밋합니다(최대 30건, 출처당 4건, 제목·출처·시각·원문 링크만). 한 피드가 실패하면 그 피드만 건너뜁니다. `weather.json`·`news.json` 둘 다 한 워크플로에서 갱신하도록 바뀐 정본은 `verify/update-snapshots.yml` 사본에 있습니다 — GitHub App 토큰으로는 `.github/workflows/*`를 푸시할 수 없어, GitHub 웹에서 `.github/workflows/weather.yml`에 한 번 붙여넣어야 합니다.
+- 뉴스 데이터: 같은 워크플로가 `scripts/news_snapshot.py`로 연합뉴스·SBS·한겨레·경향·조선·매일경제·노컷·오마이·BBC 코리아의 공개 RSS를 서버에서 읽어 `gh-pages`의 `news.json`에 커밋합니다(최대 30건, 출처당 4건). 항목 필드: `title`·`source`·`when`·`published`·`url`(정규화한 절대 `https://` 주소, `link`에 같은 값 병기)·`body`(RSS `description`/`summary`/`content:encoded`에서 태그·광고·이미지를 걷어낸 글자 전용 요약, 최대 600자. RSS에 글이 없는 피드는 기사 페이지의 meta description으로 보완). 한 피드가 실패하면 그 피드만 건너뜁니다. `weather.json`·`news.json` 둘 다 한 워크플로에서 갱신하도록 바뀐 정본은 `verify/update-snapshots.yml` 사본에 있습니다 — GitHub App 토큰으로는 `.github/workflows/*`를 푸시할 수 없어, GitHub 웹에서 `.github/workflows/weather.yml`에 한 번 붙여넣어야 합니다(워크플로 내용은 그대로이고, 최신 `news_snapshot.py`를 `main`에서 실행하므로 스크립트만 바뀌면 별도 수정이 필요 없습니다).
 - 실기기(아이패드 미니 1세대 iOS 8.4.1)에서의 육안 확인은 아직 별도입니다. 검증은 ES5 정적 검사(esprima)와 데스크톱 Chromium(Playwright, iOS 8.4.1 UA 에뮬레이션 포함)으로 했습니다. iOS 8.4.1 신뢰 저장소(2015051300)에 ISRG Root X1/X2·USERTrust·Sectigo 가 없음을 Apple 공개 목록으로 확인했고, 그래서 날씨는 같은 출처 스냅샷을 1순위로 씁니다.

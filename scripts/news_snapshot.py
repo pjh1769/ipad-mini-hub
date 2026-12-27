@@ -1,27 +1,30 @@
 #!/usr/bin/env python3
-"""Build news.json snapshot for ipad-mini-hub (text-only Korean news).
+"""Build news.json snapshot for ipad-mini-hub (text-only Korean news + short body text).
 
 Run by the snapshot GitHub Actions workflow (together with weather_snapshot.py)
 every 10 minutes. The iPad mini 1st gen (iOS 8.4.1 Safari) cannot be relied on
 to fetch arbitrary news sites directly (old TLS roots, heavy pages), so the hub
 reads this same-origin file instead (news.json?t=<5-min bucket>).
 
-Only plain text fields are stored: title, source, time, original link.
-No images, no article body, no HTML.
+Stored per item (plain text only - no images, no HTML):
+
+  title      headline (<= 120 chars)
+  source     feed label (연합뉴스 / SBS 뉴스 / ...)
+  when       short KST display time: "HH:MM" today, "MM-DD HH:MM" otherwise, "" if no date
+  published  ISO-8601 KST timestamp, "" if no date
+  url        original article link, normalised to an absolute https:// URL ("" if unusable)
+  link       same value as url (kept for older clients / cache records)
+  body       clean text summary from the RSS description / summary / content:encoded
+             (HTML tags, images and boilerplate removed, <= 600 chars), "" if the feed has none
+             (falls back to the article page's meta description when that is available)
 
 Output (v1):
 {
   "v": 1,
   "generated": <epoch ms>,
   "source": "rss",
-  "items": [
-    {"title": "…", "source": "연합뉴스", "when": "16:53",
-     "published": "2026-12-27T16:53:12+09:00", "link": "https://…"},
-    …
-  ]
+  "items": [ {...}, ... ]
 }
-`when` is a short KST display string: "HH:MM" for today, "MM-DD HH:MM" otherwise
-(empty string when the feed gives no date).
 """
 import html
 import json
@@ -29,6 +32,7 @@ import os
 import re
 import sys
 import time
+import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
@@ -40,6 +44,9 @@ TIMEOUT = 20
 MAX_ITEMS = 30
 MAX_PER_SOURCE = 4
 MAX_TITLE = 120
+MAX_BODY = 600
+MAX_PAGE_FETCH = 8      # article-page fallbacks per run (only for items without an RSS summary)
+PAGE_TIMEOUT = 8
 FRESH_MS = 55 * 60 * 1000  # rewrite (heartbeat) at least hourly even if items are unchanged
 
 # (source label, RSS url). Every feed is optional: a failing feed is skipped.
@@ -60,7 +67,40 @@ FEEDS = [
 ]
 
 DC_DATE = '{http://purl.org/dc/elements/1.1/}date'
+CONTENT_ENCODED = '{http://purl.org/rss/1.0/modules/content/}encoded'
 TAG_RE = re.compile(r'<[^>]+>')
+COMMENT_RE = re.compile(r'<!--.*?-->', re.S)
+SCRIPT_STYLE_RE = re.compile(r'<\s*(script|style)\b[^>]*>.*?<\s*/\s*\1\s*>', re.I | re.S)
+MEDIA_RE = re.compile(r'<\s*(img|picture|source|iframe|video|audio|svg)\b[^>]*>', re.I)
+BLOCK_RE = re.compile(r'<\s*br\s*/?\s*>|<\s*/\s*(p|div|li|h[1-6]|tr|blockquote|figure|figcaption)\s*>', re.I)
+META_RE = re.compile(
+    r'<meta\b[^>]*(?:property|name)\s*=\s*["\'](?:og:description|description|twitter:description)["\'][^>]*>',
+    re.I)
+META_CONTENT_RE = re.compile(r'content\s*=\s*("([^"]*)"|\'([^\']*)\')', re.I)
+
+# RSS boilerplate lines that are not article text (copyright, ads, subscribe banners).
+BOILER_PATTERNS = [
+    re.compile(r'ⓒ'),
+    re.compile(r'copyright', re.I),
+    re.compile(r'무단\s*전재'),
+    re.compile(r'무단전재'),
+    re.compile(r'재배포\s*금지'),
+    re.compile(r'재배포금지'),
+    re.compile(r'RSS\s*피드', re.I),
+    re.compile(r'기사\s*제보'),
+    re.compile(r'제보\s*(환영|는\s*)/'),
+    re.compile(r'^▶'),
+    re.compile(r'^☞'),
+    re.compile(r'이미지\s*확대'),
+    re.compile(r'사진\s*확대'),
+    re.compile(r'많이\s*본\s*뉴스'),
+    re.compile(r'추천\s*기사'),
+    re.compile(r'^광고\b'),
+    re.compile(r'^후원\b'),
+    re.compile(r'구독\s*(하기|신청|버튼)'),
+    re.compile(r'구독하고\s*알림'),
+]
+SENT_END_RE = re.compile(r'(?:[.!?…]|다\.)\s')
 
 
 def clean_text(s):
@@ -70,13 +110,72 @@ def clean_text(s):
     return s
 
 
-def clean_link(s):
-    s = (s or '').strip()
-    if not re.match(r'^https?://', s, re.I):
+def is_boiler(text):
+    if len(text) < 2:
+        return True
+    for rx in BOILER_PATTERNS:
+        if rx.search(text):
+            return True
+    return False
+
+
+def clean_body(raw):
+    """Turn an RSS description / content:encoded HTML blob into plain summary text."""
+    s = raw or ''
+    s = COMMENT_RE.sub(' ', s)
+    s = SCRIPT_STYLE_RE.sub(' ', s)
+    s = MEDIA_RE.sub(' ', s)
+    s = BLOCK_RE.sub('\n', s)
+    s = TAG_RE.sub(' ', s)
+    s = html.unescape(s)
+    s = s.replace('\xa0', ' ').replace('\u200b', '').replace('\ufeff', '')
+    lines = []
+    for line in s.split('\n'):
+        line = re.sub(r'\s+', ' ', line).strip()
+        if not line or is_boiler(line):
+            continue
+        lines.append(line)
+    text = re.sub(r'\s+', ' ', ' '.join(lines)).strip()
+    if len(text) > MAX_BODY:
+        cut = text[:MAX_BODY]
+        m = None
+        for hit in SENT_END_RE.finditer(cut):
+            m = hit
+        if m and m.end() >= MAX_BODY // 2:
+            cut = cut[:m.end()].strip()
+        else:
+            cut = cut[:MAX_BODY - 1].rstrip() + '…'
+        text = cut
+    return text
+
+
+def normalize_link(raw, base=''):
+    """Return an absolute https:// URL, or '' when the link is unusable."""
+    s = (raw or '').strip()
+    if not s:
+        return ''
+    s = html.unescape(s)
+    if s.startswith('//'):
+        s = 'https:' + s
+    elif base:
+        try:
+            s = urllib.parse.urljoin(base, s)
+        except Exception:
+            pass
+    if s.lower().startswith('http://'):
+        s = 'https://' + s[7:]
+    if not re.match(r'^https://', s, re.I):
         return ''
     if len(s) > 600 or re.search(r'\s', s):
         return ''
+    if not re.match(r'^https://[A-Za-z0-9.-]+\.[A-Za-z]{2,}(:\d+)?(/|$)', s):
+        return ''
     return s
+
+
+# Backwards-compatible alias (older callers imported clean_link).
+def clean_link(s, base=''):
+    return normalize_link(s, base)
 
 
 def parse_dt(s, now):
@@ -108,13 +207,44 @@ def parse_dt(s, now):
     return dt
 
 
-def fetch(url):
+def fetch(url, timeout=TIMEOUT):
     req = urllib.request.Request(url, headers={
         'User-Agent': UA,
         'Accept': 'application/rss+xml, application/xml, text/xml;q=0.9, */*;q=0.5',
     })
-    with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+    with urllib.request.urlopen(req, timeout=timeout) as r:
         return r.read()
+
+
+def feed_body(it):
+    """Best plain-text summary from the item's RSS text fields ('' if none)."""
+    best = ''
+    for tag in ('description', 'summary', CONTENT_ENCODED, 'content'):
+        raw = it.findtext(tag)
+        if not raw:
+            continue
+        text = clean_body(raw)
+        if len(text) > len(best):
+            best = text
+    return best
+
+
+def page_description(url):
+    """Fallback for feeds whose RSS has no text: the article page's meta description."""
+    try:
+        data = fetch(url, timeout=PAGE_TIMEOUT)
+    except Exception:
+        return ''
+    head = data[:200000].decode('utf-8', 'replace')
+    for m in META_RE.finditer(head):
+        cm = META_CONTENT_RE.search(m.group(0))
+        if not cm:
+            continue
+        val = cm.group(2) if cm.group(2) is not None else cm.group(3)
+        val = clean_body(html.unescape(val or ''))
+        if val and not val.lower().startswith('http'):
+            return val[:MAX_BODY]
+    return ''
 
 
 def parse_feed(label, url, now):
@@ -123,10 +253,11 @@ def parse_feed(label, url, now):
     ch = root.find('channel')
     if ch is None:
         return []
+    base = normalize_link(ch.findtext('link')) or url
     out = []
     for idx, it in enumerate(ch.findall('item')):
         title = clean_text(it.findtext('title'))
-        link = clean_link(it.findtext('link'))
+        link = normalize_link(it.findtext('link'), base)
         if not title or not link:
             continue
         if len(title) > MAX_TITLE:
@@ -138,6 +269,7 @@ def parse_feed(label, url, now):
             'title': title,
             'source': label,
             'link': link,
+            'body': feed_body(it),
             'dt': dt,
             'sort_dt': sort_dt,
             'feed_order': idx,
@@ -178,6 +310,18 @@ def build(now):
         if len(picked) >= MAX_ITEMS:
             break
 
+    # Feeds that only carry an image in <description> (e.g. 한겨레) have no RSS text:
+    # try the article page's meta description for a few of them.
+    fetched = 0
+    for it in picked:
+        if it['body'] or fetched >= MAX_PAGE_FETCH:
+            continue
+        fetched += 1
+        desc = page_description(it['link'])
+        if desc:
+            it['body'] = desc
+            print('  page description: %-8s %s' % (it['source'], it['link'][:70]))
+
     today = now.astimezone(KST).date()
     out = []
     for it in picked:
@@ -192,7 +336,9 @@ def build(now):
             'source': it['source'],
             'when': when,
             'published': published,
+            'url': it['link'],
             'link': it['link'],
+            'body': it['body'],
         })
     return out, ok_feeds
 
@@ -227,7 +373,10 @@ def main():
         json.dump(doc, f, ensure_ascii=False, separators=(',', ':'))
         f.write('\n')
     os.replace(tmp, out_path)
-    print('wrote', out_path, '(%d items from %d feeds)' % (len(items), ok_feeds))
+    size = os.path.getsize(out_path)
+    n_body = sum(1 for it in items if it.get('body'))
+    print('wrote', out_path, '(%d items from %d feeds, %d bytes, %d with body)' % (
+        len(items), ok_feeds, size, n_body))
     for it in items[:5]:
         print('  -', it['source'], it['when'], it['title'][:50], it['link'])
     return 0

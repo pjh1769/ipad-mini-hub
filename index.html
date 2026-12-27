@@ -790,6 +790,501 @@ body.th-white .calCell.calSel .calCellIn{ border-color:#E6E6E6; background:#1E1E
   .calNavBtn{ min-width:44px; padding:0 8px; }
   .calActGrp .cbtn{ padding:0 10px; }
 }
+
+/* ---------------------------------------------------------------- 🔤 탭별 글자 크기
+   각 탭 패널(#pane-*)에 fs-sm / (기본) / fs-lg / fs-xl 클래스를 붙여 그 탭만 글자를 키우거나 줄인다.
+   iOS 8.4.1 호환: CSS var() 없이 클래스별 font-size 를 직접 지정. */
+.fsBar{ -webkit-flex-shrink:0; flex-shrink:0; padding:6px 4px 0; text-align:center; }
+.toolsWrap .fsBar, .radioWrap .fsBar, .calWrap .fsBar{ padding-top:0; }
+.ctlBar .fsBar{ padding:0; }
+.fsLabel{ display:inline-block; font-size:12px; font-weight:800; letter-spacing:0.04em; line-height:44px; vertical-align:top; margin:0 4px 6px 0; }
+.fsBtn{ font-weight:800; padding:0 10px; margin:0 4px 6px 0; }
+
+/* 🌙 시계 탭 */
+#pane-clock.fs-sm .clockHM{ font-size:75.7px; }
+#pane-clock.fs-lg .clockHM{ font-size:96.8px; }
+#pane-clock.fs-xl .clockHM{ font-size:105.6px; }
+@media (min-width:600px){
+  #pane-clock.fs-sm .clockHM{ font-size:144.5px; }
+  #pane-clock.fs-lg .clockHM{ font-size:184.8px; }
+  #pane-clock.fs-xl .clockHM{ font-size:201.6px; }
+}
+@media (min-width:900px){
+  #pane-clock.fs-sm .clockHM{ font-size:192.6px; }
+  #pane-clock.fs-lg .clockHM{ font-size:246.4px; }
+  #pane-clock.fs-xl .clockHM{ font-size:268.8px; }
+}
+#pane-clock.fs-sm .clockSec{ font-size:25.8px; }
+#pane-clock.fs-lg .clockSec{ font-size:33px; }
+#pane-clock.fs-xl .clockSec{ font-size:36px; }
+@media (min-width:600px){
+  #pane-clock.fs-sm .clockSec{ font-size:43px; }
+  #pane-clock.fs-lg .clockSec{ font-size:55px; }
+  #pane-clock.fs-xl .clockSec{ font-size:60px; }
+}
+@media (min-width:900px){
+  #pane-clock.fs-sm .clockSec{ font-size:55px; }
+  #pane-clock.fs-lg .clockSec{ font-size:70.4px; }
+  #pane-clock.fs-xl .clockSec{ font-size:76.8px; }
+}
+#pane-clock.fs-sm .clockAmpm{ font-size:15.3px; }
+#pane-clock.fs-lg .clockAmpm{ font-size:20.2px; }
+#pane-clock.fs-xl .clockAmpm{ font-size:22.5px; }
+@media (min-width:600px){
+  #pane-clock.fs-sm .clockAmpm{ font-size:20.4px; }
+  #pane-clock.fs-lg .clockAmpm{ font-size:26.9px; }
+  #pane-clock.fs-xl .clockAmpm{ font-size:30px; }
+}
+@media (min-width:900px){
+  #pane-clock.fs-sm .clockAmpm{ font-size:22.1px; }
+  #pane-clock.fs-lg .clockAmpm{ font-size:29.1px; }
+  #pane-clock.fs-xl .clockAmpm{ font-size:32.5px; }
+}
+#pane-clock.fs-sm .clockDate{ font-size:13.6px; }
+#pane-clock.fs-lg .clockDate{ font-size:17.9px; }
+#pane-clock.fs-xl .clockDate{ font-size:20px; }
+@media (min-width:600px){
+  #pane-clock.fs-sm .clockDate{ font-size:17px; }
+  #pane-clock.fs-lg .clockDate{ font-size:22.4px; }
+  #pane-clock.fs-xl .clockDate{ font-size:25px; }
+}
+@media (min-width:900px){
+  #pane-clock.fs-sm .clockDate{ font-size:19.6px; }
+  #pane-clock.fs-lg .clockDate{ font-size:25.8px; }
+  #pane-clock.fs-xl .clockDate{ font-size:28.8px; }
+}
+#pane-clock.fs-sm .wxTemp{ font-size:39.6px; }
+#pane-clock.fs-lg .wxTemp{ font-size:50.6px; }
+#pane-clock.fs-xl .wxTemp{ font-size:55.2px; }
+@media (min-width:600px){
+  #pane-clock.fs-sm .wxTemp{ font-size:65.4px; }
+  #pane-clock.fs-lg .wxTemp{ font-size:83.6px; }
+  #pane-clock.fs-xl .wxTemp{ font-size:91.2px; }
+}
+@media (min-width:900px){
+  #pane-clock.fs-sm .wxTemp{ font-size:82.6px; }
+  #pane-clock.fs-lg .wxTemp{ font-size:105.6px; }
+  #pane-clock.fs-xl .wxTemp{ font-size:115.2px; }
+}
+#pane-clock.fs-sm .wxInfo{ font-size:10.6px; }
+#pane-clock.fs-lg .wxInfo{ font-size:14px; }
+#pane-clock.fs-xl .wxInfo{ font-size:15.6px; }
+@media (min-width:600px){
+  #pane-clock.fs-sm .wxInfo{ font-size:14.5px; }
+  #pane-clock.fs-lg .wxInfo{ font-size:19px; }
+  #pane-clock.fs-xl .wxInfo{ font-size:21.3px; }
+}
+@media (min-width:900px){
+  #pane-clock.fs-sm .wxInfo{ font-size:17px; }
+  #pane-clock.fs-lg .wxInfo{ font-size:22.4px; }
+  #pane-clock.fs-xl .wxInfo{ font-size:25px; }
+}
+#pane-clock.fs-sm .ddChip{ font-size:11.9px; }
+#pane-clock.fs-lg .ddChip{ font-size:15.7px; }
+#pane-clock.fs-xl .ddChip{ font-size:17.5px; }
+#pane-clock.fs-sm .fsTip{ font-size:9.8px; }
+#pane-clock.fs-lg .fsTip{ font-size:12.9px; }
+#pane-clock.fs-xl .fsTip{ font-size:14.4px; }
+#pane-clock.fs-sm .ctlLabel{ font-size:10.2px; }
+#pane-clock.fs-lg .ctlLabel{ font-size:13.4px; }
+#pane-clock.fs-xl .ctlLabel{ font-size:15px; }
+#pane-clock.fs-sm .cbtn{ font-size:11.9px; }
+#pane-clock.fs-lg .cbtn{ font-size:15.7px; }
+#pane-clock.fs-xl .cbtn{ font-size:17.5px; }
+/* 🖥 시계 전체화면: 글자 크기 바(.ctlBar)는 숨겨지고, 비율만 시계 숫자에 반영(화면 넘침 0) */
+#app.fsOn #pane-clock.fs-sm .clockHM{ font-size:98.6px; }
+#app.fsOn #pane-clock.fs-sm .clockSec{ font-size:37px; }
+#app.fsOn #pane-clock.fs-sm .clockAmpm{ font-size:17px; }
+#app.fsOn #pane-clock.fs-sm .clockDate{ font-size:14.5px; }
+#app.fsOn #pane-clock.fs-sm .wxTemp{ font-size:52.8px; }
+#app.fsOn #pane-clock.fs-sm .wxInfo{ font-size:11.9px; }
+#app.fsOn #pane-clock.fs-lg .clockHM{ font-size:118.7px; }
+#app.fsOn #pane-clock.fs-lg .clockSec{ font-size:44.5px; }
+#app.fsOn #pane-clock.fs-lg .clockAmpm{ font-size:22.4px; }
+#app.fsOn #pane-clock.fs-lg .clockDate{ font-size:19px; }
+#app.fsOn #pane-clock.fs-lg .wxTemp{ font-size:63.6px; }
+#app.fsOn #pane-clock.fs-lg .wxInfo{ font-size:15.7px; }
+#app.fsOn #pane-clock.fs-xl .clockHM{ font-size:121px; }
+#app.fsOn #pane-clock.fs-xl .clockSec{ font-size:45.4px; }
+#app.fsOn #pane-clock.fs-xl .clockAmpm{ font-size:25px; }
+#app.fsOn #pane-clock.fs-xl .clockDate{ font-size:21.3px; }
+#app.fsOn #pane-clock.fs-xl .wxTemp{ font-size:64.8px; }
+#app.fsOn #pane-clock.fs-xl .wxInfo{ font-size:17.5px; }
+@media (min-width:600px){
+  #app.fsOn #pane-clock.fs-sm .clockHM{ font-size:204.2px; }
+  #app.fsOn #pane-clock.fs-sm .clockSec{ font-size:63.4px; }
+  #app.fsOn #pane-clock.fs-sm .clockAmpm{ font-size:23.8px; }
+  #app.fsOn #pane-clock.fs-sm .clockDate{ font-size:20.4px; }
+  #app.fsOn #pane-clock.fs-sm .wxTemp{ font-size:91.5px; }
+  #app.fsOn #pane-clock.fs-sm .wxInfo{ font-size:17px; }
+  #app.fsOn #pane-clock.fs-lg .clockHM{ font-size:245.9px; }
+  #app.fsOn #pane-clock.fs-lg .clockSec{ font-size:76.3px; }
+  #app.fsOn #pane-clock.fs-lg .clockAmpm{ font-size:31.4px; }
+  #app.fsOn #pane-clock.fs-lg .clockDate{ font-size:26.9px; }
+  #app.fsOn #pane-clock.fs-lg .wxTemp{ font-size:110.2px; }
+  #app.fsOn #pane-clock.fs-lg .wxInfo{ font-size:22.4px; }
+  #app.fsOn #pane-clock.fs-xl .clockHM{ font-size:250.6px; }
+  #app.fsOn #pane-clock.fs-xl .clockSec{ font-size:77.8px; }
+  #app.fsOn #pane-clock.fs-xl .clockAmpm{ font-size:35px; }
+  #app.fsOn #pane-clock.fs-xl .clockDate{ font-size:30px; }
+  #app.fsOn #pane-clock.fs-xl .wxTemp{ font-size:112.3px; }
+  #app.fsOn #pane-clock.fs-xl .wxInfo{ font-size:25px; }
+}
+@media (min-width:900px){
+  #app.fsOn #pane-clock.fs-sm .clockHM{ font-size:264px; }
+  #app.fsOn #pane-clock.fs-sm .clockSec{ font-size:81px; }
+  #app.fsOn #pane-clock.fs-sm .clockAmpm{ font-size:25.5px; }
+  #app.fsOn #pane-clock.fs-sm .clockDate{ font-size:23.8px; }
+  #app.fsOn #pane-clock.fs-sm .wxTemp{ font-size:110.9px; }
+  #app.fsOn #pane-clock.fs-sm .wxInfo{ font-size:20.4px; }
+  #app.fsOn #pane-clock.fs-lg .clockHM{ font-size:318px; }
+  #app.fsOn #pane-clock.fs-lg .clockSec{ font-size:97.5px; }
+  #app.fsOn #pane-clock.fs-lg .clockAmpm{ font-size:33.6px; }
+  #app.fsOn #pane-clock.fs-lg .clockDate{ font-size:31.4px; }
+  #app.fsOn #pane-clock.fs-lg .wxTemp{ font-size:133.6px; }
+  #app.fsOn #pane-clock.fs-lg .wxInfo{ font-size:26.9px; }
+  #app.fsOn #pane-clock.fs-xl .clockHM{ font-size:324px; }
+  #app.fsOn #pane-clock.fs-xl .clockSec{ font-size:99.4px; }
+  #app.fsOn #pane-clock.fs-xl .clockAmpm{ font-size:37.5px; }
+  #app.fsOn #pane-clock.fs-xl .clockDate{ font-size:35px; }
+  #app.fsOn #pane-clock.fs-xl .wxTemp{ font-size:136.1px; }
+  #app.fsOn #pane-clock.fs-xl .wxInfo{ font-size:30px; }
+}
+/* 가로 1024×768처럼 높이가 짧은 화면: 시계 숫자를 더 키우면 세로로 잘리므로 확대 폭을 줄인다(12시간제 오전/오후 줄 포함) */
+@media (min-width:900px) and (max-height:820px){
+  #pane-clock.fs-lg .clockHM{ font-size:237px; }
+  #pane-clock.fs-lg .clockSec{ font-size:67.8px; }
+  #pane-clock.fs-lg .clockDate{ font-size:24.8px; }
+  #pane-clock.fs-lg .clockAmpm{ font-size:26px; }
+  #pane-clock.fs-lg .wxTemp{ font-size:101px; }
+  #pane-clock.fs-lg .wxInfo{ font-size:21.6px; }
+  #pane-clock.fs-xl .clockHM{ font-size:244px; }
+  #pane-clock.fs-xl .clockSec{ font-size:70.4px; }
+  #pane-clock.fs-xl .clockDate{ font-size:26.5px; }
+  #pane-clock.fs-xl .clockAmpm{ font-size:26px; }
+  #pane-clock.fs-xl .wxTemp{ font-size:104px; }
+  #pane-clock.fs-xl .wxInfo{ font-size:23px; }
+}
+/* 사파리 주소창이 보이는 등 높이가 더 짧은 가로 화면(≤720px): 보통·크게·아주 크게 순서를 지키며 시계가 다 보이게 줄임 */
+@media (min-width:900px) and (max-height:720px){
+  #pane-clock .clockHM{ font-size:190px; }
+  #pane-clock .clockSec{ font-size:54px; }
+  #pane-clock .clockDate{ font-size:19px; }
+  #pane-clock .clockAmpm{ font-size:22px; }
+  #pane-clock .wxTemp{ font-size:80px; }
+  #pane-clock .wxInfo{ font-size:17.5px; }
+  #pane-clock.fs-lg .clockHM{ font-size:200px; }
+  #pane-clock.fs-lg .clockSec{ font-size:58px; }
+  #pane-clock.fs-lg .clockDate{ font-size:21px; }
+  #pane-clock.fs-lg .clockAmpm{ font-size:23px; }
+  #pane-clock.fs-lg .wxTemp{ font-size:86px; }
+  #pane-clock.fs-lg .wxInfo{ font-size:18.5px; }
+  #pane-clock.fs-xl .clockHM{ font-size:204px; }
+  #pane-clock.fs-xl .clockSec{ font-size:59px; }
+  #pane-clock.fs-xl .clockDate{ font-size:21.5px; }
+  #pane-clock.fs-xl .clockAmpm{ font-size:21px; }
+  #pane-clock.fs-xl .wxTemp{ font-size:88px; }
+  #pane-clock.fs-xl .wxInfo{ font-size:19px; }
+}
+/* 좁은 화면(≤599px) 12시간제 아주 크게: 오전/오후 줄까지 넣어도 세로로 잘리지 않게 */
+@media (max-width:599px){
+  #pane-clock.fs-xl .clockHM{ font-size:98px; }
+  #pane-clock.fs-xl .clockAmpm{ font-size:16.5px; }
+}
+
+/* ⏱ 타이머 탭 */
+#pane-timer.fs-sm .timerDisp{ font-size:72.2px; }
+#pane-timer.fs-lg .timerDisp{ font-size:92.4px; }
+#pane-timer.fs-xl .timerDisp{ font-size:100.8px; }
+@media (min-width:600px){
+  #pane-timer.fs-sm .timerDisp{ font-size:129px; }
+  #pane-timer.fs-lg .timerDisp{ font-size:165px; }
+  #pane-timer.fs-xl .timerDisp{ font-size:180px; }
+}
+@media (min-width:900px){
+  #pane-timer.fs-sm .timerDisp{ font-size:168.6px; }
+  #pane-timer.fs-lg .timerDisp{ font-size:215.6px; }
+  #pane-timer.fs-xl .timerDisp{ font-size:235.2px; }
+}
+#pane-timer.fs-sm .timerLabel{ font-size:13.6px; }
+#pane-timer.fs-lg .timerLabel{ font-size:17.9px; }
+#pane-timer.fs-xl .timerLabel{ font-size:20px; }
+@media (min-width:600px){
+  #pane-timer.fs-sm .timerLabel{ font-size:16.2px; }
+  #pane-timer.fs-lg .timerLabel{ font-size:21.3px; }
+  #pane-timer.fs-xl .timerLabel{ font-size:23.8px; }
+}
+#pane-timer.fs-sm .pbtn{ font-size:12.8px; }
+#pane-timer.fs-lg .pbtn{ font-size:16.8px; }
+#pane-timer.fs-xl .pbtn{ font-size:18.8px; }
+@media (min-width:600px){
+  #pane-timer.fs-sm .pbtn{ font-size:13.6px; }
+  #pane-timer.fs-lg .pbtn{ font-size:17.9px; }
+  #pane-timer.fs-xl .pbtn{ font-size:20px; }
+}
+#pane-timer.fs-sm .bbtn{ font-size:14.5px; }
+#pane-timer.fs-lg .bbtn{ font-size:19px; }
+#pane-timer.fs-xl .bbtn{ font-size:21.3px; }
+@media (min-width:600px){
+  #pane-timer.fs-sm .bbtn{ font-size:16.2px; }
+  #pane-timer.fs-lg .bbtn{ font-size:21.3px; }
+  #pane-timer.fs-xl .bbtn{ font-size:23.8px; }
+}
+#pane-timer.fs-sm .minInput{ font-size:15.3px; }
+#pane-timer.fs-lg .minInput{ font-size:20.2px; }
+#pane-timer.fs-xl .minInput{ font-size:22.5px; }
+#pane-timer.fs-sm .focusCount{ font-size:11.9px; }
+#pane-timer.fs-lg .focusCount{ font-size:15.7px; }
+#pane-timer.fs-xl .focusCount{ font-size:17.5px; }
+#pane-timer.fs-sm .ctlLabel{ font-size:10.2px; }
+#pane-timer.fs-lg .ctlLabel{ font-size:13.4px; }
+#pane-timer.fs-xl .ctlLabel{ font-size:15px; }
+#pane-timer.fs-sm .cbtn{ font-size:11.9px; }
+#pane-timer.fs-lg .cbtn{ font-size:15.7px; }
+#pane-timer.fs-xl .cbtn{ font-size:17.5px; }
+
+/* 🔗 도구 탭 (뉴스 목록 · 인앱 기사 본문 포함) */
+#pane-tools.fs-sm .secTitle{ font-size:11.1px; }
+#pane-tools.fs-lg .secTitle{ font-size:14.6px; }
+#pane-tools.fs-xl .secTitle{ font-size:16.3px; }
+#pane-tools.fs-sm .fld{ font-size:13.6px; }
+#pane-tools.fs-lg .fld{ font-size:17.9px; }
+#pane-tools.fs-xl .fld{ font-size:20px; }
+#pane-tools.fs-sm .cbtn{ font-size:11.9px; }
+#pane-tools.fs-lg .cbtn{ font-size:15.7px; }
+#pane-tools.fs-xl .cbtn{ font-size:17.5px; }
+#pane-tools.fs-sm .hint{ font-size:10.6px; }
+#pane-tools.fs-lg .hint{ font-size:14px; }
+#pane-tools.fs-xl .hint{ font-size:15.6px; }
+#pane-tools.fs-sm .cardTitle{ font-size:17px; }
+#pane-tools.fs-lg .cardTitle{ font-size:22.4px; }
+#pane-tools.fs-xl .cardTitle{ font-size:25px; }
+#pane-tools.fs-sm .cardSub{ font-size:11.1px; }
+#pane-tools.fs-lg .cardSub{ font-size:14.6px; }
+#pane-tools.fs-xl .cardSub{ font-size:16.3px; }
+#pane-tools.fs-sm .cardIcon{ font-size:28.9px; }
+#pane-tools.fs-lg .cardIcon{ font-size:38.1px; }
+#pane-tools.fs-xl .cardIcon{ font-size:42.5px; }
+#pane-tools.fs-sm .cardArrow{ font-size:23.8px; }
+#pane-tools.fs-lg .cardArrow{ font-size:31.4px; }
+#pane-tools.fs-xl .cardArrow{ font-size:35px; }
+#pane-tools.fs-sm .delBtn{ font-size:13.6px; }
+#pane-tools.fs-lg .delBtn{ font-size:17.9px; }
+#pane-tools.fs-xl .delBtn{ font-size:20px; }
+#pane-tools.fs-sm .ytMsg{ font-size:10.6px; }
+#pane-tools.fs-lg .ytMsg{ font-size:14px; }
+#pane-tools.fs-xl .ytMsg{ font-size:15.6px; }
+#pane-tools.fs-sm .ytHistTitle{ font-size:11.1px; }
+#pane-tools.fs-lg .ytHistTitle{ font-size:14.6px; }
+#pane-tools.fs-xl .ytHistTitle{ font-size:16.3px; }
+#pane-tools.fs-sm .ytRowId{ font-size:12.8px; }
+#pane-tools.fs-lg .ytRowId{ font-size:16.8px; }
+#pane-tools.fs-xl .ytRowId{ font-size:18.8px; }
+#pane-tools.fs-sm .ytEmpty{ font-size:11.1px; }
+#pane-tools.fs-lg .ytEmpty{ font-size:14.6px; }
+#pane-tools.fs-xl .ytEmpty{ font-size:16.3px; }
+#pane-tools.fs-sm .newsMeta{ font-size:10.2px; }
+#pane-tools.fs-lg .newsMeta{ font-size:13.4px; }
+#pane-tools.fs-xl .newsMeta{ font-size:15px; }
+#pane-tools.fs-sm .newsTitle{ font-size:12.8px; }
+#pane-tools.fs-lg .newsTitle{ font-size:16.8px; }
+#pane-tools.fs-xl .newsTitle{ font-size:18.8px; }
+#pane-tools.fs-sm .newsSrc{ font-size:10.2px; }
+#pane-tools.fs-lg .newsSrc{ font-size:13.4px; }
+#pane-tools.fs-xl .newsSrc{ font-size:15px; }
+#pane-tools.fs-sm .newsEmpty{ font-size:11.1px; }
+#pane-tools.fs-lg .newsEmpty{ font-size:14.6px; }
+#pane-tools.fs-xl .newsEmpty{ font-size:16.3px; }
+#pane-tools.fs-sm .nrTitle{ font-size:17px; }
+#pane-tools.fs-lg .nrTitle{ font-size:22.4px; }
+#pane-tools.fs-xl .nrTitle{ font-size:25px; }
+#pane-tools.fs-sm .nrMeta{ font-size:10.2px; }
+#pane-tools.fs-lg .nrMeta{ font-size:13.4px; }
+#pane-tools.fs-xl .nrMeta{ font-size:15px; }
+#pane-tools.fs-sm .nrP{ font-size:14px; }
+#pane-tools.fs-lg .nrP{ font-size:18.5px; }
+#pane-tools.fs-xl .nrP{ font-size:20.6px; }
+#pane-tools.fs-sm .nrEmpty{ font-size:11.9px; }
+#pane-tools.fs-lg .nrEmpty{ font-size:15.7px; }
+#pane-tools.fs-xl .nrEmpty{ font-size:17.5px; }
+#pane-tools.fs-sm .nrNote{ font-size:11.1px; }
+#pane-tools.fs-lg .nrNote{ font-size:14.6px; }
+#pane-tools.fs-xl .nrNote{ font-size:16.3px; }
+
+/* 📻 라디오 탭 */
+#pane-radio.fs-sm .radNowLabel{ font-size:10.2px; }
+#pane-radio.fs-lg .radNowLabel{ font-size:13.4px; }
+#pane-radio.fs-xl .radNowLabel{ font-size:15px; }
+#pane-radio.fs-sm .radNowStatus{ font-size:10.6px; }
+#pane-radio.fs-lg .radNowStatus{ font-size:14px; }
+#pane-radio.fs-xl .radNowStatus{ font-size:15.6px; }
+#pane-radio.fs-sm .radNowName{ font-size:17.9px; }
+#pane-radio.fs-lg .radNowName{ font-size:23.5px; }
+#pane-radio.fs-xl .radNowName{ font-size:26.3px; }
+#pane-radio.fs-sm .radNowSub{ font-size:10.6px; }
+#pane-radio.fs-lg .radNowSub{ font-size:14px; }
+#pane-radio.fs-xl .radNowSub{ font-size:15.6px; }
+#pane-radio.fs-sm .radTimerLeft{ font-size:11.1px; }
+#pane-radio.fs-lg .radTimerLeft{ font-size:14.6px; }
+#pane-radio.fs-xl .radTimerLeft{ font-size:16.3px; }
+#pane-radio.fs-sm .radTB{ font-size:11.9px; }
+#pane-radio.fs-lg .radTB{ font-size:15.7px; }
+#pane-radio.fs-xl .radTB{ font-size:17.5px; }
+#pane-radio.fs-sm .secTitle{ font-size:11.1px; }
+#pane-radio.fs-lg .secTitle{ font-size:14.6px; }
+#pane-radio.fs-xl .secTitle{ font-size:16.3px; }
+#pane-radio.fs-sm .radRowName{ font-size:13.6px; }
+#pane-radio.fs-lg .radRowName{ font-size:17.9px; }
+#pane-radio.fs-xl .radRowName{ font-size:20px; }
+#pane-radio.fs-sm .radRowDesc{ font-size:10.2px; }
+#pane-radio.fs-lg .radRowDesc{ font-size:13.4px; }
+#pane-radio.fs-xl .radRowDesc{ font-size:15px; }
+#pane-radio.fs-sm .radRowGo{ font-size:10.6px; }
+#pane-radio.fs-lg .radRowGo{ font-size:14px; }
+#pane-radio.fs-xl .radRowGo{ font-size:15.6px; }
+#pane-radio.fs-sm .radDelBtn{ font-size:12.8px; }
+#pane-radio.fs-lg .radDelBtn{ font-size:16.8px; }
+#pane-radio.fs-xl .radDelBtn{ font-size:18.8px; }
+#pane-radio.fs-sm .radCustomTitle{ font-size:11.1px; }
+#pane-radio.fs-lg .radCustomTitle{ font-size:14.6px; }
+#pane-radio.fs-xl .radCustomTitle{ font-size:16.3px; }
+#pane-radio.fs-sm .radEmpty{ font-size:10.6px; }
+#pane-radio.fs-lg .radEmpty{ font-size:14px; }
+#pane-radio.fs-xl .radEmpty{ font-size:15.6px; }
+#pane-radio.fs-sm .fld{ font-size:13.6px; }
+#pane-radio.fs-lg .fld{ font-size:17.9px; }
+#pane-radio.fs-xl .fld{ font-size:20px; }
+#pane-radio.fs-sm .cbtn{ font-size:11.9px; }
+#pane-radio.fs-lg .cbtn{ font-size:15.7px; }
+#pane-radio.fs-xl .cbtn{ font-size:17.5px; }
+#pane-radio.fs-sm .hint{ font-size:10.6px; }
+#pane-radio.fs-lg .hint{ font-size:14px; }
+#pane-radio.fs-xl .hint{ font-size:15.6px; }
+
+/* 📅 캘린더 탭 */
+#pane-calendar.fs-sm .calLockIcon{ font-size:28.9px; }
+#pane-calendar.fs-lg .calLockIcon{ font-size:38.1px; }
+#pane-calendar.fs-xl .calLockIcon{ font-size:42.5px; }
+#pane-calendar.fs-sm .calLockTitle{ font-size:17.9px; }
+#pane-calendar.fs-lg .calLockTitle{ font-size:23.5px; }
+#pane-calendar.fs-xl .calLockTitle{ font-size:26.3px; }
+#pane-calendar.fs-sm .calLockSub{ font-size:11.1px; }
+#pane-calendar.fs-lg .calLockSub{ font-size:14.6px; }
+#pane-calendar.fs-xl .calLockSub{ font-size:16.3px; }
+#pane-calendar.fs-sm .calUnlockBtn{ font-size:13.6px; }
+#pane-calendar.fs-lg .calUnlockBtn{ font-size:17.9px; }
+#pane-calendar.fs-xl .calUnlockBtn{ font-size:20px; }
+#pane-calendar.fs-sm .calLockMsg{ font-size:11.1px; }
+#pane-calendar.fs-lg .calLockMsg{ font-size:14.6px; }
+#pane-calendar.fs-xl .calLockMsg{ font-size:16.3px; }
+#pane-calendar.fs-sm .cbtn{ font-size:11.9px; }
+#pane-calendar.fs-lg .cbtn{ font-size:15.7px; }
+#pane-calendar.fs-xl .cbtn{ font-size:17.5px; }
+#pane-calendar.fs-sm .fld{ font-size:13.6px; }
+#pane-calendar.fs-lg .fld{ font-size:17.9px; }
+#pane-calendar.fs-xl .fld{ font-size:20px; }
+#pane-calendar.fs-sm .hint{ font-size:10.6px; }
+#pane-calendar.fs-lg .hint{ font-size:14px; }
+#pane-calendar.fs-xl .hint{ font-size:15.6px; }
+#pane-calendar.fs-sm .calNavBtn{ font-size:17px; }
+#pane-calendar.fs-lg .calNavBtn{ font-size:22.4px; }
+#pane-calendar.fs-xl .calNavBtn{ font-size:25px; }
+#pane-calendar.fs-sm .calMeta{ font-size:10.2px; }
+#pane-calendar.fs-lg .calMeta{ font-size:13.4px; }
+#pane-calendar.fs-xl .calMeta{ font-size:15px; }
+#pane-calendar.fs-sm .calBadge{ font-size:9.4px; }
+#pane-calendar.fs-lg .calBadge{ font-size:12.3px; }
+#pane-calendar.fs-xl .calBadge{ font-size:13.8px; }
+#pane-calendar.fs-sm .calWd{ font-size:10.2px; }
+#pane-calendar.fs-lg .calWd{ font-size:13.4px; }
+#pane-calendar.fs-xl .calWd{ font-size:15px; }
+#pane-calendar.fs-sm .calCellLbl{ font-size:8.1px; }
+#pane-calendar.fs-lg .calCellLbl{ font-size:10.6px; }
+#pane-calendar.fs-xl .calCellLbl{ font-size:11.9px; }
+@media (min-width:600px){
+  #pane-calendar.fs-sm .calCellLbl{ font-size:8.1px; }
+  #pane-calendar.fs-lg .calCellLbl{ font-size:10.6px; }
+  #pane-calendar.fs-xl .calCellLbl{ font-size:11.9px; }
+}
+#pane-calendar.fs-sm .calDayGroup{ font-size:11.1px; }
+#pane-calendar.fs-lg .calDayGroup{ font-size:14.6px; }
+#pane-calendar.fs-xl .calDayGroup{ font-size:16.3px; }
+#pane-calendar.fs-sm .calDayToday{ font-size:9.4px; }
+#pane-calendar.fs-lg .calDayToday{ font-size:12.3px; }
+#pane-calendar.fs-xl .calDayToday{ font-size:13.8px; }
+#pane-calendar.fs-sm .calEvTime{ font-size:10.6px; }
+#pane-calendar.fs-lg .calEvTime{ font-size:14px; }
+#pane-calendar.fs-xl .calEvTime{ font-size:15.6px; }
+#pane-calendar.fs-sm .calEvTitle{ font-size:13.6px; }
+#pane-calendar.fs-lg .calEvTitle{ font-size:17.9px; }
+#pane-calendar.fs-xl .calEvTitle{ font-size:20px; }
+@media (min-width:600px){
+  #pane-calendar.fs-sm .calEvTitle{ font-size:14.5px; }
+  #pane-calendar.fs-lg .calEvTitle{ font-size:19px; }
+  #pane-calendar.fs-xl .calEvTitle{ font-size:21.3px; }
+}
+#pane-calendar.fs-sm .calEvLoc{ font-size:10.2px; }
+#pane-calendar.fs-lg .calEvLoc{ font-size:13.4px; }
+#pane-calendar.fs-xl .calEvLoc{ font-size:15px; }
+#pane-calendar.fs-sm .calEmpty{ font-size:11.1px; }
+#pane-calendar.fs-lg .calEmpty{ font-size:14.6px; }
+#pane-calendar.fs-xl .calEmpty{ font-size:16.3px; }
+#pane-calendar.fs-sm .calStatus{ font-size:9.8px; }
+#pane-calendar.fs-lg .calStatus{ font-size:12.9px; }
+#pane-calendar.fs-xl .calStatus{ font-size:14.4px; }
+#pane-calendar.fs-sm .calPinInput{ font-size:21px; letter-spacing:0.28em; }
+#pane-calendar.fs-sm .calPinInput::-webkit-input-placeholder{ font-size:13px; }
+#pane-calendar.fs-lg .calPinInput{ font-size:26px; letter-spacing:0.22em; }
+#pane-calendar.fs-lg .calPinInput::-webkit-input-placeholder{ font-size:16.5px; }
+#pane-calendar.fs-xl .calPinInput{ font-size:27px; letter-spacing:0.2em; }
+#pane-calendar.fs-xl .calPinInput::-webkit-input-placeholder{ font-size:18.5px; }
+#pane-calendar.fs-sm .calMonthTitle{ font-size:16.2px; }
+#pane-calendar.fs-lg .calMonthTitle{ font-size:21.3px; }
+#pane-calendar.fs-xl .calMonthTitle{ font-size:23.8px; }
+@media (min-width:600px){
+  #pane-calendar.fs-sm .calMonthTitle{ font-size:17.9px; }
+  #pane-calendar.fs-lg .calMonthTitle{ font-size:23.5px; }
+  #pane-calendar.fs-xl .calMonthTitle{ font-size:26.3px; }
+}
+@media (max-width:420px){
+  #pane-calendar.fs-sm .calMonthTitle{ font-size:14.5px; }
+  #pane-calendar.fs-lg .calMonthTitle{ font-size:19px; }
+  #pane-calendar.fs-xl .calMonthTitle{ font-size:21.3px; }
+}
+/* 달력 날짜 칸: 글자가 커지면 숫자 원과 칸 높이도 함께 키워 잘림 방지 */
+#pane-calendar.fs-sm .calDay{ font-size:12.5px; min-width:24px; height:24px; line-height:24px; border-radius:12px; }
+#pane-calendar.fs-sm .calCell{ min-height:46px; }
+#pane-calendar.fs-sm .calCellIn{ min-height:42px; }
+#pane-calendar.fs-lg .calDay{ font-size:15.5px; min-width:29px; height:29px; line-height:29px; border-radius:15px; }
+#pane-calendar.fs-lg .calCell{ min-height:54px; }
+#pane-calendar.fs-lg .calCellIn{ min-height:50px; }
+#pane-calendar.fs-xl .calDay{ font-size:17.5px; min-width:33px; height:33px; line-height:33px; border-radius:17px; }
+#pane-calendar.fs-xl .calCell{ min-height:60px; }
+#pane-calendar.fs-xl .calCellIn{ min-height:56px; }
+@media (min-width:600px){
+  #pane-calendar.fs-sm .calDay{ font-size:13.5px; min-width:26px; height:26px; line-height:26px; border-radius:13px; }
+  #pane-calendar.fs-sm .calCell{ min-height:58px; }
+  #pane-calendar.fs-sm .calCellIn{ min-height:54px; }
+  #pane-calendar.fs-lg .calDay{ font-size:17px; min-width:32px; height:32px; line-height:32px; border-radius:16px; }
+  #pane-calendar.fs-lg .calCell{ min-height:70px; }
+  #pane-calendar.fs-lg .calCellIn{ min-height:66px; }
+  #pane-calendar.fs-xl .calDay{ font-size:19px; min-width:36px; height:36px; line-height:36px; border-radius:18px; }
+  #pane-calendar.fs-xl .calCell{ min-height:78px; }
+  #pane-calendar.fs-xl .calCellIn{ min-height:74px; }
+}
+
+/* 📰 인앱 기사 뷰어 (#newsReader) */
+.newsItem{ width:100%; text-align:left; }
+.newsReader{ display:block; padding:2px 0 2px; }
+.nrBar{ display:-webkit-box; display:-webkit-flex; display:flex; -webkit-box-align:center; -webkit-align-items:center; align-items:center; -webkit-box-pack:justify; -webkit-justify-content:space-between; justify-content:space-between; margin:2px 0 10px; }
+.nrBar .cbtn{ margin:0; }
+.nrTitle{ font-size:20px; font-weight:800; line-height:1.38; margin:2px 2px 0; }
+.nrMeta{ font-size:12px; font-weight:700; line-height:1.45; margin:6px 2px 12px; }
+.nrBody{ margin:0 2px; }
+.nrP{ font-size:16.5px; line-height:1.72; margin:0 0 12px; }
+.nrEmpty{ font-size:14px; line-height:1.6; margin:0 0 12px; }
+.nrNote{ font-size:13px; line-height:1.5; margin:2px 2px 12px; padding-top:9px; border-top:1px solid; }
+.nrFoot{ margin-top:2px; }
 </style>
 </head>
 <body class="th-amber">
@@ -849,6 +1344,13 @@ body.th-white .calCell.calSel .calCellIn{ border-color:#E6E6E6; background:#1E1E
         <button type="button" id="btnBurn" class="cbtn tOn">번인 방지 켬</button>
         <button type="button" id="btnDday" class="cbtn tSoftBg tSub">D-Day 편집</button>
         <button type="button" id="btnFs" class="cbtn tSoftBg tSub" aria-label="전체화면 켜기">전체화면</button>
+        <span id="fsBar-clock" class="ctlGrp ctlNowrap fsGrp" role="group" aria-label="시계 탭 글자 크기">
+          <span class="ctlLabel tMuted fsLabel" aria-hidden="true">가</span>
+          <button type="button" class="cbtn tSoftBg tSub fsBtn" data-fs-tab="clock" data-fs="0">작게</button>
+          <button type="button" class="cbtn tOn fsBtn" data-fs-tab="clock" data-fs="1">보통</button>
+          <button type="button" class="cbtn tSoftBg tSub fsBtn" data-fs-tab="clock" data-fs="2">크게</button>
+          <button type="button" class="cbtn tSoftBg tSub fsBtn" data-fs-tab="clock" data-fs="3">아주 크게</button>
+        </span>
       </div>
       <div class="ctlRow">
         <span class="ctlGrp ctlNowrap">
@@ -872,6 +1374,13 @@ body.th-white .calCell.calSel .calCellIn{ border-color:#E6E6E6; background:#1E1E
 
   <!-- ============================== ⏱ 타이머 ============================== -->
   <section id="pane-timer" class="pane">
+    <div id="fsBar-timer" class="fsBar" role="group" aria-label="타이머 탭 글자 크기">
+      <span class="fsLabel tMuted" aria-hidden="true">가</span>
+      <button type="button" class="cbtn tSoftBg tSub fsBtn" data-fs-tab="timer" data-fs="0">작게</button>
+      <button type="button" class="cbtn tOn fsBtn" data-fs-tab="timer" data-fs="1">보통</button>
+      <button type="button" class="cbtn tSoftBg tSub fsBtn" data-fs-tab="timer" data-fs="2">크게</button>
+      <button type="button" class="cbtn tSoftBg tSub fsBtn" data-fs-tab="timer" data-fs="3">아주 크게</button>
+    </div>
     <div class="timerTop">
       <button type="button" class="pbtn tOn presetBtn" data-key="p25" data-min="25" data-type="focus" data-label="25분 집중">25분 집중</button>
       <button type="button" class="pbtn tSoftBg tSub presetBtn" data-key="p50" data-min="50" data-type="focus" data-label="50분 딥워크">50분 딥워크</button>
@@ -904,6 +1413,13 @@ body.th-white .calCell.calSel .calCellIn{ border-color:#E6E6E6; background:#1E1E
   <!-- ============================== 🔗 도구 ============================== -->
   <section id="pane-tools" class="pane">
     <div class="toolsWrap">
+      <div id="fsBar-tools" class="fsBar" role="group" aria-label="도구 탭 글자 크기">
+        <span class="fsLabel tMuted" aria-hidden="true">가</span>
+        <button type="button" class="cbtn tSoftBg tSub fsBtn" data-fs-tab="tools" data-fs="0">작게</button>
+        <button type="button" class="cbtn tOn fsBtn" data-fs-tab="tools" data-fs="1">보통</button>
+        <button type="button" class="cbtn tSoftBg tSub fsBtn" data-fs-tab="tools" data-fs="2">크게</button>
+        <button type="button" class="cbtn tSoftBg tSub fsBtn" data-fs-tab="tools" data-fs="3">아주 크게</button>
+      </div>
       <div id="qBox" class="searchBox tCard">
         <div class="secTitle tSub">🔍 바로 검색</div>
         <input id="qInput" class="fld tMain qInput" type="text" placeholder="검색어를 입력하세요" maxlength="200" autocomplete="off" autocapitalize="off" autocorrect="off">
@@ -982,7 +1498,21 @@ body.th-white .calCell.calSel .calCellIn{ border-color:#E6E6E6; background:#1E1E
           <button type="button" id="newsRefresh" class="tSub newsRefresh" aria-label="뉴스 새로고침" title="새로고침"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4.5 A7.5 7.5 0 1 1 4.9 9.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M4.6 4.6 L4.9 9.6 L9.9 9.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
         <div id="newsList" class="newsList"></div>
-        <div class="hint"><span class="tMuted">글자만 가볍게 · 제목을 누르면 새 창으로 원문이 열립니다.</span></div>
+        <div id="newsReader" class="newsReader off" aria-live="polite">
+          <div class="nrBar">
+            <button type="button" id="nrBackTop" class="cbtn tSoftBg tSub nrBack">← 목록으로</button>
+            <a id="nrOpenTop" class="cbtn tAccentBg nrOpen off" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a>
+          </div>
+          <div id="nrTitle" class="nrTitle tMain"></div>
+          <div id="nrMeta" class="nrMeta tMuted"></div>
+          <div id="nrBody" class="nrBody"></div>
+          <div id="nrNote" class="nrNote tMuted tBrd off"></div>
+          <div class="nrBar nrFoot">
+            <button type="button" id="nrBackBottom" class="cbtn tSoftBg tSub nrBack">← 목록으로</button>
+            <a id="nrOpenBottom" class="cbtn tAccentBg nrOpen off" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a>
+          </div>
+        </div>
+        <div class="hint"><span class="tMuted">글자만 가볍게 · 기사를 누르면 허브 안에서 바로 보여요.</span></div>
       </div>
     </div>
   </section>
@@ -990,6 +1520,13 @@ body.th-white .calCell.calSel .calCellIn{ border-color:#E6E6E6; background:#1E1E
   <!-- ============================== 📻 라디오 ============================== -->
   <section id="pane-radio" class="pane">
     <div class="radioWrap">
+      <div id="fsBar-radio" class="fsBar" role="group" aria-label="라디오 탭 글자 크기">
+        <span class="fsLabel tMuted" aria-hidden="true">가</span>
+        <button type="button" class="cbtn tSoftBg tSub fsBtn" data-fs-tab="radio" data-fs="0">작게</button>
+        <button type="button" class="cbtn tOn fsBtn" data-fs-tab="radio" data-fs="1">보통</button>
+        <button type="button" class="cbtn tSoftBg tSub fsBtn" data-fs-tab="radio" data-fs="2">크게</button>
+        <button type="button" class="cbtn tSoftBg tSub fsBtn" data-fs-tab="radio" data-fs="3">아주 크게</button>
+      </div>
       <div id="radNow" class="radNow tCard">
         <div class="radNowHead">
           <span class="radNowLabel tMuted">지금 재생</span>
@@ -1043,6 +1580,13 @@ body.th-white .calCell.calSel .calCellIn{ border-color:#E6E6E6; background:#1E1E
   <!-- ============================== 📅 캘린더 (PIN 잠금 · 비공개 연동) ============================== -->
   <section id="pane-calendar" class="pane">
     <div class="calWrap">
+      <div id="fsBar-calendar" class="fsBar" role="group" aria-label="캘린더 탭 글자 크기">
+        <span class="fsLabel tMuted" aria-hidden="true">가</span>
+        <button type="button" class="cbtn tSoftBg tSub fsBtn" data-fs-tab="calendar" data-fs="0">작게</button>
+        <button type="button" class="cbtn tOn fsBtn" data-fs-tab="calendar" data-fs="1">보통</button>
+        <button type="button" class="cbtn tSoftBg tSub fsBtn" data-fs-tab="calendar" data-fs="2">크게</button>
+        <button type="button" class="cbtn tSoftBg tSub fsBtn" data-fs-tab="calendar" data-fs="3">아주 크게</button>
+      </div>
       <!-- PIN 잠금 화면: 잠금 해제 전에는 일정이 전혀 표시되지 않음 -->
       <div id="calLockView" class="calLock tCard">
         <div class="calLockIcon">🔒</div>
@@ -1192,6 +1736,7 @@ body.th-white .calCell.calSel .calCellIn{ border-color:#E6E6E6; background:#1E1E
   var LS_WX_LOC = 'ipadhub.v1.wxLoc';
   var LS_WX_ERR = 'ipadhub.v1.wxLastErr';
   var LS_RADIO = 'ipadhub.v1.radioCustom';
+  var LS_FONT = 'ipadhub.v1.fontScale';
   /* 📅 캘린더: 서버 주소는 localStorage, PIN·일정은 메모리와 sessionStorage(탭 저장소)에만 둔다 */
   var LS_CAL_SERVER = 'ipadhub.v1.calServer';
   var SS_CAL_PIN = 'ipadhub.cal.pin';
@@ -1263,6 +1808,9 @@ body.th-white .calCell.calSel .calCellIn{ border-color:#E6E6E6; background:#1E1E
   var clk = { h24: true, sec: true, dim: 0, burn: true };
   var theme = 'amber';
   var tab = 'clock';
+  /* 🔤 탭별 글자 크기: 0 작게(fs-sm) · 1 보통(기본) · 2 크게(fs-lg) · 3 아주 크게(fs-xl) */
+  var FONT_TABS = ['clock', 'timer', 'tools', 'radio', 'calendar'];
+  var fontScale = { clock: 1, timer: 1, tools: 1, radio: 1, calendar: 1 };
   var ddays = [];          /* [{ id, name, date:'YYYY-MM-DD' }] */
   var editingDd = null;    /* 수정 중인 D-Day id */
   var shortcuts = [];      /* [{ id, name, url }] */
@@ -1301,13 +1849,63 @@ body.th-white .calCell.calSel .calCellIn{ border-color:#E6E6E6; background:#1E1E
       var p = byId('pane-' + names[i]);
       var b = byId('tab-' + names[i]);
       if (names[i] === name) {
-        p.className = 'pane on';
+        p.className = paneClass(names[i], true);
         b.className = 'navBtn tOn';
       } else {
-        p.className = 'pane';
+        p.className = paneClass(names[i], false);
         b.className = 'navBtn tSoftBg tSub';
       }
     }
+  }
+
+  /* ------------------------------------------------------------ 🔤 탭별 글자 크기 */
+  function fsLevel(v) {
+    var n = parseInt(v, 10);
+    if (isNaN(n) || n < 0 || n > 3) return 1;
+    return n;
+  }
+  function fsClassOf(level) {
+    if (level === 0) return 'fs-sm';
+    if (level === 2) return 'fs-lg';
+    if (level === 3) return 'fs-xl';
+    return '';
+  }
+  function loadFontScale() {
+    var o = parseJson(lsGet(LS_FONT), null);
+    if (o && typeof o === 'object') {
+      for (var i = 0; i < FONT_TABS.length; i++) {
+        var k = FONT_TABS[i];
+        if (typeof o[k] === 'number') fontScale[k] = fsLevel(o[k]);
+      }
+    }
+  }
+  function saveFontScale() {
+    lsSet(LS_FONT, JSON.stringify({
+      clock: fontScale.clock, timer: fontScale.timer, tools: fontScale.tools,
+      radio: fontScale.radio, calendar: fontScale.calendar
+    }));
+  }
+  function paneClass(name, active) {
+    var c = 'pane' + (active ? ' on' : '');
+    var f = fsClassOf(fontScale[name]);
+    return f ? (c + ' ' + f) : c;
+  }
+  function applyFontScale(name) {
+    var p = byId('pane-' + name);
+    if (p) p.className = paneClass(name, tab === name);
+    var btns = document.querySelectorAll('.fsBtn');
+    for (var i = 0; i < btns.length; i++) {
+      var b = btns[i];
+      if (b.getAttribute('data-fs-tab') !== name) continue;
+      var lv = parseInt(b.getAttribute('data-fs'), 10);
+      b.className = (lv === fontScale[name]) ? 'cbtn tOn fsBtn' : 'cbtn tSoftBg tSub fsBtn';
+    }
+  }
+  function setFontScale(name, level) {
+    if (!fontScale.hasOwnProperty(name)) return;
+    fontScale[name] = fsLevel(level);
+    saveFontScale();
+    applyFontScale(name);
   }
 
   /* ============================================================ 🌙 시계 */
@@ -1739,19 +2337,28 @@ body.th-white .calCell.calSel .calCellIn{ border-color:#E6E6E6; background:#1E1E
   var NEWS_TIMEOUT = 9000;        /* 요청 제한 시간 */
   var NEWS_SNAP_BUCKET = 300000;  /* 스냅샷 캐시 버스팅 5분 단위 */
   var NEWS_MAX = 30;
-  var news = { data: null, loading: false, failed: false, staleFlag: false, lastTry: 0, seq: 0, xhr: null, timer: null, err: null };
+  var news = { data: null, loading: false, failed: false, staleFlag: false, lastTry: 0, seq: 0, xhr: null, timer: null, err: null, openLink: '', openFallback: null };
 
+  function newsCleanBody(s) {
+    if (typeof s !== 'string') return '';
+    var t = s.replace(/\r/g, ' ').replace(/\n+/g, ' ');
+    t = t.replace(/\s+/g, ' ');
+    return trim(t).substring(0, 1500);
+  }
   function newsValidItem(it) {
     if (!it || typeof it !== 'object') return null;
-    if (typeof it.title !== 'string' || typeof it.link !== 'string') return null;
+    var rawLink = (typeof it.link === 'string' && trim(it.link)) ? it.link : it.url;
+    if (typeof it.title !== 'string' || typeof rawLink !== 'string') return null;
     var title = trim(it.title);
-    var link = trim(it.link);
+    var link = trim(rawLink);
     if (!title || title.length > 200) return null;
     if (!/^https?:\/\//i.test(link) || link.length > 600) return null;
     var source = (typeof it.source === 'string') ? trim(it.source).substring(0, 24) : '';
     var when = (typeof it.when === 'string') ? trim(it.when).substring(0, 20) : '';
+    var published = (typeof it.published === 'string') ? trim(it.published).substring(0, 40) : '';
+    var body = newsCleanBody(it.body);
     if (title.length > 140) title = title.substring(0, 139) + '…';
-    return { title: title, source: source, when: when, link: link };
+    return { title: title, source: source, when: when, published: published, link: link, body: body };
   }
   function newsValidRecord(o) {
     if (!o || typeof o !== 'object') return null;
@@ -1793,14 +2400,119 @@ body.th-white .calCell.calSel .calCellIn{ border-color:#E6E6E6; background:#1E1E
     var d = new Date(ms);
     return pad2(d.getHours()) + ':' + pad2(d.getMinutes());
   }
+  function newsDateLabel(it) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}:\d{2})/.exec(it.published || '');
+    if (m) return m[1] + '-' + m[2] + '-' + m[3] + ' ' + m[4];
+    return it.when || '';
+  }
+  function newsMetaLine(it) {
+    var dl = newsDateLabel(it);
+    if (it.source && dl) return it.source + ' · ' + dl;
+    return it.source || dl;
+  }
+  function newsFindOpen() {
+    var d = news.data;
+    if (!d || !news.openLink) return null;
+    for (var i = 0; i < d.items.length; i++) {
+      if (d.items[i].link === news.openLink) return d.items[i];
+    }
+    return news.openFallback;
+  }
+  function newsHttps(link) { return /^https:\/\//i.test(link || ''); }
+  function newsSetOpenBtn(el, link) {
+    if (!el) return;
+    if (newsHttps(link)) {
+      el.setAttribute('href', link);
+      el.className = 'cbtn tAccentBg nrOpen';
+    } else {
+      el.removeAttribute('href');
+      el.className = 'cbtn tAccentBg nrOpen off';
+    }
+  }
+  function newsParagraphs(text) {
+    var out = [], rest = trim(text);
+    while (rest.length > 200) {
+      var cut = -1;
+      for (var i = 150; i < 230 && i < rest.length - 1; i++) {
+        var ch = rest.charAt(i);
+        if ((ch === '.' || ch === '?' || ch === '!' || ch === '…') && rest.charAt(i + 1) === ' ') { cut = i + 1; break; }
+      }
+      if (cut < 0) {
+        cut = rest.lastIndexOf(' ', 200);
+        if (cut < 120) cut = 200;
+      }
+      out.push(trim(rest.substring(0, cut)));
+      rest = trim(rest.substring(cut));
+    }
+    if (rest) out.push(rest);
+    return out;
+  }
+  function renderNewsReader(it) {
+    byId('nrTitle').textContent = it.title;
+    byId('nrMeta').textContent = newsMetaLine(it);
+    var body = byId('nrBody');
+    while (body.firstChild) body.removeChild(body.firstChild);
+    var hasLink = newsHttps(it.link);
+    if (it.body) {
+      var ps = newsParagraphs(it.body);
+      for (var i = 0; i < ps.length; i++) {
+        var p = document.createElement('p');
+        p.className = 'nrP tSub';
+        p.textContent = ps[i];
+        body.appendChild(p);
+      }
+    } else {
+      var em = document.createElement('div');
+      em.className = 'nrEmpty tMuted';
+      em.textContent = hasLink ? "이 기사는 요약이 없어요. '원문 열기'에서 전체 내용을 볼 수 있어요." : '이 기사는 요약이 없어요.';
+      body.appendChild(em);
+    }
+    var note = byId('nrNote');
+    if (note) {
+      if ((!it.body || it.body.length < 280) && hasLink) {
+        note.textContent = "전체 기사는 '원문 열기'에서 확인하세요.";
+        note.className = 'nrNote tMuted tBrd';
+      } else {
+        note.textContent = '';
+        note.className = 'nrNote tMuted tBrd off';
+      }
+    }
+    newsSetOpenBtn(byId('nrOpenTop'), it.link);
+    newsSetOpenBtn(byId('nrOpenBottom'), it.link);
+  }
+  function openNewsReader(idx) {
+    var d = news.data;
+    if (!d || !d.items[idx]) return;
+    news.openLink = d.items[idx].link;
+    news.openFallback = d.items[idx];
+    renderNews();
+    var rd = byId('newsReader');
+    if (rd && rd.scrollIntoView) { try { rd.scrollIntoView(true); } catch (e) {} }
+  }
+  function closeNewsReader() {
+    if (!news.openLink) return;
+    news.openLink = '';
+    news.openFallback = null;
+    renderNews();
+    var box = byId('newsBox');
+    if (box && box.scrollIntoView) { try { box.scrollIntoView(true); } catch (e) {} }
+  }
   function renderNews() {
     var list = byId('newsList');
+    var reader = byId('newsReader');
     if (!list) return;
     while (list.firstChild) list.removeChild(list.firstChild);
     var metaEl = byId('newsMeta');
     var refEl = byId('newsRefresh');
     if (refEl) refEl.className = news.loading ? 'tSub newsRefresh busy' : 'tSub newsRefresh';
     var d = news.data;
+    var opened = newsFindOpen();
+    if (!d || !opened) {
+      news.openLink = '';
+      news.openFallback = null;
+      if (reader) reader.className = 'newsReader off';
+      list.className = 'newsList';
+    }
     if (!d) {
       metaEl.textContent = news.failed ? '' : '불러오는 중…';
       var empty = document.createElement('div');
@@ -1815,27 +2527,33 @@ body.th-white .calCell.calSel .calCellIn{ border-color:#E6E6E6; background:#1E1E
     var meta = d.items.length + '건 · ' + newsHm(d.generated) + ' 갱신';
     if (stale) meta += (news.failed && news.err) ? (' · 오래된 정보 (' + wxErrTag(news.err) + ')') : ' · 오래된 정보';
     metaEl.textContent = meta;
+    if (opened && reader) {
+      list.className = 'newsList off';
+      reader.className = 'newsReader';
+      renderNewsReader(opened);
+      return;
+    }
     for (var i = 0; i < d.items.length; i++) {
-      (function (it) {
-        var a = document.createElement('a');
-        a.className = 'newsItem tBrd';
-        a.setAttribute('href', it.link);
-        a.setAttribute('target', '_blank');
-        a.setAttribute('rel', 'noopener noreferrer');
+      (function (it, idx) {
+        var b = document.createElement('button');
+        b.setAttribute('type', 'button');
+        b.className = 'newsItem tBrd';
+        b.setAttribute('data-news-idx', '' + idx);
         var t = document.createElement('span');
         t.className = 'newsTitle tMain';
         t.textContent = it.title;
-        a.appendChild(t);
+        b.appendChild(t);
         var sub = it.source || '';
         if (it.when) sub = sub ? (sub + ' · ' + it.when) : it.when;
         if (sub) {
           var m = document.createElement('span');
           m.className = 'newsSrc tMuted';
           m.textContent = sub;
-          a.appendChild(m);
+          b.appendChild(m);
         }
-        list.appendChild(a);
-      })(d.items[i]);
+        on(b, 'click', function () { openNewsReader(idx); });
+        list.appendChild(b);
+      })(d.items[i], i);
     }
   }
   function newsCancel() {
@@ -3889,6 +4607,15 @@ body.th-white .calCell.calSel .calCellIn{ border-color:#E6E6E6; background:#1E1E
     on(byId('tab-radio'), 'click', function () { showTab('radio'); });
     on(byId('tab-calendar'), 'click', function () { showTab('calendar'); });
 
+    var fbs = document.querySelectorAll('.fsBtn');
+    for (var fb = 0; fb < fbs.length; fb++) {
+      (function (btn) {
+        on(btn, 'click', function () {
+          setFontScale(btn.getAttribute('data-fs-tab'), parseInt(btn.getAttribute('data-fs'), 10));
+        });
+      })(fbs[fb]);
+    }
+
     on(byId('calUnlockBtn'), 'click', calDoUnlock);
     on(byId('calPin'), 'keyup', function (ev) { if (ev && ev.keyCode === 13) calDoUnlock(); });
     on(byId('calPrev'), 'click', function () { calGoMonth(-1); });
@@ -4029,6 +4756,8 @@ body.th-white .calCell.calSel .calCellIn{ border-color:#E6E6E6; background:#1E1E
     on(byId('wxTap'), 'click', toggleWxLoc);
     on(byId('wxRefresh'), 'click', refreshWxNow);
     on(byId('newsRefresh'), 'click', refreshNewsNow);
+    on(byId('nrBackTop'), 'click', closeNewsReader);
+    on(byId('nrBackBottom'), 'click', closeNewsReader);
     on(document, 'visibilitychange', onWxVisible);
     on(document, 'webkitvisibilitychange', onWxVisible);
     on(window, 'pageshow', onWxVisible);
@@ -4046,6 +4775,7 @@ body.th-white .calCell.calSel .calCellIn{ border-color:#E6E6E6; background:#1E1E
 
   function init() {
     loadClock();
+    loadFontScale();
     loadDdays();
     loadWeather();
     loadNews();
@@ -4077,6 +4807,7 @@ body.th-white .calCell.calSel .calCellIn{ border-color:#E6E6E6; background:#1E1E
     updateRadioUI();
     updateSleepUI();
     showTab(tab);
+    for (var fsi = 0; fsi < FONT_TABS.length; fsi++) applyFontScale(FONT_TABS[fsi]);
 
     renderClock(new Date());
     wxAuto();
