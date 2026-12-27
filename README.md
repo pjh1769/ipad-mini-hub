@@ -11,17 +11,22 @@ GitHub Pages에서 그대로 열립니다.
 
 ### 🌙 시계 (야간 탁상 시계)
 - 초대형 24시간/12시간 전환, 초 표시 ON/OFF, 한국어 날짜·요일
+- 시계 숫자(시·분·초)와 날씨 기온은 **Helvetica Neue Bold(`font-weight:700`)** — iOS 8.4.1의 Helvetica Neue UltraLight(200)는 너무 얇아 보여 굵게 변경
 - 야간 테마 4종: 앰버(기본) · 레드(수면용) · 그린 · 화이트
 - 화면 어둡게(Dim): 0% · 25% · 50% · 70% (하드웨어 최소 밝기보다 더 어둡게)
 - D-Day 카운트다운: 추가·수정·삭제, 기본값 `연말정산 마감 (2026-12-31)`·`2027 새해 (2027-01-01)`
 - 번인 방지: 5분마다 시계 위치를 몇 px씩 부드럽게 이동(기본 켬)
+- 🖥 **전체화면** 버튼(시계 콘트롤 첫 줄) — 탭 바·설정 콘트롤·D-Day·미니 플레이어를 숨기고 시계 숫자(+현재 날씨)만 화면 가득 키움. 화면 아무 곳이나 탭하거나 우측 상단 `✕ 전체화면 해제`(또는 데스크톱 Esc)로 복귀. 라디오가 재생 중이면 소리는 그대로 이어짐(절대 끊지 않음)
+  - 표준/벤더 Fullscreen API(`requestFullscreen`/`webkitRequestFullscreen`)를 지원하면 함께 호출, iOS 8.4.1 사파리처럼 미지원이면 앱 내 모드(`#app.fsOn`)만으로 동일하게 동작
+  - 전체화면이 아닐 때 콘트롤 아래 한 줄 안내: `iPad 주소창 숨기기: 공유 → 홈 화면에 추가`
 - 🌤 현재 날씨·기온 (날짜 아래 · D-Day 위, 시계와 같은 `#clockShift` 안이라 번인 방지 이동을 함께 함)
   - 큰 기온 숫자 + 인라인 SVG 날씨 아이콘(테마 색 `currentColor` 연동, 야간 테마 4종 모두 대응) + 보조 정보 한 줄: `호평동 · 맑음 · 체감 -18° · -15°/-4°`
-  - 데이터: Open-Meteo 무료 공개 API(키 불필요, CORS 허용)를 순수 ES5 `XMLHttpRequest`로 호출 (외부 라이브러리 0)
+  - **데이터 1순위(같은 출처 스냅샷)**: `weather.json` — GitHub Actions(`.github/workflows/weather.yml`)가 10분마다 Open-Meteo를 서버에서 받아 `gh-pages` 브랜치에 커밋하고, GitHub Pages와 **같은 출처·같은 인증서**로 내려받음. iOS 8.4.1 신뢰 저장소에 없는 Let's Encrypt ISRG Root X1/X2 문제를 우회
+  - **2순위(직접 호출)**: Open-Meteo 무료 공개 API(`api.open-meteo.com/v1/forecast`, 키 불필요, CORS `*`)를 순수 ES5 `XMLHttpRequest`로 호출. 단 이 API는 ISRG Root X1/X2 체인이라 iOS 8.4.1 실기기에서는 인증서 오류(HTTP 0 / XHR) — 그래서 iOS 7~9 UA는 **스냅샷을 먼저** 시도하고, 다른 기기는 Open-Meteo 를 먼저 시도해 실패하면 스냅샷으로 넘어감
   - 위치: **호평동**(`37.6571, 127.2412`, 기본) ↔ **문래동**(`37.5179, 126.8967`) — 날씨 추가 표시를 탭하면 전환(토스트로 안내), 우측 ↻ 버튼은 즉시 재조회. 선택한 위치는 `localStorage` 키 `ipadhub.v1.wxLoc`에 저장
-  - 갱신: 15분(TTL 900초)마다 자동 재조회(1분마다 필요 여부 확인), 화면 복귀(`visibilitychange`·`pageshow`) 시에도 오래됐으면 갱신
+  - 갱신: 직접 API는 15분(TTL 900초), 스냅샷은 10분(TTL 600초)마다 재확인(1분마다 필요 여부 확인), 화면 복귀(`visibilitychange`·`pageshow`) 시에도 오래됐으면 갱신. 스냅샷은 90분을 넘기면 `오래된 정보`
   - WMO `weather_code` 대응 아이콘 11종: 맑음(낮 해/밤 달), 대체로 맑음·구름 조금(낮/밤), 흐림, 안개, 이슬비, 비, 눈, 소나기, 천둥번개
-  - 오프라인·실패 대비: 마지막 성공 값을 `localStorage` 키 `ipadhub.v1.weather`에 저장. 요청 실패·9초 타임아웃 시 캐시가 있으면 캐시 수치 + `오래된 정보` 표시, 캐시도 없으면 `--°` + `날씨 확인 중…`/`날씨 확인 실패`로 조용히 표시(에러 팝업 없음). 손상된 캐시도 무시하고 다시 불러옵니다.
+  - 오프라인·실패 대비: 마지막 성공 값을 `localStorage` 키 `ipadhub.v1.weather`에 저장(출처 `src: api|snap` 포함). 실패 시 캐시가 있으면 캐시 수치 + `오래된 정보 (HTTP 0 / XHR)` 같은 **원인 힌트**를 함께 표시하고, 캐시도 없으면 `--°` + `호평동 · 연결 실패 (HTTP 0 / XHR)`(또는 `HTTP 500`·`응답 시간 초과`·`응답 해석 실패 (JSON)`·`응답 형식 오류`)로 조용히 표시(에러 팝업 없음). 마지막 실패 원인은 `ipadhub.v1.wxLastErr`에 `{at, loc, api, snap}`로 남겨 실기기 진단에 씁니다.
 
 ### ⏱ 타이머 (집중 · 독서)
 - 프리셋 `25분 집중` · `50분 딥워크` · `10분 휴식` · `5분 휴식`, 직접 입력 1~180분
@@ -42,7 +47,8 @@ GitHub Pages에서 그대로 열립니다.
 - 📝 로컬 한 줄 메모(이 기기에만 자동 저장, 기기 간 공유는 공유 메모장 이용)
 
 ## 사용 메모
-- 아이패드 사파리에서 공유 → **홈 화면에 추가**를 하면 전체 화면 앱처럼 실행됩니다(`apple-mobile-web-app-capable`).
+- 아이패드 사파리에서 공유 → **홈 화면에 추가**를 하면 전체 화면 앱처럼 실행됩니다(`apple-mobile-web-app-capable`, `apple-mobile-web-app-title` = `미니 허브`, `status-bar-style` = `black`).
 - 모든 설정·D-Day·바로가기·메모·유튜브 최근 목록·날씨 위치와 캐시는 기기 `localStorage`에 저장됩니다(`ipadhub.v1.*`). 사파리 방문 기록/데이터를 지우면 초기화됩니다.
 - 아이폰 폭(375px)에서도 열리며, 가로 1024×768 · 세로 768×1024에 맞춰 글자 크기가 조정됩니다.
-- 실기기(아이패드 미니 1세대 iOS 8.4.1)에서의 육안 확인은 아직 별도입니다. 검증은 ES5 정적 검사(esprima)와 데스크톱 Chromium(Playwright)으로 했습니다. 특히 실기기 사파리에서 Open-Meteo HTTPS(TLS 1.2) 직접 호출이 되는지는 미검증입니다(셸 `curl --tlsv1.2`와 데스크톱 Chromium에서는 정상 응답 확인).
+- 날씨 데이터: `.github/workflows/weather.yml`(매 10분) + `scripts/weather_snapshot.py` → `gh-pages`의 `weather.json`. Actions가 멈추면 `weather.json`이 낡아(90분 후 `오래된 정보`) 앱은 Open-Meteo 직접 호출(인증서 신뢰되는 기기만)과 캐시로 버팁니다.
+- 실기기(아이패드 미니 1세대 iOS 8.4.1)에서의 육안 확인은 아직 별도입니다. 검증은 ES5 정적 검사(esprima)와 데스크톱 Chromium(Playwright, iOS 8.4.1 UA 에뮬레이션 포함)으로 했습니다. iOS 8.4.1 신뢰 저장소(2015051300)에 ISRG Root X1/X2·USERTrust·Sectigo 가 없음을 Apple 공개 목록으로 확인했고, 그래서 날씨는 같은 출처 스냅샷을 1순위로 씁니다.

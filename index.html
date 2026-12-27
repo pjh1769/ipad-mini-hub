@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="apple-mobile-web-app-title" content="올인원 허브">
+<meta name="apple-mobile-web-app-title" content="미니 허브">
 <meta name="format-detection" content="telephone=no">
 <title>아이패드 미니 올인원 허브</title>
 <style>
@@ -155,11 +155,11 @@ body.th-white #flashPulse{ background:#E6E6E6; }
 .clockRow{ display:block; white-space:nowrap; }
 .clockHM{
   font-family:"Helvetica Neue", Helvetica, Arial, sans-serif;
-  font-weight:200; font-size:88px; line-height:1.02; letter-spacing:-2px;
+  font-weight:700; font-size:88px; line-height:1.02; letter-spacing:-2px;
 }
 .clockSec{
   font-family:"Helvetica Neue", Helvetica, Arial, sans-serif;
-  font-weight:200; font-size:30px; letter-spacing:0; margin-left:5px;
+  font-weight:700; font-size:30px; letter-spacing:0; margin-left:5px;
 }
 .clockDate{ margin-top:6px; font-size:16px; font-weight:700; letter-spacing:0.03em; }
 
@@ -205,7 +205,7 @@ body.th-white #flashPulse{ background:#E6E6E6; }
 .wxTemp{
   display:inline-block; vertical-align:middle; margin-left:8px;
   font-family:"Helvetica Neue", Helvetica, Arial, sans-serif;
-  font-weight:200; font-size:46px; line-height:1.05; letter-spacing:-1px;
+  font-weight:700; font-size:46px; line-height:1.05; letter-spacing:-1px;
 }
 .wxInfo{ display:block; margin-top:1px; font-size:12.5px; font-weight:700; letter-spacing:0.02em; line-height:1.4; }
 .wxRefresh{
@@ -228,6 +228,53 @@ body.th-white #flashPulse{ background:#E6E6E6; }
   .wxTemp{ margin-left:14px; font-size:96px; letter-spacing:-2px; }
   .wxInfo{ margin-top:4px; font-size:20px; }
 }
+
+/* 🖥 전체화면 (앱 내 몰입 모드) — 탭 바·설정 컨트롤·D-Day·미니 플레이어를 숨기고
+   시계 숫자(+현재 날씨)만 화면 가득 키운다. iOS 8.4.1 Safari 는 Fullscreen API 가
+   없어도 이 CSS 모드로 동일하게 동작한다. */
+#app.fsOn #nav,
+#app.fsOn .ctlBar,
+#app.fsOn .ddayStrip,
+#app.fsOn #miniBar,
+#app.fsOn .wxRefresh{ display:none; }
+#app.fsOn .clockArea{ padding:8px 6px 0; }
+#app.fsOn .clockHM{ font-size:112px; letter-spacing:-2.5px; }
+#app.fsOn .clockSec{ font-size:42px; margin-left:7px; }
+#app.fsOn .clockAmpm{ font-size:20px; }
+#app.fsOn .clockDate{ font-size:17px; margin-top:8px; }
+#app.fsOn .wxBox{ margin-top:10px; }
+#app.fsOn .wxIcon{ width:58px; height:58px; }
+#app.fsOn .wxTemp{ margin-left:10px; font-size:60px; letter-spacing:-1px; }
+#app.fsOn .wxInfo{ margin-top:2px; font-size:14px; }
+@media (min-width:600px){
+  #app.fsOn .clockHM{ font-size:232px; letter-spacing:-5px; }
+  #app.fsOn .clockSec{ font-size:72px; margin-left:9px; }
+  #app.fsOn .clockAmpm{ font-size:28px; }
+  #app.fsOn .clockDate{ font-size:24px; margin-top:10px; }
+  #app.fsOn .wxBox{ margin-top:14px; }
+  #app.fsOn .wxIcon{ width:92px; height:92px; }
+  #app.fsOn .wxTemp{ margin-left:14px; font-size:104px; letter-spacing:-2px; }
+  #app.fsOn .wxInfo{ margin-top:3px; font-size:20px; }
+}
+@media (min-width:900px){
+  #app.fsOn .clockHM{ font-size:300px; letter-spacing:-8px; }
+  #app.fsOn .clockSec{ font-size:92px; margin-left:12px; }
+  #app.fsOn .clockAmpm{ font-size:30px; }
+  #app.fsOn .clockDate{ font-size:28px; margin-top:12px; }
+  #app.fsOn .wxBox{ margin-top:16px; }
+  #app.fsOn .wxIcon{ width:110px; height:110px; }
+  #app.fsOn .wxTemp{ margin-left:16px; font-size:126px; letter-spacing:-3px; }
+  #app.fsOn .wxInfo{ margin-top:4px; font-size:24px; }
+}
+.fsExit{
+  display:none; position:fixed; top:10px; right:10px; z-index:70;
+  height:44px; line-height:42px; padding:0 14px; border-radius:22px; border:1px solid;
+  font-size:13px; font-weight:800; letter-spacing:0.02em; text-align:center;
+  opacity:0.78;
+}
+#app.fsOn .fsExit{ display:block; }
+.fsExit:active{ opacity:0.45; }
+.fsTip{ font-size:11.5px; font-weight:700; letter-spacing:0.01em; line-height:1.3; padding:1px 0 4px; text-align:center; }
 
 /* ---------------------------------------------------------------- ⏱ 타이머 탭 */
 .timerTop{ -webkit-flex-shrink:0; flex-shrink:0; padding:10px 6px 0; text-align:center; }
@@ -623,6 +670,7 @@ body.th-white .radRowOn{ border-color:#E6E6E6; }
         <button type="button" id="btnSec" class="cbtn tOn">초 표시 켬</button>
         <button type="button" id="btnBurn" class="cbtn tOn">번인 방지 켬</button>
         <button type="button" id="btnDday" class="cbtn tSoftBg tSub">D-Day 편집</button>
+        <button type="button" id="btnFs" class="cbtn tSoftBg tSub" aria-label="전체화면 켜기">전체화면</button>
       </div>
       <div class="ctlRow">
         <span class="ctlGrp ctlNowrap">
@@ -640,6 +688,7 @@ body.th-white .radRowOn{ border-color:#E6E6E6; }
           <button type="button" class="cbtn tSoftBg tSub dimBtn" data-dim="0.7">70%</button>
         </span>
       </div>
+      <div id="fsTip" class="fsTip tMuted">iPad 주소창 숨기기: 공유 → 홈 화면에 추가</div>
     </div>
   </section>
 
@@ -805,6 +854,9 @@ body.th-white .radRowOn{ border-color:#E6E6E6; }
   </div>
   <audio id="radioAudio" preload="none" playsinline webkit-playsinline></audio>
 
+  <!-- 전체화면(앱 내 몰입 모드)에서만 보이는 복귀 버튼 -->
+  <button type="button" id="fsExit" class="fsExit tSoftBg tSub" aria-label="전체화면 해제" title="전체화면 해제">✕ 전체화면 해제</button>
+
 </div><!-- /#app -->
 
 <!-- ============================== D-Day 관리 모달 ============================== -->
@@ -867,14 +919,24 @@ body.th-white .radRowOn{ border-color:#E6E6E6; }
   var LS_YT = 'ipadhub.v1.ytHistory';
   var LS_WX = 'ipadhub.v1.weather';
   var LS_WX_LOC = 'ipadhub.v1.wxLoc';
+  var LS_WX_ERR = 'ipadhub.v1.wxLastErr';
   var LS_RADIO = 'ipadhub.v1.radioCustom';
 
-  /* 🌤 날씨: Open-Meteo 무료 공개 API (키 불필요, CORS 허용) */
+  /* 🌤 날씨
+     - 1순위: 같은 출처 스냅샷 weather.json (GitHub Actions 가 10분마다 갱신, GitHub Pages 와 같은
+       인증서라 iOS 8.4.1 사파리에서도 신뢰됨)  ← 단, iOS 8~9 는 스냅샷을 먼저 시도한다
+     - 2순위: Open-Meteo 직접 호출 (키 불필요, CORS 허용). 단 이 API 는 Let's Encrypt
+       ISRG Root X1/X2 체인이라 iOS 8.4.1 신뢰 저장소에 없어 실기기에서는 인증서 오류(HTTP 0 / XHR)가 난다.
+     - 실패 시 마지막 성공 값(localStorage) + 원인 힌트 표시 */
   var WX_API = 'https://api.open-meteo.com/v1/forecast';
-  var WX_TTL = 900000;      /* 15분마다 자동 갱신 */
-  var WX_CHECK_MS = 60000;  /* 1분마다 갱신 필요 여부 확인 */
-  var WX_RETRY_MS = 60000;  /* 실패 후 재시도 간격 */
-  var WX_TIMEOUT = 9000;    /* 요청 제한 시간 */
+  var WX_SNAPSHOT = 'weather.json';
+  var WX_TTL = 900000;        /* 직접 API: 15분마다 자동 갱신 */
+  var WX_SNAP_TTL = 600000;   /* 스냅샷: 10분마다 재확인 */
+  var WX_SNAP_STALE = 5400000; /* 스냅샷은 90분 넘으면 '오래된 정보' */
+  var WX_CHECK_MS = 60000;    /* 1분마다 갱신 필요 여부 확인 */
+  var WX_RETRY_MS = 60000;    /* 실패 후 재시도 간격 */
+  var WX_TIMEOUT = 9000;      /* 요청 제한 시간 */
+  var WX_SNAP_BUCKET = 300000; /* 스냅샷 캐시 버스팅 5분 단위 */
   var WX_LOCS = [
     { key: 'hopyeong', name: '호평동', lat: 37.6571, lon: 127.2412 },
     { key: 'mullae', name: '문래동', lat: 37.5179, lon: 126.8967 }
@@ -941,12 +1003,19 @@ body.th-white .radRowOn{ border-color:#E6E6E6; }
   var memoTimer = null;
   var wx = {
     loc: 'hopyeong', data: null, loading: false, failed: false, staleFlag: false,
-    lastTry: 0, icon: '', seq: 0, xhr: null, timer: null
+    lastTry: 0, icon: '', seq: 0, xhr: null, timer: null,
+    err: null, snapErr: null, snapTried: false, apiTried: false
   };
+  /* iOS 7~9 구형 사파리(인증서 저장소가 낡음): 같은 출처 스냅샷을 먼저 시도 */
+  var wxOldIOS = (function () {
+    var ua = '' + ((window.navigator && window.navigator.userAgent) || '');
+    return /OS [6789]_/.test(ua) && /(iPad|iPhone|iPod)/.test(ua);
+  })();
 
   /* ============================================================ 탭 */
   function showTab(name) {
     if (name !== 'clock' && name !== 'timer' && name !== 'tools' && name !== 'radio') name = 'clock';
+    if (fsMode && name !== 'clock') exitFullscreen();
     tab = name;
     lsSet(LS_TAB, name);
     var names = ['clock', 'timer', 'tools', 'radio'];
@@ -1096,7 +1165,8 @@ body.th-white .radRowOn{ border-color:#E6E6E6; }
     if (!wxValidNum(o.at, 1, 9999999999999)) return null;
     return {
       loc: o.loc, at: Math.floor(o.at), temp: o.temp, feels: o.feels,
-      code: Math.round(o.code), isDay: o.isDay, tmin: o.tmin, tmax: o.tmax
+      code: Math.round(o.code), isDay: o.isDay, tmin: o.tmin, tmax: o.tmax,
+      src: o.src === 'snap' ? 'snap' : 'api'
     };
   }
   function loadWeather() {
@@ -1136,6 +1206,23 @@ body.th-white .radRowOn{ border-color:#E6E6E6; }
     }
     wx.icon = name;
   }
+  function wxTtlFor(d) { return (d && d.src === 'snap') ? WX_SNAP_TTL : WX_TTL; }
+  function wxStaleFor(d) { return (d && d.src === 'snap') ? WX_SNAP_STALE : WX_TTL; }
+  function wxErrTag(e) {
+    if (!e) return '연결 실패';
+    if (e.code === 'timeout') return '응답 시간 초과';
+    if (e.code === 'http') return 'HTTP ' + e.status;
+    if (e.code === 'json') return 'JSON 해석 실패';
+    if (e.code === 'shape') return '형식 오류';
+    return 'HTTP 0 / XHR';
+  }
+  function wxFailText(err) {
+    /* 실패 원인을 날씨 줄에 짧게 남긴다 (iPad 실기기 진단용) */
+    if (err && err.code === 'json') return '응답 해석 실패 (JSON)';
+    if (err && err.code === 'shape') return '응답 형식 오류';
+    if (err && err.code === 'timeout') return '연결 실패 (응답 시간 초과)';
+    return '연결 실패 (' + wxErrTag(err) + ')';
+  }
   function renderWeather() {
     var loc = wxLocByKey(wx.loc);
     var d = (wx.data && wx.data.loc === loc.key) ? wx.data : null;
@@ -1146,7 +1233,7 @@ body.th-white .radRowOn{ border-color:#E6E6E6; }
     if (!d) {
       tempEl.textContent = '--°';
       setWxIcon('cloud');
-      infoEl.textContent = loc.name + ' · ' + (wx.failed ? '날씨 확인 실패' : '날씨 확인 중…');
+      infoEl.textContent = loc.name + ' · ' + (wx.failed ? wxFailText(wx.err) : '날씨 확인 중…');
       return;
     }
     var ci = wxCodeInfo(d.code, d.isDay);
@@ -1155,7 +1242,9 @@ body.th-white .radRowOn{ border-color:#E6E6E6; }
     var parts = [loc.name, ci.desc, '체감 ' + fmtDeg(d.feels)];
     if (d.tmin !== null && d.tmax !== null) parts.push(fmtDeg(d.tmin) + '/' + fmtDeg(d.tmax));
     var now = new Date().getTime();
-    if (wx.staleFlag || (now - d.at) > WX_TTL) parts.push('오래된 정보');
+    if (wx.staleFlag || (now - d.at) > wxStaleFor(d)) {
+      parts.push(wx.staleFlag && wx.failed && wx.err ? ('오래된 정보 (' + wxErrTag(wx.err) + ')') : '오래된 정보');
+    }
     infoEl.textContent = parts.join(' · ');
   }
   function parseWxResponse(o, locKey) {
@@ -1175,7 +1264,27 @@ body.th-white .radRowOn{ border-color:#E6E6E6; }
     return {
       loc: locKey, at: new Date().getTime(), temp: cur.temperature_2m,
       feels: cur.apparent_temperature, code: Math.round(cur.weather_code),
-      isDay: isDay, tmin: tmin, tmax: tmax
+      isDay: isDay, tmin: tmin, tmax: tmax, src: 'api'
+    };
+  }
+  function wxRecordFromSnapshot(o, locKey) {
+    if (!o || typeof o !== 'object') return null;
+    if (!wxValidNum(o.generated, 1, 9999999999999)) return null;
+    var locs = o.locs;
+    if (!locs || typeof locs !== 'object') return null;
+    var x = locs[locKey];
+    if (!x || typeof x !== 'object') return null;
+    if (!wxValidNum(x.temp, -90, 70)) return null;
+    if (!wxValidNum(x.feels, -110, 90)) return null;
+    if (!wxValidNum(x.code, 0, 99)) return null;
+    if (x.isDay !== 0 && x.isDay !== 1) return null;
+    var tmin = (x.tmin === undefined) ? null : x.tmin;
+    var tmax = (x.tmax === undefined) ? null : x.tmax;
+    if (tmin !== null && !wxValidNum(tmin, -90, 70)) return null;
+    if (tmax !== null && !wxValidNum(tmax, -90, 70)) return null;
+    return {
+      loc: locKey, at: Math.floor(o.generated), temp: x.temp, feels: x.feels,
+      code: Math.round(x.code), isDay: x.isDay, tmin: tmin, tmax: tmax, src: 'snap'
     };
   }
   function wxCancel() {
@@ -1184,57 +1293,17 @@ body.th-white .radRowOn{ border-color:#E6E6E6; }
     if (wx.xhr) { try { wx.xhr.abort(); } catch (e) {} wx.xhr = null; }
     wx.loading = false;
   }
-  function wxFail(seq, locKey) {
-    if (seq !== wx.seq) return;
-    wx.loading = false;
-    wx.failed = true;
-    if (wx.data && wx.data.loc === locKey) wx.staleFlag = true;
-    renderWeather();
-  }
-  function wxSucceed(seq, rec) {
-    if (seq !== wx.seq) return;
-    wx.loading = false;
-    wx.failed = false;
-    wx.staleFlag = false;
-    wx.data = rec;
-    lsSet(LS_WX, JSON.stringify(rec));
-    renderWeather();
-  }
-  function fetchWeather(force) {
-    if (wx.loading) return;
-    var loc = wxLocByKey(wx.loc);
-    var now = new Date().getTime();
-    if (!force && wx.data && wx.data.loc === loc.key && !wx.failed && (now - wx.data.at) < WX_TTL) return;
-    wx.seq++;
-    var seq = wx.seq;
-    wx.loading = true;
-    wx.lastTry = now;
-    renderWeather();
-    var url = WX_API + '?latitude=' + loc.lat + '&longitude=' + loc.lon +
-      '&current=temperature_2m,apparent_temperature,weather_code,is_day' +
-      '&daily=temperature_2m_max,temperature_2m_min&timezone=Asia%2FSeoul&forecast_days=1';
+  function wxXhr(url, timeoutMs, onOk, onErr) {
     var xhr;
-    try { xhr = new XMLHttpRequest(); } catch (e) { wxFail(seq, loc.key); return; }
+    try { xhr = new XMLHttpRequest(); } catch (e) { onErr({ code: 'xhr', status: 0 }); return; }
     wx.xhr = xhr;
     var done = false;
-    function finishFail() {
-      if (done || seq !== wx.seq) return;
+    function finish(fn) {
+      if (done) return;
       done = true;
       if (wx.timer) { clearTimeout(wx.timer); wx.timer = null; }
       if (wx.xhr === xhr) wx.xhr = null;
-      wxFail(seq, loc.key);
-    }
-    function finishOk() {
-      if (done || seq !== wx.seq) return;
-      done = true;
-      if (wx.timer) { clearTimeout(wx.timer); wx.timer = null; }
-      if (wx.xhr === xhr) wx.xhr = null;
-      if (xhr.status !== 200) { wxFail(seq, loc.key); return; }
-      var o = null;
-      try { o = JSON.parse(xhr.responseText); } catch (e2) { o = null; }
-      var rec = parseWxResponse(o, loc.key);
-      if (!rec) { wxFail(seq, loc.key); return; }
-      wxSucceed(seq, rec);
+      fn();
     }
     wx.timer = setTimeout(function () {
       if (done) return;
@@ -1242,23 +1311,118 @@ body.th-white .radRowOn{ border-color:#E6E6E6; }
       if (wx.timer) { clearTimeout(wx.timer); wx.timer = null; }
       if (wx.xhr === xhr) wx.xhr = null;
       try { xhr.abort(); } catch (e3) {}
-      wxFail(seq, loc.key);
-    }, WX_TIMEOUT);
+      onErr({ code: 'timeout', status: 0 });
+    }, timeoutMs);
     try {
       xhr.open('GET', url, true);
-      xhr.onreadystatechange = function () { if (xhr.readyState === 4) finishOk(); };
-      xhr.onerror = finishFail;
-      xhr.ontimeout = finishFail;
-      try { xhr.timeout = WX_TIMEOUT; } catch (e4) {}
+      xhr.onreadystatechange = function () {
+        if (xhr.readyState !== 4) return;
+        finish(function () {
+          if (xhr.status === 0) { onErr({ code: 'xhr', status: 0 }); return; }
+          if (xhr.status !== 200) { onErr({ code: 'http', status: xhr.status }); return; }
+          var o = null;
+          try { o = JSON.parse(xhr.responseText); } catch (e2) { o = null; }
+          if (o === null) { onErr({ code: 'json', status: xhr.status }); return; }
+          onOk(o);
+        });
+      };
+      xhr.onerror = function () { finish(function () { onErr({ code: 'xhr', status: 0 }); }); };
+      xhr.ontimeout = function () { finish(function () { onErr({ code: 'timeout', status: 0 }); }); };
+      try { xhr.timeout = timeoutMs; } catch (e4) {}
       xhr.send();
-    } catch (e5) { finishFail(); }
+    } catch (e5) {
+      finish(function () { onErr({ code: 'xhr', status: 0 }); });
+    }
+  }
+  function wxFail(seq, locKey) {
+    if (seq !== wx.seq) return;
+    wx.loading = false;
+    wx.failed = true;
+    if (wx.data && wx.data.loc === locKey) wx.staleFlag = true;
+    try {
+      lsSet(LS_WX_ERR, JSON.stringify({
+        at: new Date().getTime(), loc: locKey, api: wx.err || null, snap: wx.snapErr || null
+      }));
+    } catch (e) {}
+    renderWeather();
+  }
+  function wxSucceed(seq, rec) {
+    if (seq !== wx.seq) return;
+    wx.loading = false;
+    wx.failed = false;
+    wx.staleFlag = false;
+    wx.err = null;
+    wx.snapErr = null;
+    wx.data = rec;
+    lsSet(LS_WX, JSON.stringify(rec));
+    renderWeather();
+  }
+  function wxSnapFailed(seq, loc, err) {
+    if (seq !== wx.seq) return;
+    wx.snapErr = err;
+    if (!wx.apiTried) { wxFetchDirect(seq, loc); return; }
+    wxFail(seq, loc.key);
+  }
+  function wxFetchSnapshot(seq, loc) {
+    if (seq !== wx.seq) return;
+    wx.snapTried = true;
+    var bucket = Math.floor(new Date().getTime() / WX_SNAP_BUCKET);
+    var url = WX_SNAPSHOT + '?t=' + bucket;
+    wxXhr(url, WX_TIMEOUT, function (o) {
+      if (seq !== wx.seq) return;
+      var rec = wxRecordFromSnapshot(o, loc.key);
+      if (!rec) { wxSnapFailed(seq, loc, { code: 'shape', status: 200 }); return; }
+      wxSucceed(seq, rec);
+    }, function (err) {
+      if (seq !== wx.seq) return;
+      wxSnapFailed(seq, loc, err);
+    });
+  }
+  function wxApiFailed(seq, loc, err) {
+    if (seq !== wx.seq) return;
+    if (!wx.err) wx.err = err;   /* 표시용으로는 직접 API 오류를 우선 보존 */
+    if (!wx.snapTried) { wxFetchSnapshot(seq, loc); return; }
+    wxFail(seq, loc.key);
+  }
+  function wxFetchDirect(seq, loc) {
+    if (seq !== wx.seq) return;
+    wx.apiTried = true;
+    var url = WX_API + '?latitude=' + loc.lat + '&longitude=' + loc.lon +
+      '&current=temperature_2m,apparent_temperature,weather_code,is_day' +
+      '&daily=temperature_2m_max,temperature_2m_min&timezone=Asia%2FSeoul&forecast_days=1';
+    wxXhr(url, WX_TIMEOUT, function (o) {
+      if (seq !== wx.seq) return;
+      var rec = parseWxResponse(o, loc.key);
+      if (!rec) { wxApiFailed(seq, loc, { code: 'shape', status: 200 }); return; }
+      wxSucceed(seq, rec);
+    }, function (err) {
+      if (seq !== wx.seq) return;
+      wxApiFailed(seq, loc, err);
+    });
+  }
+  function fetchWeather(force) {
+    if (wx.loading) return;
+    var loc = wxLocByKey(wx.loc);
+    var now = new Date().getTime();
+    if (!force && wx.data && wx.data.loc === loc.key && !wx.failed && (now - wx.data.at) < wxTtlFor(wx.data)) return;
+    wx.seq++;
+    var seq = wx.seq;
+    wx.loading = true;
+    wx.lastTry = now;
+    wx.err = null;
+    wx.snapErr = null;
+    wx.snapTried = false;
+    wx.apiTried = false;
+    renderWeather();
+    if (wxOldIOS) wxFetchSnapshot(seq, loc);
+    else wxFetchDirect(seq, loc);
   }
   function wxAuto() {
     if (wx.loading) return;
     var now = new Date().getTime();
     var loc = wxLocByKey(wx.loc);
     if (!wx.data || wx.data.loc !== loc.key) { fetchWeather(false); return; }
-    if ((now - wx.data.at) >= WX_TTL) { fetchWeather(false); return; }
+    if ((now - wx.data.at) >= wxTtlFor(wx.data)) { fetchWeather(false); return; }
     if (wx.failed && (now - wx.lastTry) >= WX_RETRY_MS) fetchWeather(false);
   }
   function toggleWxLoc() {
@@ -1272,6 +1436,7 @@ body.th-white .radRowOn{ border-color:#E6E6E6; }
     wx.data = (cached && cached.loc === wx.loc) ? cached : null;
     wx.failed = false;
     wx.staleFlag = false;
+    wx.err = null;
     renderWeather();
     toast('날씨 위치: ' + next.name);
     fetchWeather(true);
@@ -1283,6 +1448,74 @@ body.th-white .radRowOn{ border-color:#E6E6E6; }
     var hidden = false;
     try { hidden = (document.hidden === true) || (document.webkitHidden === true); } catch (e) {}
     if (!hidden) wxAuto();
+  }
+
+  /* ============================================================ 🖥 전체화면
+     iOS 8.4.1 사파리는 Fullscreen API 가 없다 → 앱 내 몰입 모드(#app.fsOn)로
+     탭 바·설정 콘트롤·D-Day·미니 플레이어를 CSS 로 숨긴다(라디오 소리는 건드리지 않음).
+     표준/벤더 Fullscreen API 가 있으면 함께 호출하고, 해제 시 둘 다 되돌린다. */
+  var fsMode = false;
+  var fsNativeSeen = false;
+
+  function fsIsNative() {
+    var d = document;
+    try {
+      return !!(d.fullscreenElement || d.webkitFullscreenElement || d.mozFullScreenElement || d.msFullscreenElement);
+    } catch (e) { return false; }
+  }
+  function applyFs() {
+    var app = byId('app');
+    if (app) app.className = fsMode ? 'fsOn' : '';
+    var b = byId('btnFs');
+    if (b) b.textContent = fsMode ? '전체화면 해제' : '전체화면';
+  }
+  function enterFullscreen() {
+    if (fsMode) return;
+    if (tab !== 'clock') showTab('clock');
+    fsMode = true;
+    applyFs();
+    try {
+      var el = document.documentElement;
+      var fn = el.requestFullscreen || el.webkitRequestFullscreen || el.mozRequestFullScreen || el.msRequestFullscreen;
+      if (fn) {
+        var r = fn.call(el);
+        if (r && typeof r.then === 'function' && typeof r.catch === 'function') r.catch(function () {});
+      }
+    } catch (e) {}
+    toast('전체화면 — 화면을 누르면 돌아와요');
+  }
+  function exitFullscreen() {
+    if (!fsMode) return;
+    fsMode = false;
+    fsNativeSeen = false;
+    applyFs();
+    try {
+      if (fsIsNative()) {
+        var d = document;
+        var fn = d.exitFullscreen || d.webkitExitFullscreen || d.mozCancelFullScreen || d.msExitFullscreen;
+        if (fn) {
+          var r = fn.call(d);
+          if (r && typeof r.then === 'function' && typeof r.catch === 'function') r.catch(function () {});
+        }
+      }
+    } catch (e) {}
+  }
+  function onFsChange() {
+    var active = fsIsNative();
+    if (active) { fsNativeSeen = true; return; }
+    if (fsMode && fsNativeSeen) { fsNativeSeen = false; exitFullscreen(); }
+  }
+  function onFsDocClick(ev) {
+    if (!fsMode) return;
+    /* 전체화면 중에는 화면 아무 곳(날씨·새로고침·복귀 버튼 포함)이나 누르면 원래 UI로 복귀 */
+    if (ev && ev.preventDefault) ev.preventDefault();
+    if (ev && ev.stopPropagation) ev.stopPropagation();
+    var fl = byId('flash');
+    if (fl && hasClass(fl, 'on')) hideFlash();
+    exitFullscreen();
+  }
+  function onFsKey(ev) {
+    if (fsMode && ev && (ev.keyCode === 27 || ev.key === 'Escape')) exitFullscreen();
   }
 
   /* ============================================================ D-Day */
@@ -2588,6 +2821,12 @@ body.th-white .radRowOn{ border-color:#E6E6E6; }
       applyBurn(new Date().getTime());
     });
     on(byId('btnDday'), 'click', openDdayModal);
+    on(byId('btnFs'), 'click', enterFullscreen);
+    on(document, 'click', onFsDocClick, true);
+    on(document, 'keydown', onFsKey);
+    on(document, 'fullscreenchange', onFsChange);
+    on(document, 'webkitfullscreenchange', onFsChange);
+    on(document, 'mozfullscreenchange', onFsChange);
 
     var tbs = document.querySelectorAll('.thBtn');
     for (var i = 0; i < tbs.length; i++) {
