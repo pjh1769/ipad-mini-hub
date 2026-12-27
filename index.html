@@ -95,6 +95,37 @@ body.th-white .tFill{ background:#E6E6E6; }
 body.th-white .tBrd{ border-color:#333333; }
 body.th-white #flashPulse{ background:#E6E6E6; }
 
+/* 🖥 LCD 테마 (카시오 액정 · 올리브 그린 바탕 + 진한 먹색) — 5번째 테마 */
+body.th-lcd{ background:#AEB98C; color:#2B3620; }
+body.th-lcd .tMain{ color:#141A0B; }
+body.th-lcd .tSub{ color:#2B3620; }
+body.th-lcd .tMuted{ color:#4E5C3C; }
+body.th-lcd .tAccent{ color:#141A0B; }
+body.th-lcd .tAccentBg{ background:#1A2110; color:#C8D3A6; border-color:#1A2110; }
+body.th-lcd .tOn{ background:#1A2110; color:#C8D3A6; border-color:#1A2110; }
+body.th-lcd .tSoftBg{ background:#9CA982; border-color:#6C7854; }
+body.th-lcd .tCard{ background:#A4B08A; border-color:#6C7854; }
+body.th-lcd .tFill{ background:#1A2110; }
+body.th-lcd .tBrd{ border-color:#6C7854; }
+body.th-lcd #flashPulse{ background:#C8D3A6; }
+body.th-lcd #nav{ background:#8B976E; border-bottom-color:#697550; }
+body.th-lcd .ctlBar, body.th-lcd .timerFoot, body.th-lcd .miniBar{ background:#8B976E; border-top-color:#697550; }
+body.th-lcd .fld{ background:#BCC79C; border-color:#697550; }
+body.th-lcd .fld::-webkit-input-placeholder{ color:#5B6748; }
+body.th-lcd .calCell.calToday .calDay{ background:#1A2110; color:#C8D3A6; }
+body.th-lcd .calCell.calSel .calCellIn{ border-color:#1A2110; background:#95A17A; }
+body.th-lcd .radRowOn{ border-color:#1A2110; }
+body.th-lcd .calB-personal{ color:#12457A; background:rgba(30,90,160,0.12); border-color:#2E6DA8; }
+body.th-lcd .calB-couple{ color:#8A2350; background:rgba(200,60,120,0.12); border-color:#8E3A55; }
+body.th-lcd .calB-holiday{ color:#9B2A20; background:rgba(200,60,50,0.12); border-color:#8E3A34; }
+body.th-lcd .calB-google{ color:#1E6438; background:rgba(40,150,90,0.12); border-color:#2F7A4E; }
+body.th-lcd .calWdSun, body.th-lcd .calCell.calHol .calDay, body.th-lcd .calHolLbl, body.th-lcd .calLockMsg,
+body.th-lcd .ytErr, body.th-lcd .ytDel, body.th-lcd .ddDel,
+body.th-lcd .radNowStatus.radErr, body.th-lcd .miniStatus.radErr, body.th-lcd .radRowGo.radErr{ color:#9B2A20; }
+body.th-lcd .calWdSat{ color:#23508F; }
+body.th-lcd .calLockMsg.ok{ color:#1E6438; }
+body.th-lcd .ddForm{ border-top-color:#697550; }
+
 /* ---------------------------------------------------------------- 앱 껍데기 */
 #app{
   height:100%; position:relative;
@@ -992,6 +1023,181 @@ body.th-white .calCell.calSel .calCellIn{ border-color:#E6E6E6; background:#1E1E
   #pane-clock.fs-xl .clockAmpm{ font-size:16.5px; }
 }
 
+/* ---------------------------------------------------------------- ⌚ 카시오 전자시계 (레트로 LCD)
+   #pane-clock 에 'casio' 클래스가 붙으면 기본 숫자(.clockRow·#clockDate)를 숨기고 이 베젤을 보여 준다.
+   7세그먼트 숫자는 외부 폰트 없이 인라인 SVG polygon 7개(a~g)로 그리고, 꺼진 세그먼트는
+   낮은 opacity 의 '고스트 세그먼트'로 남겨 실제 LCD 질감을 낸다. (CSS var()·grid·gap 미사용) */
+#casioClock.off{ display:none !important; }
+#pane-clock.casio .clockAmpm,
+#pane-clock.casio .clockRow,
+#pane-clock.casio #clockDate{ display:none; }
+.czWrap{ display:inline-block; max-width:100%; text-align:center; }
+.czBezel{
+  display:inline-block; max-width:100%; padding:7px 8px 6px; border-radius:18px;
+  border:1px solid #2E3229; background:#161813;
+  background-image:-webkit-linear-gradient(top, #2C3027 0%, #191C16 16%, #0C0E0A 100%);
+  background-image:linear-gradient(to bottom, #2C3027 0%, #191C16 16%, #0C0E0A 100%);
+  -webkit-box-shadow:inset 0 1px 0 rgba(255,255,255,0.12), inset 0 -2px 3px rgba(0,0,0,0.65), 0 5px 14px rgba(0,0,0,0.55);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.12), inset 0 -2px 3px rgba(0,0,0,0.65), 0 5px 14px rgba(0,0,0,0.55);
+}
+.czBezelTop, .czBezelBot{
+  display:-webkit-box; display:-webkit-flex; display:flex;
+  -webkit-box-pack:justify; -webkit-justify-content:space-between; justify-content:space-between;
+  padding:0 5px; font-size:8px; font-weight:800; letter-spacing:0.2em; line-height:1.2;
+  color:#8D9481; white-space:nowrap;
+}
+.czBezelTop{ margin-bottom:4px; }
+.czBezelBot{ margin-top:4px; }
+.czLcd{
+  display:inline-block; max-width:100%; padding:5px 8px 5px;
+  border-radius:7px; border:1px solid #33280F; background:#171004; color:#FFB93E;
+  -webkit-box-shadow:inset 0 2px 6px rgba(0,0,0,0.8); box-shadow:inset 0 2px 6px rgba(0,0,0,0.8);
+  font-size:12px;
+}
+.czTopRow{
+  display:-webkit-box; display:-webkit-flex; display:flex;
+  -webkit-box-align:center; -webkit-align-items:center; align-items:center;
+  -webkit-box-pack:justify; -webkit-justify-content:space-between; justify-content:space-between;
+  font-size:1em; font-weight:800; letter-spacing:0.16em; line-height:1.15; opacity:0.84;
+}
+.czInd{ opacity:0.5; letter-spacing:0.14em; font-size:0.86em; }
+.czMain{
+  display:-webkit-box; display:-webkit-flex; display:flex;
+  -webkit-box-align:center; -webkit-align-items:center; align-items:center;
+  -webkit-box-pack:center; -webkit-justify-content:center; justify-content:center;
+  font-size:76px; line-height:1; margin:3px 0 2px;
+}
+.czD{ display:inline-block; width:0.5em; height:1em; margin:0 0.03em; -webkit-flex-shrink:0; flex-shrink:0; }
+.czDS{ display:inline-block; width:0.21em; height:0.42em; -webkit-flex-shrink:0; flex-shrink:0; }
+#czS1{ margin-right:0.03em; }
+.czD svg, .czDS svg, .czColon svg{ display:block; width:100%; height:100%; }
+.czColon{ display:inline-block; width:0.135em; height:1em; margin:0 0.04em; -webkit-flex-shrink:0; flex-shrink:0; opacity:0.14; }
+.czColon.on{ opacity:1; }
+.czSecWrap{
+  display:-webkit-box; display:-webkit-flex; display:flex;
+  -webkit-box-align:center; -webkit-align-items:center; align-items:center;
+  margin-left:0.10em; -webkit-flex-shrink:0; flex-shrink:0;
+}
+.czLcd .sg{ fill:currentColor; opacity:0.12; }
+.czLcd .sg.on{ opacity:1; }
+.czLcd .dot{ fill:currentColor; }
+.czBotRow{
+  display:-webkit-box; display:-webkit-flex; display:flex;
+  -webkit-box-align:center; -webkit-align-items:center; align-items:center;
+  -webkit-box-pack:justify; -webkit-justify-content:space-between; justify-content:space-between;
+  font-size:0.95em; font-weight:800; letter-spacing:0.08em; line-height:1.2; margin-top:2px;
+}
+.czDate{ white-space:nowrap; letter-spacing:0.08em; }
+.czWxSlot{ display:inline-block; margin-left:0.4em; white-space:nowrap; }
+#pane-clock.casio .czWxSlot .wxBox{ margin-top:0; display:inline-block; vertical-align:middle; }
+#pane-clock.casio .czWxSlot .wxTap{
+  display:-webkit-box; display:-webkit-flex; display:flex;
+  -webkit-box-align:center; -webkit-align-items:center; align-items:center;
+  -webkit-box-pack:end; -webkit-justify-content:flex-end; justify-content:flex-end;
+  min-height:44px; min-width:44px; padding:0; text-align:right; line-height:1;
+}
+#pane-clock.casio .czWxSlot .wxRow{ display:inline-block; line-height:1; }
+#pane-clock.casio .czWxSlot .wxIcon{ width:1.75em; height:1.75em; vertical-align:middle; }
+#pane-clock.casio .czWxSlot .wxTemp{ display:inline-block; font-family:inherit; font-size:1.5em; font-weight:800; margin-left:0.2em; letter-spacing:0; line-height:1; vertical-align:middle; }
+#pane-clock.casio .czWxSlot .wxInfo{ display:none; }
+#pane-clock.casio .czWxSlot .wxRefresh{ display:none; }
+/* 테마 연동: 어두운 4종은 어두운 액정, LCD 테마는 클래식 올리브 그린 액정 + 진한 먹색 */
+body.th-amber .czLcd{ background:#171004; border-color:#33280F; color:#FFB93E; }
+body.th-red .czLcd{ background:#170706; border-color:#3B1613; color:#FF5B4D; }
+body.th-green .czLcd{ background:#07140B; border-color:#173D25; color:#5CE08A; }
+body.th-white .czLcd{ background:#101010; border-color:#2E2E2E; color:#F2F2F2; }
+body.th-lcd .czLcd{ background:#BEC99C; border-color:#7D8963; color:#1A2110; }
+body.th-lcd .czLcd .sg{ opacity:0.075; }
+body.th-lcd .czLcd .sg.on{ opacity:1; }
+/* 글자 크기: .czLcd 글자크기(위·아래 줄) + .czMain 글자크기 = 7세그먼트 높이(1em) */
+#pane-clock.casio .czLcd{ font-size:12px; }
+#pane-clock.casio.fs-sm .czLcd{ font-size:11px; }
+#pane-clock.casio.fs-lg .czLcd{ font-size:13px; }
+#pane-clock.casio.fs-xl .czLcd{ font-size:14px; }
+#pane-clock.casio .czMain{ font-size:64px; }
+#pane-clock.casio.fs-sm .czMain{ font-size:54px; }
+#pane-clock.casio.fs-lg .czMain{ font-size:75px; }
+#pane-clock.casio.fs-xl .czMain{ font-size:86px; }
+/* 좁은 화면(≤599px): 카시오 베젤 여백을 조금 줄이고, 설정 바 버튼을 살짝 좁혀 5번째 테마(LCD)까지 한 줄에 들어가게 */
+@media (max-width:599px){
+  .czBezel{ padding:5px 6px 4px; border-radius:14px; }
+  .czBezelTop, .czBezelBot{ font-size:7px; }
+  .czBezelTop{ margin-bottom:3px; }
+  .czBezelBot{ margin-top:3px; }
+  .czLcd{ padding:4px 6px 3px; }
+  .ctlBar .cbtn{ padding:0 9px; margin-bottom:3px; }
+  .ctlBar .cbtn.fsBtn{ padding:0 8px; }
+  .ctlBar .fsBtn, .ctlBar .cbtn{ margin-right:4px; }
+  .ctlBar .ctlLabel{ margin-right:2px; margin-bottom:3px; }
+}
+@media (min-width:600px){
+  .czBezel{ padding:8px 10px 7px; border-radius:20px; }
+  .czBezelTop, .czBezelBot{ font-size:9px; }
+  .czLcd{ padding:7px 10px 6px; }
+  #pane-clock.casio .czLcd{ font-size:16px; }
+  #pane-clock.casio.fs-sm .czLcd{ font-size:15px; }
+  #pane-clock.casio.fs-lg .czLcd{ font-size:18px; }
+  #pane-clock.casio.fs-xl .czLcd{ font-size:20px; }
+  #pane-clock.casio .czMain{ font-size:144px; }
+  #pane-clock.casio.fs-sm .czMain{ font-size:120px; }
+  #pane-clock.casio.fs-lg .czMain{ font-size:168px; }
+  #pane-clock.casio.fs-xl .czMain{ font-size:190px; }
+}
+@media (min-width:900px){
+  .czBezel{ padding:10px 12px 9px; border-radius:22px; }
+  .czBezelTop, .czBezelBot{ font-size:10px; }
+  .czLcd{ padding:8px 12px 7px; }
+  #pane-clock.casio .czLcd{ font-size:19px; }
+  #pane-clock.casio.fs-sm .czLcd{ font-size:18px; }
+  #pane-clock.casio.fs-lg .czLcd{ font-size:21px; }
+  #pane-clock.casio.fs-xl .czLcd{ font-size:22px; }
+  #pane-clock.casio .czMain{ font-size:196px; }
+  #pane-clock.casio.fs-sm .czMain{ font-size:160px; }
+  #pane-clock.casio.fs-lg .czMain{ font-size:232px; }
+  #pane-clock.casio.fs-xl .czMain{ font-size:262px; }
+}
+/* 사파리 주소창이 보이는 짧은 가로 화면(1024×672 등): 설정 줄이 늘어도 베젤이 잘리지 않게 */
+@media (min-width:900px) and (max-height:720px){
+  #pane-clock.casio .czMain{ font-size:150px; }
+  #pane-clock.casio.fs-sm .czMain{ font-size:126px; }
+  #pane-clock.casio.fs-lg .czMain{ font-size:176px; }
+  #pane-clock.casio.fs-xl .czMain{ font-size:194px; }
+  #pane-clock.casio .czLcd{ font-size:17px; }
+  #pane-clock.casio.fs-sm .czLcd{ font-size:16px; }
+  #pane-clock.casio.fs-lg .czLcd{ font-size:18px; }
+  #pane-clock.casio.fs-xl .czLcd{ font-size:19px; }
+}
+/* 🖥 전체화면: 카시오 베젤도 숨기지 않고 화면 가득 키운다 */
+#app.fsOn #pane-clock.casio .czWxSlot .wxTemp{ font-size:1.5em; }
+#app.fsOn #pane-clock.casio .czLcd{ font-size:14px; }
+#app.fsOn #pane-clock.casio.fs-sm .czLcd{ font-size:13px; }
+#app.fsOn #pane-clock.casio.fs-lg .czLcd{ font-size:16px; }
+#app.fsOn #pane-clock.casio.fs-xl .czLcd{ font-size:18px; }
+#app.fsOn #pane-clock.casio .czMain{ font-size:82px; }
+#app.fsOn #pane-clock.casio.fs-sm .czMain{ font-size:70px; }
+#app.fsOn #pane-clock.casio.fs-lg .czMain{ font-size:92px; }
+#app.fsOn #pane-clock.casio.fs-xl .czMain{ font-size:98px; }
+@media (min-width:600px){
+  #app.fsOn #pane-clock.casio .czLcd{ font-size:18px; }
+  #app.fsOn #pane-clock.casio.fs-sm .czLcd{ font-size:17px; }
+  #app.fsOn #pane-clock.casio.fs-lg .czLcd{ font-size:20px; }
+  #app.fsOn #pane-clock.casio.fs-xl .czLcd{ font-size:22px; }
+  #app.fsOn #pane-clock.casio .czMain{ font-size:180px; }
+  #app.fsOn #pane-clock.casio.fs-sm .czMain{ font-size:150px; }
+  #app.fsOn #pane-clock.casio.fs-lg .czMain{ font-size:205px; }
+  #app.fsOn #pane-clock.casio.fs-xl .czMain{ font-size:225px; }
+}
+@media (min-width:900px){
+  #app.fsOn #pane-clock.casio .czLcd{ font-size:24px; }
+  #app.fsOn #pane-clock.casio.fs-sm .czLcd{ font-size:21px; }
+  #app.fsOn #pane-clock.casio.fs-lg .czLcd{ font-size:26px; }
+  #app.fsOn #pane-clock.casio.fs-xl .czLcd{ font-size:28px; }
+  #app.fsOn #pane-clock.casio .czMain{ font-size:250px; }
+  #app.fsOn #pane-clock.casio.fs-sm .czMain{ font-size:210px; }
+  #app.fsOn #pane-clock.casio.fs-lg .czMain{ font-size:285px; }
+  #app.fsOn #pane-clock.casio.fs-xl .czMain{ font-size:300px; }
+}
+
 /* ⏱ 타이머 탭 */
 #pane-timer.fs-sm .timerDisp{ font-size:72.2px; }
 #pane-timer.fs-lg .timerDisp{ font-size:92.4px; }
@@ -1332,7 +1538,37 @@ body.th-white .calCell.calSel .calCellIn{ border-color:#E6E6E6; background:#1E1E
           </button>
           <button type="button" id="wxRefresh" class="tSub wxRefresh" aria-label="날씨 새로고침" title="새로고침"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4.5 A7.5 7.5 0 1 1 4.9 9.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M4.6 4.6 L4.9 9.6 L9.9 9.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
+      <!-- ⌚ 카시오 전자시계 모드 (기본 시계를 숨기고 이 베젤을 보여 준다 · 인라인 SVG 7세그먼트) -->
+      <div id="casioClock" class="czWrap off" role="group" aria-label="카시오 전자시계">
+        <div class="czBezel">
+          <div class="czBezelTop"><span>QUARTZ</span><span>DIGITAL</span></div>
+          <div class="czLcd">
+            <div class="czTopRow">
+              <span id="czDay" class="czDay">SUN</span>
+              <span class="czInd" aria-hidden="true">ALARM</span>
+              <span id="czMode" class="czMode">24H</span>
+            </div>
+            <div id="czMain" class="czMain" role="img" aria-label="--:--:--">
+              <span id="czH1" class="czD"><svg viewBox="0 0 36 72" aria-hidden="true" focusable="false"><polygon class="sg" points="2.5,3.75 6.25,0 29.75,0 33.5,3.75 29.75,7.5 6.25,7.5"/><polygon class="sg" points="32.25,9 36,12.5 36,27.75 32.25,31.25 28.5,27.75 28.5,12.5"/><polygon class="sg" points="32.25,40.75 36,44.25 36,59.5 32.25,63 28.5,59.5 28.5,44.25"/><polygon class="sg" points="2.5,68.25 6.25,64.5 29.75,64.5 33.5,68.25 29.75,72 6.25,72"/><polygon class="sg" points="3.75,40.75 7.5,44.25 7.5,59.5 3.75,63 0,59.5 0,44.25"/><polygon class="sg" points="3.75,9 7.5,12.5 7.5,27.75 3.75,31.25 0,27.75 0,12.5"/><polygon class="sg" points="2.5,36 6.25,32.25 29.75,32.25 33.5,36 29.75,39.75 6.25,39.75"/></svg></span>
+              <span id="czH2" class="czD"><svg viewBox="0 0 36 72" aria-hidden="true" focusable="false"><polygon class="sg" points="2.5,3.75 6.25,0 29.75,0 33.5,3.75 29.75,7.5 6.25,7.5"/><polygon class="sg" points="32.25,9 36,12.5 36,27.75 32.25,31.25 28.5,27.75 28.5,12.5"/><polygon class="sg" points="32.25,40.75 36,44.25 36,59.5 32.25,63 28.5,59.5 28.5,44.25"/><polygon class="sg" points="2.5,68.25 6.25,64.5 29.75,64.5 33.5,68.25 29.75,72 6.25,72"/><polygon class="sg" points="3.75,40.75 7.5,44.25 7.5,59.5 3.75,63 0,59.5 0,44.25"/><polygon class="sg" points="3.75,9 7.5,12.5 7.5,27.75 3.75,31.25 0,27.75 0,12.5"/><polygon class="sg" points="2.5,36 6.25,32.25 29.75,32.25 33.5,36 29.75,39.75 6.25,39.75"/></svg></span>
+              <span id="czColon" class="czColon"><svg viewBox="0 0 10 72" aria-hidden="true" focusable="false"><rect class="dot" x="2" y="21" width="6" height="6"/><rect class="dot" x="2" y="45" width="6" height="6"/></svg></span>
+              <span id="czM1" class="czD"><svg viewBox="0 0 36 72" aria-hidden="true" focusable="false"><polygon class="sg" points="2.5,3.75 6.25,0 29.75,0 33.5,3.75 29.75,7.5 6.25,7.5"/><polygon class="sg" points="32.25,9 36,12.5 36,27.75 32.25,31.25 28.5,27.75 28.5,12.5"/><polygon class="sg" points="32.25,40.75 36,44.25 36,59.5 32.25,63 28.5,59.5 28.5,44.25"/><polygon class="sg" points="2.5,68.25 6.25,64.5 29.75,64.5 33.5,68.25 29.75,72 6.25,72"/><polygon class="sg" points="3.75,40.75 7.5,44.25 7.5,59.5 3.75,63 0,59.5 0,44.25"/><polygon class="sg" points="3.75,9 7.5,12.5 7.5,27.75 3.75,31.25 0,27.75 0,12.5"/><polygon class="sg" points="2.5,36 6.25,32.25 29.75,32.25 33.5,36 29.75,39.75 6.25,39.75"/></svg></span>
+              <span id="czM2" class="czD"><svg viewBox="0 0 36 72" aria-hidden="true" focusable="false"><polygon class="sg" points="2.5,3.75 6.25,0 29.75,0 33.5,3.75 29.75,7.5 6.25,7.5"/><polygon class="sg" points="32.25,9 36,12.5 36,27.75 32.25,31.25 28.5,27.75 28.5,12.5"/><polygon class="sg" points="32.25,40.75 36,44.25 36,59.5 32.25,63 28.5,59.5 28.5,44.25"/><polygon class="sg" points="2.5,68.25 6.25,64.5 29.75,64.5 33.5,68.25 29.75,72 6.25,72"/><polygon class="sg" points="3.75,40.75 7.5,44.25 7.5,59.5 3.75,63 0,59.5 0,44.25"/><polygon class="sg" points="3.75,9 7.5,12.5 7.5,27.75 3.75,31.25 0,27.75 0,12.5"/><polygon class="sg" points="2.5,36 6.25,32.25 29.75,32.25 33.5,36 29.75,39.75 6.25,39.75"/></svg></span>
+              <span id="czSecWrap" class="czSecWrap">
+              <span id="czS1" class="czDS"><svg viewBox="0 0 36 72" aria-hidden="true" focusable="false"><polygon class="sg" points="2.5,3.75 6.25,0 29.75,0 33.5,3.75 29.75,7.5 6.25,7.5"/><polygon class="sg" points="32.25,9 36,12.5 36,27.75 32.25,31.25 28.5,27.75 28.5,12.5"/><polygon class="sg" points="32.25,40.75 36,44.25 36,59.5 32.25,63 28.5,59.5 28.5,44.25"/><polygon class="sg" points="2.5,68.25 6.25,64.5 29.75,64.5 33.5,68.25 29.75,72 6.25,72"/><polygon class="sg" points="3.75,40.75 7.5,44.25 7.5,59.5 3.75,63 0,59.5 0,44.25"/><polygon class="sg" points="3.75,9 7.5,12.5 7.5,27.75 3.75,31.25 0,27.75 0,12.5"/><polygon class="sg" points="2.5,36 6.25,32.25 29.75,32.25 33.5,36 29.75,39.75 6.25,39.75"/></svg></span>
+              <span id="czS2" class="czDS"><svg viewBox="0 0 36 72" aria-hidden="true" focusable="false"><polygon class="sg" points="2.5,3.75 6.25,0 29.75,0 33.5,3.75 29.75,7.5 6.25,7.5"/><polygon class="sg" points="32.25,9 36,12.5 36,27.75 32.25,31.25 28.5,27.75 28.5,12.5"/><polygon class="sg" points="32.25,40.75 36,44.25 36,59.5 32.25,63 28.5,59.5 28.5,44.25"/><polygon class="sg" points="2.5,68.25 6.25,64.5 29.75,64.5 33.5,68.25 29.75,72 6.25,72"/><polygon class="sg" points="3.75,40.75 7.5,44.25 7.5,59.5 3.75,63 0,59.5 0,44.25"/><polygon class="sg" points="3.75,9 7.5,12.5 7.5,27.75 3.75,31.25 0,27.75 0,12.5"/><polygon class="sg" points="2.5,36 6.25,32.25 29.75,32.25 33.5,36 29.75,39.75 6.25,39.75"/></svg></span>
+              </span>
+            </div>
+            <div class="czBotRow">
+              <span id="czDate" class="czDate">2026-12-26</span>
+              <span id="czWxSlot" class="czWxSlot"></span>
+            </div>
+          </div>
+          <div class="czBezelBot"><span>CHRONO</span><span>WR</span><span>LIGHT</span></div>
+        </div>
       </div>
+      </div>
+
     </div>
 
     <div id="ddayStrip" class="ddayStrip"></div>
@@ -1353,12 +1589,18 @@ body.th-white .calCell.calSel .calCellIn{ border-color:#E6E6E6; background:#1E1E
         </span>
       </div>
       <div class="ctlRow">
+        <span class="ctlGrp ctlNowrap" role="group" aria-label="시계 모양">
+          <span class="ctlLabel tMuted">시계 모양</span>
+          <button type="button" class="cbtn tOn csBtn" data-cs="default">기본</button>
+          <button type="button" class="cbtn tSoftBg tSub csBtn" data-cs="casio">카시오</button>
+        </span>
         <span class="ctlGrp ctlNowrap">
           <span class="ctlLabel tMuted">테마</span>
           <button type="button" class="cbtn tOn thBtn" data-theme="amber">앰버</button>
           <button type="button" class="cbtn tSoftBg tSub thBtn" data-theme="red">레드</button>
           <button type="button" class="cbtn tSoftBg tSub thBtn" data-theme="green">그린</button>
           <button type="button" class="cbtn tSoftBg tSub thBtn" data-theme="white">화이트</button>
+          <button type="button" class="cbtn tSoftBg tSub thBtn" data-theme="lcd" aria-label="카시오 LCD 테마" title="카시오 LCD 테마">LCD</button>
         </span>
         <span class="ctlGrp ctlNowrap">
           <span class="ctlLabel tMuted">어둡게</span>
@@ -1724,6 +1966,7 @@ body.th-white .calCell.calSel .calCellIn{ border-color:#E6E6E6; background:#1E1E
   var LS_TAB = 'ipadhub.v1.tab';
   var LS_THEME = 'ipadhub.v1.theme';
   var LS_CLOCK = 'ipadhub.v1.clock';
+  var LS_CLOCKSTYLE = 'ipadhub.v1.clockStyle';
   var LS_DDAYS = 'ipadhub.v1.ddays';
   var LS_TIMER = 'ipadhub.v1.timer';
   var LS_FOCUS = 'ipadhub.v1.focus';
@@ -1765,9 +2008,12 @@ body.th-white .calCell.calSel .calCellIn{ border-color:#E6E6E6; background:#1E1E
     { key: 'mullae', name: '문래동', lat: 37.5179, lon: 126.8967 }
   ];
 
-  var THEMES = ['amber', 'red', 'green', 'white'];
+  var THEMES = ['amber', 'red', 'green', 'white', 'lcd'];
   var DIMS = [0, 0.25, 0.5, 0.7];
   var WEEK = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
+  /* ⌚ 카시오 전자시계: 요일 약어 + 7세그먼트 a~g 중 켜는 세그먼트(인라인 SVG polygon 순서 a,b,c,d,e,f,g) */
+  var CZ_DAY = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+  var CZ_SEG = ['abcdef', 'bc', 'abged', 'abgcd', 'fgbc', 'afgcd', 'afgecd', 'abc', 'abcdefg', 'abcdfg'];
   /* 번인 방지: 5분마다 옮겨 가는 위치(px). 화면 안쪽을 작게 돈다. */
   var BURN_OFFSETS = [[0, 0], [7, 4], [-7, 5], [6, -5], [-6, -4], [0, 5], [7, -3], [-8, 1]];
   var MAX_CUSTOM_MIN = 180;
@@ -1807,6 +2053,7 @@ body.th-white .calCell.calSel .calCellIn{ border-color:#E6E6E6; background:#1E1E
   /* ------------------------------------------------------------ 상태 */
   var clk = { h24: true, sec: true, dim: 0, burn: true };
   var theme = 'amber';
+  var clockStyle = 'default';   /* 'default' | 'casio' — 시계 모양 */
   var tab = 'clock';
   /* 🔤 탭별 글자 크기: 0 작게(fs-sm) · 1 보통(기본) · 2 크게(fs-lg) · 3 아주 크게(fs-xl) */
   var FONT_TABS = ['clock', 'timer', 'tools', 'radio', 'calendar'];
@@ -1888,7 +2135,9 @@ body.th-white .calCell.calSel .calCellIn{ border-color:#E6E6E6; background:#1E1E
   function paneClass(name, active) {
     var c = 'pane' + (active ? ' on' : '');
     var f = fsClassOf(fontScale[name]);
-    return f ? (c + ' ' + f) : c;
+    if (f) c += ' ' + f;
+    if (name === 'clock' && clockStyle === 'casio') c += ' casio';
+    return c;
   }
   function applyFontScale(name) {
     var p = byId('pane-' + name);
@@ -1922,12 +2171,71 @@ body.th-white .calCell.calSel .calCellIn{ border-color:#E6E6E6; background:#1E1E
       if (typeof o.burn === 'boolean') clk.burn = o.burn;
     }
     var t = lsGet(LS_THEME);
-    if (t === 'amber' || t === 'red' || t === 'green' || t === 'white') theme = t;
+    if (t === 'amber' || t === 'red' || t === 'green' || t === 'white' || t === 'lcd') theme = t;
     var tb = lsGet(LS_TAB);
     if (tb === 'clock' || tb === 'timer' || tb === 'tools' || tb === 'radio' || tb === 'calendar') tab = tb;
   }
   function saveClock() {
     lsSet(LS_CLOCK, JSON.stringify({ h24: clk.h24, sec: clk.sec, dim: clk.dim, burn: clk.burn }));
+  }
+
+  /* ⌚ 시계 모양: 'default' | 'casio' — 잘못된 저장값은 'default'로 보정해 되돌려 저장한다 */
+  function normClockStyle(v) { return v === 'casio' ? 'casio' : 'default'; }
+  function loadClockStyle() {
+    var raw = lsGet(LS_CLOCKSTYLE);
+    clockStyle = normClockStyle(raw);
+    if (raw !== null && raw !== clockStyle) lsSet(LS_CLOCKSTYLE, clockStyle);
+  }
+  function applyClockStyle(name, noSave) {
+    clockStyle = normClockStyle(name);
+    if (!noSave) lsSet(LS_CLOCKSTYLE, clockStyle);
+    var p = byId('pane-clock');
+    if (p) p.className = paneClass('clock', tab === 'clock');
+    var cc = byId('casioClock');
+    if (cc) cc.className = clockStyle === 'casio' ? 'czWrap' : 'czWrap off';
+    /* 날씨 상자는 한 벌만 두고(중복 id 없음) 모드에 따라 기본 시계 아래 ↔ 카시오 액정 안으로 옮긴다 */
+    var wxB = byId('wxBox');
+    var slot = byId(clockStyle === 'casio' ? 'czWxSlot' : 'clockShift');
+    if (wxB && slot && wxB.parentNode !== slot) slot.appendChild(wxB);
+    var bs = document.querySelectorAll('.csBtn');
+    for (var i = 0; i < bs.length; i++) {
+      bs[i].className = (bs[i].getAttribute('data-cs') === clockStyle) ? 'cbtn tOn csBtn' : 'cbtn tSoftBg tSub csBtn';
+    }
+    lastClockKey = '';
+    renderClock(new Date());
+  }
+  function czSetDigit(el, ch) {
+    if (!el) return;
+    var ps = el.getElementsByTagName('polygon');
+    var on = (ch === ' ' || ch === '') ? '' : CZ_SEG[parseInt(ch, 10)];
+    if (on === undefined) on = '';
+    for (var i = 0; i < 7 && i < ps.length; i++) {
+      ps[i].setAttribute('class', on.indexOf('abcdefg'.charAt(i)) >= 0 ? 'sg on' : 'sg');
+    }
+  }
+  function renderCasio(now, hh, mm, ss) {
+    var dispH;
+    if (clk.h24) {
+      dispH = pad2(hh);
+      byId('czMode').textContent = '24H';
+    } else {
+      var h12 = hh % 12;
+      if (h12 === 0) h12 = 12;
+      dispH = h12 < 10 ? (' ' + h12) : ('' + h12);   /* 12시간제는 앞자리 0을 비운다(카시오 LCD) */
+      byId('czMode').textContent = hh < 12 ? 'AM' : 'PM';
+    }
+    var md = pad2(mm), sd = pad2(ss);
+    czSetDigit(byId('czH1'), dispH.charAt(0));
+    czSetDigit(byId('czH2'), dispH.charAt(1));
+    czSetDigit(byId('czM1'), md.charAt(0));
+    czSetDigit(byId('czM2'), md.charAt(1));
+    czSetDigit(byId('czS1'), sd.charAt(0));
+    czSetDigit(byId('czS2'), sd.charAt(1));
+    byId('czColon').className = (ss % 2 === 0) ? 'czColon on' : 'czColon';
+    byId('czDay').textContent = CZ_DAY[now.getDay()];
+    byId('czDate').textContent = now.getFullYear() + '-' + pad2(now.getMonth() + 1) + '-' + pad2(now.getDate());
+    var label = pad2(hh) + ':' + md + ':' + sd;
+    if (byId('czMain').getAttribute('aria-label') !== label) byId('czMain').setAttribute('aria-label', label);
   }
 
   function applyTheme(name) {
@@ -1960,6 +2268,7 @@ body.th-white .calCell.calSel .calCellIn{ border-color:#E6E6E6; background:#1E1E
     byId('btnBurn').className = clk.burn ? 'cbtn tOn' : 'cbtn tSoftBg tSub';
     byId('btnDday').className = 'cbtn tSoftBg tSub';
     byId('clockSec').className = clk.sec ? 'tMain clockSec' : 'tMain clockSec off';
+    byId('czSecWrap').className = clk.sec ? 'czSecWrap' : 'czSecWrap off';
   }
 
   function applyBurn(ms) {
@@ -2005,6 +2314,7 @@ body.th-white .calCell.calSel .calCellIn{ border-color:#E6E6E6; background:#1E1E
     byId('clockSec').textContent = pad2(ss);
     byId('clockDate').textContent = now.getFullYear() + '년 ' + (now.getMonth() + 1) + '월 ' +
       now.getDate() + '일 ' + WEEK[now.getDay()];
+    if (clockStyle === 'casio') renderCasio(now, hh, mm, ss);
     applyBurn(now.getTime());
 
     var dkey = now.getFullYear() + '-' + now.getMonth() + '-' + now.getDate();
@@ -4682,6 +4992,12 @@ body.th-white .calCell.calSel .calCellIn{ border-color:#E6E6E6; background:#1E1E
         on(btn, 'click', function () { applyTheme(btn.getAttribute('data-theme')); });
       })(tbs[i]);
     }
+    var csbs = document.querySelectorAll('.csBtn');
+    for (var csi = 0; csi < csbs.length; csi++) {
+      (function (btn) {
+        on(btn, 'click', function () { applyClockStyle(btn.getAttribute('data-cs')); });
+      })(csbs[csi]);
+    }
     var dbs = document.querySelectorAll('.dimBtn');
     for (var j = 0; j < dbs.length; j++) {
       (function (btn) {
@@ -4775,6 +5091,7 @@ body.th-white .calCell.calSel .calCellIn{ border-color:#E6E6E6; background:#1E1E
 
   function init() {
     loadClock();
+    loadClockStyle();
     loadFontScale();
     loadDdays();
     loadWeather();
@@ -4790,6 +5107,7 @@ body.th-white .calCell.calSel .calCellIn{ border-color:#E6E6E6; background:#1E1E
     bind();
     applyTheme(theme);
     applyDim();
+    applyClockStyle(clockStyle, true);
     renderClockButtons();
     renderDdays();
     renderShortcuts();
