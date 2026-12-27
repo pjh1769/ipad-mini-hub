@@ -57,9 +57,26 @@ GitHub Pages에서 그대로 열립니다.
   - 제목은 `<a target="_blank" rel="noopener noreferrer">` — 새 창으로 원문이 열립니다.
   - 10분마다 자동 확인(`ipadhub.v1.news`에 캐시), ↻ 버튼으로 즉시 새로고침. 90분 넘으면 `오래된 정보`, 실패 시 `뉴스 연결 실패 (HTTP 0 / XHR)` 같은 간결한 원인 힌트를 표시합니다(날씨와 같은 어투).
 
+### 📅 캘린더 (PIN 잠금 · 비공개 연동)
+- 다섯 번째 탭 `📅 캘린더` — **PIN 잠금** 뒤에서만 개인 일정을 봅니다. 공개 저장소(이 저장소)에는 **일정 데이터도 PIN도 전혀 들어 있지 않습니다.**
+- **잠금 화면**: 숫자 PIN 입력(`type=password`, `inputmode=numeric`, 4~8자리) + `잠금 해제`. Enter로도 해제. 틀린 PIN·시도 초과·PIN 미설정·응답 없음(15초)·연결 오류·형식 오류마다 안내 문구가 뜹니다.
+  - `⚙ 서버 주소 설정`(접이식)에서 `/exec` 주소를 바꿀 수 있습니다(`localStorage` 키 `ipadhub.v1.calServer`, 비우면 내장 기본 주소). 기본 주소는 배포된 Apps Script 웹앱 `/exec`가 내장돼 있습니다.
+- **잠금 해제 후**:
+  - **월간 달력**: `‹ 2026년 12월 ›` 이전·다음 달 + `오늘` 버튼, 오늘 날짜 강조(테마 강조색 원), 공휴일은 빨간 숫자·빨간 점·(넓은 화면에서) 공휴일 이름, 일정 있는 날짜에 구분 색 점(Personal·자기랑나랑·공휴일·Google). 날짜를 누르면 그 날 일정만 아래 목록에 표시되고 `↩ 다가오는 일정`으로 되돌아옵니다.
+  - **다가오는 일정**: 오늘 이후 일정을 날짜별로 묶어 시간순 표시(오늘 묶음에 `오늘` 배지). 15개씩 `더 보기`, 종일·시간 범위·`📍 장소` 표시, 배지 색으로 구분.
+  - **↻ 새로고침**(갱신 시각 `갱신 HH:MM · 일정 N개 · 데이터 …`), **🔒 잠금**(메모리·DOM·`sessionStorage`의 PIN을 즉시 비우고 잠금 화면으로).
+  - 테마 4종(앰버·레드·그린·화이트)과 연동: 오늘 원·선택한 날짜 테두리 색이 테마 강조색을 따릅니다.
+- **연결 방식(JSONP)**: iOS 8.4.1 사파리 호환을 위해 `script` 태그 JSONP(`callback=` + 캐시 방지 `_=`)로만 호출하고, 15초 타임아웃·오류 안내를 둡니다.
+  - 요청: `GET <exec>?action=events&pin=…&callback=…` → `{ ok, v, updatedAt, fileModifiedAt, range, events:[{id,title,start,end,allDay,cal,calLabel,location?}], count, live, serverTime }`
+  - `action=ping`은 `{ ok, pinSet }`만 반환하며 일정 데이터는 노출하지 않습니다. 틀린 PIN은 `forbidden`, 10분 30회 초과 시 `too_many_attempts`.
+  - 서버(Apps Script, 비공개 프로젝트 `허브 캘린더`)는 스크립트 속성 `CAL_PIN`을 검증한 뒤 내 Google Drive의 **비공개** `ipad-hub-calendar.json`을 읽어 반환합니다. 선택 옵션 `&live=1`을 주면 `CalendarApp`의 Google Calendar(`CAL_LIVE_NAMES`, 기본 `primary`, 예: `primary,대한민국의 휴일`)의 실시간 일정을 제목+시작이 같은 것만 빼고 병합합니다(허브 화면은 기본 `live` 없이 Drive JSON만 요청).
+  - 일정 데이터는 **비공개 Drive 파일 하나**에서만 나옵니다(공개 저장소·Pages에는 없음). 갱신하려면 Drive의 `ipad-hub-calendar.json`을 바꾸고 허브에서 `↻ 새로고침`.
+- **저장 범위**: 일정·PIN은 메모리와 `sessionStorage`(`ipadhub.cal.pin`)에만 잠시 두고, `localStorage`에는 일정 캐시를 두지 않습니다. `🔒 잠금` 또는 탭을 닫으면 사라집니다. 새로고침(재접속) 시에는 `sessionStorage`의 PIN으로 다시 불러옵니다.
+
 ## 사용 메모
 - 아이패드 사파리에서 공유 → **홈 화면에 추가**를 하면 전체 화면 앱처럼 실행됩니다(`apple-mobile-web-app-capable`, `apple-mobile-web-app-title` = `미니 허브`, `status-bar-style` = `black`).
 - 모든 설정·D-Day·바로가기·메모·유튜브 최근 목록·날씨 위치와 캐시는 기기 `localStorage`에 저장됩니다(`ipadhub.v1.*`). 사파리 방문 기록/데이터를 지우면 초기화됩니다.
+- 📅 캘린더는 예외로, PIN과 일정은 `sessionStorage`·메모리에만 두고 `localStorage`에는 캐시를 남기지 않습니다. 서버 주소만 `ipadhub.v1.calServer`에 저장됩니다.
 - 아이폰 폭(375px)에서도 열리며, 가로 1024×768 · 세로 768×1024에 맞춰 글자 크기가 조정됩니다.
 - 날씨 데이터: `.github/workflows/weather.yml`(매 10분) + `scripts/weather_snapshot.py` → `gh-pages`의 `weather.json`. Actions가 멈추면 `weather.json`이 낡아(90분 후 `오래된 정보`) 앱은 Open-Meteo 직접 호출(인증서 신뢰되는 기기만)과 캐시로 버팁니다.
 - 뉴스 데이터: 같은 워크플로가 `scripts/news_snapshot.py`로 연합뉴스·SBS·한겨레·경향·조선·매일경제·노컷·오마이·BBC 코리아의 공개 RSS를 서버에서 읽어 `gh-pages`의 `news.json`에 커밋합니다(최대 30건, 출처당 4건, 제목·출처·시각·원문 링크만). 한 피드가 실패하면 그 피드만 건너뜁니다. `weather.json`·`news.json` 둘 다 한 워크플로에서 갱신하도록 바뀐 정본은 `verify/update-snapshots.yml` 사본에 있습니다 — GitHub App 토큰으로는 `.github/workflows/*`를 푸시할 수 없어, GitHub 웹에서 `.github/workflows/weather.yml`에 한 번 붙여넣어야 합니다.

@@ -641,6 +641,155 @@ body.th-white .radRowOn{ border-color:#E6E6E6; }
   -webkit-flex-shrink:0; flex-shrink:0; font-size:15px; font-weight:800; text-align:center;
 }
 .miniClose:active{ opacity:0.55; }
+
+/* ---------------------------------------------------------------- 📅 캘린더 탭 (PIN 잠금 · 비공개 JSONP) */
+#pane-calendar.on{ display:block; }
+.calWrap{ max-width:880px; margin:0 auto; padding:12px 12px 34px; }
+
+/* 잠금 화면 */
+.calLock{ max-width:440px; margin:10px auto 0; padding:18px 14px 14px; border-radius:16px; border:1px solid; }
+.calLockIcon{ font-size:34px; text-align:center; line-height:1.1; }
+.calLockTitle{ font-size:21px; font-weight:800; text-align:center; margin-top:4px; }
+.calLockSub{ font-size:13px; line-height:1.55; text-align:center; margin-top:6px; }
+.calPinRow{
+  display:-webkit-box; display:-webkit-flex; display:flex;
+  -webkit-box-align:center; -webkit-align-items:center; align-items:center;
+  margin-top:14px;
+}
+.calPinInput{
+  -webkit-box-flex:1; -webkit-flex:1 1 auto; flex:1 1 auto; min-width:0;
+  height:52px; line-height:50px; padding:0 8px 0 14px; margin:0 8px 0 0;
+  border-radius:12px; border:1px solid; text-align:center;
+  font-size:24px; font-weight:800; letter-spacing:0.28em; outline:none;
+}
+.calPinInput::-webkit-input-placeholder{ letter-spacing:0.05em; font-size:15px; font-weight:700; }
+.calUnlockBtn{ -webkit-flex-shrink:0; flex-shrink:0; height:52px; line-height:50px; margin:0; padding:0 16px; font-size:16px; }
+.calUnlockBtn[disabled]{ opacity:0.5; }
+.calLockMsg{ margin-top:10px; font-size:13px; font-weight:700; line-height:1.5; text-align:center; color:#E0564B; min-height:19px; }
+.calLockMsg.ok{ color:#5CE08A; }
+.calSrvWrap{ margin-top:14px; text-align:center; }
+.calSrvToggle{ margin:0; }
+.calSrvBox{ margin-top:10px; text-align:left; }
+.calSrvBtns{ margin-top:2px; }
+
+/* 잠금 해제 후 */
+.calMain{ display:block; }
+.calToolbar{
+  display:-webkit-box; display:-webkit-flex; display:flex;
+  -webkit-flex-wrap:wrap; flex-wrap:wrap;
+  -webkit-box-align:center; -webkit-align-items:center; align-items:center;
+  -webkit-box-pack:justify; -webkit-justify-content:space-between; justify-content:space-between;
+  margin:0 -3px 4px;
+}
+.calNavGrp{ display:-webkit-box; display:-webkit-flex; display:flex; -webkit-box-align:center; -webkit-align-items:center; align-items:center; margin:0 3px 6px; }
+.calActGrp{ display:-webkit-box; display:-webkit-flex; display:flex; margin:0 3px 6px 0; }
+.calNavBtn{ min-width:46px; padding:0 10px; margin:0 4px 0 0; font-size:20px; font-weight:800; line-height:42px; }
+.calActGrp .cbtn{ margin:0 0 0 6px; }
+.calActGrp .cbtn[disabled]{ opacity:0.5; }
+.calMonthTitle{ display:inline-block; min-width:108px; text-align:center; font-size:19px; font-weight:800; margin-right:2px; }
+.calMetaRow{
+  display:-webkit-box; display:-webkit-flex; display:flex;
+  -webkit-flex-wrap:wrap; flex-wrap:wrap;
+  -webkit-box-align:center; -webkit-align-items:center; align-items:center;
+  -webkit-box-pack:justify; -webkit-justify-content:space-between; justify-content:space-between;
+  margin:0 2px 8px;
+}
+.calMeta{ font-size:12px; font-weight:700; line-height:1.4; margin:0 8px 2px 0; }
+.calLegend{ white-space:nowrap; margin-bottom:2px; }
+.calLegend .calBadge{ margin-left:4px; }
+
+/* 배지 (4구분 색) */
+.calBadge{
+  display:inline-block; font-size:11px; font-weight:800; line-height:1.5;
+  padding:1px 7px; border-radius:9px; border:1px solid; white-space:nowrap; vertical-align:middle;
+}
+.calB-personal{ color:#7FC4FF; background:rgba(64,150,255,0.14); border-color:#2E6DA8; }
+.calB-couple{ color:#FF8FB3; background:rgba(255,90,140,0.14); border-color:#8E3A55; }
+.calB-holiday{ color:#FF7A6E; background:rgba(255,90,75,0.14); border-color:#8E3A34; }
+.calB-google{ color:#7FE0A2; background:rgba(70,200,120,0.14); border-color:#2F7A4E; }
+
+/* 월간 달력 */
+.calGridBox{ padding:4px 4px 6px; border-radius:14px; border:1px solid; }
+.calWeekHead{ display:-webkit-box; display:-webkit-flex; display:flex; }
+.calWd{ width:14.2857%; text-align:center; font-size:12px; font-weight:800; padding:4px 0 4px; }
+.calWdSun{ color:#E0564B; }
+.calWdSat{ color:#6C9BD2; }
+.calCells{ display:-webkit-box; display:-webkit-flex; display:flex; -webkit-flex-wrap:wrap; flex-wrap:wrap; }
+.calCell{ width:14.2857%; min-height:50px; padding:2px; -webkit-box-sizing:border-box; box-sizing:border-box; }
+.calCellIn{
+  display:block; min-height:46px; padding:3px 1px 2px;
+  border-radius:9px; border:1px solid transparent; text-align:center;
+}
+.calCell:active .calCellIn{ opacity:0.6; }
+.calCell.calOut .calDay{ opacity:0.3; }
+.calDay{
+  display:inline-block; min-width:26px; height:26px; line-height:26px;
+  border-radius:13px; font-size:14px; font-weight:800; text-align:center;
+}
+.calCell.calHol .calDay{ color:#FF5B4D; }
+.calDots{ display:block; height:7px; line-height:0; margin-top:1px; white-space:nowrap; }
+.calDot{ display:inline-block; width:5px; height:5px; border-radius:3px; margin:0 1px; vertical-align:top; }
+.calDot-personal{ background:#4DA3FF; }
+.calDot-couple{ background:#FF6B9D; }
+.calDot-holiday{ background:#FF5B4D; }
+.calDot-google{ background:#5CD08A; }
+.calCellLbl{ display:none; font-size:9.5px; line-height:1.2; margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.calHolLbl{ color:#FF7A6E; }
+
+/* 테마 연동: 오늘 · 선택한 날짜 */
+body.th-amber .calCell.calToday .calDay{ background:#FFA51F; color:#1B1200; }
+body.th-red .calCell.calToday .calDay{ background:#E04336; color:#1F0605; }
+body.th-green .calCell.calToday .calDay{ background:#35C262; color:#03180A; }
+body.th-white .calCell.calToday .calDay{ background:#E6E6E6; color:#111111; }
+body.th-amber .calCell.calSel .calCellIn{ border-color:#FFA51F; background:#221907; }
+body.th-red .calCell.calSel .calCellIn{ border-color:#E04336; background:#260C0A; }
+body.th-green .calCell.calSel .calCellIn{ border-color:#35C262; background:#0E2416; }
+body.th-white .calCell.calSel .calCellIn{ border-color:#E6E6E6; background:#1E1E1E; }
+
+/* 일정 목록 */
+.calListHead{
+  display:-webkit-box; display:-webkit-flex; display:flex;
+  -webkit-box-align:center; -webkit-align-items:center; align-items:center;
+  -webkit-box-pack:justify; -webkit-justify-content:space-between; justify-content:space-between;
+  margin:16px 2px 4px;
+}
+.calListHead .secTitle{ margin:0; }
+.calListResetBtn{ height:44px; line-height:42px; margin:0; padding:0 11px; }
+.calDayGroup{
+  display:-webkit-box; display:-webkit-flex; display:flex;
+  -webkit-box-align:center; -webkit-align-items:center; align-items:center;
+  padding:10px 4px 4px; font-size:13px; font-weight:800; letter-spacing:0.03em;
+}
+.calDayToday{
+  display:inline-block; margin-left:6px; padding:1px 8px; border-radius:9px;
+  font-size:11px; line-height:1.5; border:1px solid;
+}
+.calEv{ padding:9px 10px 9px 12px; margin-bottom:6px; border-radius:12px; border:1px solid; }
+.calEvTop{
+  display:-webkit-box; display:-webkit-flex; display:flex;
+  -webkit-flex-wrap:wrap; flex-wrap:wrap;
+  -webkit-box-align:center; -webkit-align-items:center; align-items:center;
+}
+.calEvTime{ font-size:12.5px; font-weight:800; margin-left:8px; }
+.calEvTitle{ font-size:16px; font-weight:800; line-height:1.35; margin-top:3px; }
+.calEvLoc{ font-size:12px; line-height:1.35; margin-top:2px; }
+.calEmpty{ font-size:13px; padding:8px 4px 10px; line-height:1.5; }
+.calStatus{ font-size:11.5px; line-height:1.4; margin:10px 4px 0; text-align:center; }
+.calMoreBtn{ display:block; width:100%; height:44px; line-height:42px; margin:4px 0 0; padding:0; text-align:center; }
+
+@media (min-width:600px){
+  .calCell{ min-height:64px; }
+  .calCellIn{ min-height:60px; }
+  .calDay{ font-size:15px; min-width:28px; height:28px; line-height:28px; }
+  .calCellLbl{ display:block; }
+  .calMonthTitle{ font-size:21px; min-width:128px; }
+  .calEvTitle{ font-size:17px; }
+}
+@media (max-width:420px){
+  .calMonthTitle{ min-width:96px; font-size:17px; }
+  .calNavBtn{ min-width:44px; padding:0 8px; }
+  .calActGrp .cbtn{ padding:0 10px; }
+}
 </style>
 </head>
 <body class="th-amber">
@@ -653,6 +802,7 @@ body.th-white .radRowOn{ border-color:#E6E6E6; }
       <button type="button" id="tab-timer" class="navBtn tSoftBg tSub">⏱ 타이머</button>
       <button type="button" id="tab-tools" class="navBtn tSoftBg tSub">🔗 도구</button>
       <button type="button" id="tab-radio" class="navBtn tSoftBg tSub">📻 라디오</button>
+      <button type="button" id="tab-calendar" class="navBtn tSoftBg tSub">📅 캘린더</button>
     </div>
   </header>
 
@@ -890,6 +1040,77 @@ body.th-white .radRowOn{ border-color:#E6E6E6; }
     </div>
   </section>
 
+  <!-- ============================== 📅 캘린더 (PIN 잠금 · 비공개 연동) ============================== -->
+  <section id="pane-calendar" class="pane">
+    <div class="calWrap">
+      <!-- PIN 잠금 화면: 잠금 해제 전에는 일정이 전혀 표시되지 않음 -->
+      <div id="calLockView" class="calLock tCard">
+        <div class="calLockIcon">🔒</div>
+        <div class="calLockTitle tMain">캘린더 잠금</div>
+        <div class="calLockSub tSub">PIN을 입력하면 개인 일정이 열려요.<br>일정은 공개 페이지가 아닌 비공개 Google Drive에 있고, PIN을 확인한 뒤에만 불러옵니다.</div>
+        <div class="calPinRow">
+          <input id="calPin" class="calPinInput tSoftBg tMain" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off" autocapitalize="off" autocorrect="off" placeholder="PIN">
+          <button type="button" id="calUnlockBtn" class="cbtn tAccentBg calUnlockBtn">잠금 해제</button>
+        </div>
+        <div id="calLockMsg" class="calLockMsg off"></div>
+        <div class="calSrvWrap">
+          <button type="button" id="calSrvToggle" class="cbtn tSoftBg tSub calSrvToggle">⚙ 서버 주소 설정</button>
+          <div id="calSrvBox" class="calSrvBox off">
+            <input id="calServer" class="fld tMain" type="url" placeholder="https://script.google.com/macros/s/…/exec" maxlength="500" autocomplete="off" autocapitalize="off" autocorrect="off">
+            <div class="calSrvBtns">
+              <button type="button" id="calSrvSave" class="cbtn tAccentBg">주소 저장</button>
+              <button type="button" id="calSrvReset" class="cbtn tSoftBg tSub">기본값으로</button>
+            </div>
+            <div class="hint"><span class="tMuted">기본 서버 주소가 내장돼 있어 보통은 바꿀 필요가 없어요. PIN은 이 기기의 탭 저장소에만 잠시 두고, 잠금을 누르면 바로 지웁니다.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 잠금 해제 후: 월간 달력 + 일정 목록 -->
+      <div id="calMainView" class="calMain off">
+        <div class="calToolbar">
+          <div class="calNavGrp">
+            <button type="button" id="calPrev" class="cbtn tSoftBg tSub calNavBtn" aria-label="이전 달">‹</button>
+            <span id="calMonthTitle" class="calMonthTitle tMain">2026년 12월</span>
+            <button type="button" id="calNext" class="cbtn tSoftBg tSub calNavBtn" aria-label="다음 달">›</button>
+            <button type="button" id="calTodayBtn" class="cbtn tSoftBg tSub">오늘</button>
+          </div>
+          <div class="calActGrp">
+            <button type="button" id="calRefresh" class="cbtn tSoftBg tSub">↻ 새로고침</button>
+            <button type="button" id="calLockBtn" class="cbtn tSoftBg tSub">🔒 잠금</button>
+          </div>
+        </div>
+        <div class="calMetaRow">
+          <span id="calMeta" class="calMeta tMuted">불러오는 중…</span>
+          <span class="calLegend">
+            <span class="calBadge calB-personal">Personal</span>
+            <span class="calBadge calB-couple">자기랑나랑</span>
+            <span class="calBadge calB-holiday">공휴일</span>
+            <span class="calBadge calB-google">Google</span>
+          </span>
+        </div>
+        <div class="calGridBox tCard">
+          <div class="calWeekHead">
+            <span class="calWd calWdSun">일</span>
+            <span class="calWd">월</span>
+            <span class="calWd">화</span>
+            <span class="calWd">수</span>
+            <span class="calWd">목</span>
+            <span class="calWd">금</span>
+            <span class="calWd calWdSat">토</span>
+          </div>
+          <div id="calCells" class="calCells"></div>
+        </div>
+        <div class="calListHead">
+          <div id="calListTitle" class="secTitle tSub">다가오는 일정</div>
+          <button type="button" id="calListReset" class="cbtn tSoftBg tSub calListResetBtn off">↩ 다가오는 일정</button>
+        </div>
+        <div id="calList" class="calList"></div>
+        <div id="calStatus" class="calStatus tMuted"></div>
+      </div>
+    </div>
+  </section>
+
   <!-- ============================== 📻 미니 플레이어 (탭 밖 상시) ============================== -->
   <div id="miniBar" class="miniBar off">
     <button type="button" id="miniToggle" class="miniBtn tSoftBg tSub" aria-label="라디오 재생">▶</button>
@@ -971,6 +1192,13 @@ body.th-white .radRowOn{ border-color:#E6E6E6; }
   var LS_WX_LOC = 'ipadhub.v1.wxLoc';
   var LS_WX_ERR = 'ipadhub.v1.wxLastErr';
   var LS_RADIO = 'ipadhub.v1.radioCustom';
+  /* 📅 캘린더: 서버 주소는 localStorage, PIN·일정은 메모리와 sessionStorage(탭 저장소)에만 둔다 */
+  var LS_CAL_SERVER = 'ipadhub.v1.calServer';
+  var SS_CAL_PIN = 'ipadhub.cal.pin';
+  var DEFAULT_CAL_SERVER = 'https://script.google.com/macros/s/AKfycbwzyckuxcJlKj3zKyv4wLG-W7NsggHDNM4DqknmljdGsNdG10HzbwENVTEiuST9PsY/exec';
+  var CAL_TIMEOUT = 15000;
+  var CAL_WD = ['일', '월', '화', '수', '목', '금', '토'];
+  var CAL_CAL_ORDER = { holiday: 0, personal: 1, couple: 2, google: 3 };
 
   /* 🌤 날씨
      - 1순위: 같은 출처 스냅샷 weather.json (GitHub Actions 가 10분마다 갱신, GitHub Pages 와 같은
@@ -1064,11 +1292,11 @@ body.th-white .radRowOn{ border-color:#E6E6E6; }
 
   /* ============================================================ 탭 */
   function showTab(name) {
-    if (name !== 'clock' && name !== 'timer' && name !== 'tools' && name !== 'radio') name = 'clock';
+    if (name !== 'clock' && name !== 'timer' && name !== 'tools' && name !== 'radio' && name !== 'calendar') name = 'clock';
     if (fsMode && name !== 'clock') exitFullscreen();
     tab = name;
     lsSet(LS_TAB, name);
-    var names = ['clock', 'timer', 'tools', 'radio'];
+    var names = ['clock', 'timer', 'tools', 'radio', 'calendar'];
     for (var i = 0; i < names.length; i++) {
       var p = byId('pane-' + names[i]);
       var b = byId('tab-' + names[i]);
@@ -1098,7 +1326,7 @@ body.th-white .radRowOn{ border-color:#E6E6E6; }
     var t = lsGet(LS_THEME);
     if (t === 'amber' || t === 'red' || t === 'green' || t === 'white') theme = t;
     var tb = lsGet(LS_TAB);
-    if (tb === 'clock' || tb === 'timer' || tb === 'tools' || tb === 'radio') tab = tb;
+    if (tb === 'clock' || tb === 'timer' || tb === 'tools' || tb === 'radio' || tb === 'calendar') tab = tb;
   }
   function saveClock() {
     lsSet(LS_CLOCK, JSON.stringify({ h24: clk.h24, sec: clk.sec, dim: clk.dim, burn: clk.burn }));
@@ -3111,11 +3339,580 @@ body.th-white .radRowOn{ border-color:#E6E6E6; }
   }
 
   /* ============================================================ 이벤트 묶기 */
+  /* ============================================================ 📅 캘린더 (PIN 잠금 · 비공개 JSONP) */
+  var calState = {
+    unlocked: false, loading: false, pin: '', events: [], byDate: {},
+    updatedAt: '', fileModifiedAt: '', fetchedAt: 0,
+    vy: 0, vm: 0, selectedDate: '', listMode: 'upcoming', upShown: 15,
+    cbSeq: 0, cancel: null
+  };
+
+  function ssGet(k) {
+    try {
+      var v = window.sessionStorage.getItem(k);
+      if (v !== null) return v;
+    } catch (e) {}
+    return MEM.hasOwnProperty('ss:' + k) ? MEM['ss:' + k] : null;
+  }
+  function ssSet(k, v) {
+    MEM['ss:' + k] = v;
+    try { window.sessionStorage.setItem(k, v); } catch (e) {}
+  }
+  function ssDel(k) {
+    delete MEM['ss:' + k];
+    try { window.sessionStorage.removeItem(k); } catch (e) {}
+  }
+
+  function calEsc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function calYmd(y, m, d) { return y + '-' + pad2(m + 1) + '-' + pad2(d); }
+  function calDateObj(s) {
+    return new Date(parseInt(s.slice(0, 4), 10), parseInt(s.slice(5, 7), 10) - 1, parseInt(s.slice(8, 10), 10));
+  }
+  function calAddDays(s, n) {
+    var d = calDateObj(s);
+    d.setDate(d.getDate() + n);
+    return calYmd(d.getFullYear(), d.getMonth(), d.getDate());
+  }
+  function calTodayStr() {
+    var d = new Date();
+    return calYmd(d.getFullYear(), d.getMonth(), d.getDate());
+  }
+  function calFmtKoDate(s) {
+    var d = calDateObj(s);
+    return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + CAL_WD[d.getDay()] + ')';
+  }
+  function calFmtShort(s) {
+    var d = calDateObj(s);
+    return (d.getMonth() + 1) + '.' + d.getDate();
+  }
+
+  /* 서버 주소: localStorage 값이 있으면 그것, 없으면 내장 기본 주소 */
+  function calServerUrl() {
+    var v = trim(lsGet(LS_CAL_SERVER) || '');
+    if (!v) v = DEFAULT_CAL_SERVER;
+    return v;
+  }
+  function calValidServer(u) {
+    return /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]{20,}\/exec$/.test(String(u || ''));
+  }
+
+  /* iOS 8.4.1 사파리 호환 JSONP (script 태그 + 타임아웃 + 정리) */
+  function calCancel() {
+    if (calState.cancel) {
+      var c = calState.cancel;
+      calState.cancel = null;
+      try { c(); } catch (e) {}
+    }
+  }
+  function calJsonp(params, onOk, onErr) {
+    calCancel();
+    var base = calServerUrl();
+    if (!base) { onErr({ error: 'no_server' }); return; }
+    var cb = '__hubCalCb' + (++calState.cbSeq) + '_' + (new Date().getTime() % 1000000);
+    var script = document.createElement('script');
+    var done = false;
+    var timer = null;
+    function cleanup() {
+      if (timer) { clearTimeout(timer); timer = null; }
+      try { delete window[cb]; } catch (e1) { window[cb] = undefined; }
+      if (script.parentNode) script.parentNode.removeChild(script);
+      if (calState.cancel === cancel) calState.cancel = null;
+    }
+    function finish(obj, err) {
+      if (done) return;
+      done = true;
+      cleanup();
+      if (err) onErr(err); else onOk(obj);
+    }
+    function cancel() { done = true; cleanup(); }
+    calState.cancel = cancel;
+    window[cb] = function (obj) { finish(obj, null); };
+    script.onerror = function () { finish(null, { error: 'network' }); };
+    timer = setTimeout(function () { finish(null, { error: 'timeout' }); }, CAL_TIMEOUT);
+    var q = [];
+    for (var k in params) {
+      if (params.hasOwnProperty(k) && params[k] != null) {
+        q.push(encodeURIComponent(k) + '=' + encodeURIComponent(String(params[k])));
+      }
+    }
+    q.push('callback=' + cb);
+    q.push('_=' + new Date().getTime());
+    script.type = 'text/javascript';
+    script.charset = 'utf-8';
+    script.src = base + (base.indexOf('?') >= 0 ? '&' : '?') + q.join('&');
+    document.getElementsByTagName('head')[0].appendChild(script);
+  }
+
+  function calErrText(err) {
+    var e = err && err.error ? String(err.error) : 'unknown';
+    if (e === 'forbidden') return 'PIN이 맞지 않아요. 다시 확인해 주세요.';
+    if (e === 'too_many_attempts') return 'PIN을 여러 번 잘못 입력했어요. 10분 뒤에 다시 시도해 주세요.';
+    if (e === 'pin_not_set') return '서버에 PIN(CAL_PIN)이 아직 설정되지 않았어요.';
+    if (e === 'data_not_found') return '드라이브에서 일정 파일(ipad-hub-calendar.json)을 찾지 못했어요.';
+    if (e === 'bad_data') return '일정 파일 형식이 올바르지 않아요.';
+    if (e === 'timeout') return '서버 응답이 없어요. 잠시 뒤 다시 시도해 주세요.';
+    if (e === 'network') return '서버에 연결하지 못했어요. 인터넷 연결을 확인해 주세요.';
+    if (e === 'no_server') return '서버 주소가 설정되지 않았어요. 서버 주소 설정에서 /exec 주소를 넣어 주세요.';
+    if (e === 'bad_response') return '서버 응답 형식이 올바르지 않아요.';
+    if (err && err.message) return String(err.message);
+    return '일정을 불러오지 못했어요. (' + e + ')';
+  }
+
+  function calSortEvents(a, b) {
+    if (a.sDate !== b.sDate) return a.sDate < b.sDate ? -1 : 1;
+    if (a.allDay !== b.allDay) return a.allDay ? -1 : 1;
+    if (a.tStart !== b.tStart) return a.tStart < b.tStart ? -1 : 1;
+    var oa = CAL_CAL_ORDER.hasOwnProperty(a.cal) ? CAL_CAL_ORDER[a.cal] : 9;
+    var ob = CAL_CAL_ORDER.hasOwnProperty(b.cal) ? CAL_CAL_ORDER[b.cal] : 9;
+    if (oa !== ob) return oa - ob;
+    var ta = String(a.title || ''), tb = String(b.title || '');
+    return ta < tb ? -1 : (ta > tb ? 1 : 0);
+  }
+
+  function calApplyData(res) {
+    var list = res.events.slice(0);
+    var byDate = {};
+    for (var i = 0; i < list.length; i++) {
+      var e = list[i];
+      if (!e || typeof e !== 'object') { e = null; list[i] = null; continue; }
+      e.allDay = !!e.allDay;
+      e.sDate = String(e.start || '').slice(0, 10);
+      e.eDate = String(e.end || e.start || '').slice(0, 10);
+      if (!e.sDate) { list[i] = null; continue; }
+      if (!e.eDate || e.eDate < e.sDate) e.eDate = e.sDate;
+      e.tStart = e.allDay ? '' : String(e.start).slice(11, 16);
+      e.tEnd = e.allDay ? '' : String(e.end).slice(11, 16);
+      var cur = e.sDate, guard = 0;
+      while (cur && cur <= e.eDate && guard < 62) {
+        if (!byDate[cur]) byDate[cur] = [];
+        byDate[cur].push(e);
+        cur = calAddDays(cur, 1);
+        guard++;
+      }
+    }
+    var clean = [];
+    for (var j = 0; j < list.length; j++) {
+      if (list[j]) clean.push(list[j]);
+    }
+    for (var dk in byDate) {
+      if (byDate.hasOwnProperty(dk)) byDate[dk].sort(calSortEvents);
+    }
+    calState.events = clean;
+    calState.byDate = byDate;
+    calState.updatedAt = res.updatedAt || '';
+    calState.fileModifiedAt = res.fileModifiedAt || '';
+    calState.fetchedAt = new Date().getTime();
+  }
+
+  function calFetch(onOk, onErr) {
+    calState.loading = true;
+    calJsonp({ action: 'events', pin: calState.pin }, function (res) {
+      calState.loading = false;
+      if (!res || res.ok !== true || !isArray(res.events)) {
+        onErr(res && res.error ? res : { error: 'bad_response' });
+        return;
+      }
+      calApplyData(res);
+      onOk(res);
+    }, function (err) {
+      calState.loading = false;
+      onErr(err);
+    });
+  }
+
+  function calBadgeHtml(e) {
+    var cal = String(e.cal || '');
+    var label = e.calLabel || '';
+    if (cal === 'personal') { if (!label) label = 'Personal'; }
+    else if (cal === 'couple') { if (!label) label = '자기랑나랑'; }
+    else if (cal === 'holiday') { if (!label) label = '공휴일'; }
+    else { cal = 'google'; if (!label) label = 'Google'; }
+    return '<span class="calBadge calB-' + cal + '">' + calEsc(label) + '</span>';
+  }
+
+  function calWhenText(e) {
+    if (e.allDay) {
+      if (e.eDate && e.eDate !== e.sDate) return '종일 · ' + calFmtShort(e.sDate) + '–' + calFmtShort(e.eDate);
+      return '종일';
+    }
+    var t = e.tStart + '–' + (e.tEnd || e.tStart);
+    if (e.eDate && e.eDate !== e.sDate) t += ' (' + calFmtShort(e.sDate) + '–' + calFmtShort(e.eDate) + ')';
+    return t;
+  }
+
+  function calEventRowHtml(e) {
+    var h = '<div class="calEv tCard">';
+    h += '<div class="calEvTop">' + calBadgeHtml(e) + '<span class="calEvTime tSub">' + calEsc(calWhenText(e)) + '</span></div>';
+    h += '<div class="calEvTitle tMain">' + calEsc(e.title) + '</div>';
+    if (e.location) h += '<div class="calEvLoc tMuted">📍 ' + calEsc(e.location) + '</div>';
+    h += '</div>';
+    return h;
+  }
+
+  function calRenderGrid() {
+    var y = calState.vy, m = calState.vm;
+    byId('calMonthTitle').textContent = y + '년 ' + (m + 1) + '월';
+    var first = new Date(y, m, 1).getDay();
+    var dim = new Date(y, m + 1, 0).getDate();
+    var total = Math.ceil((first + dim) / 7) * 7;
+    var startDate = calAddDays(calYmd(y, m, 1), -first);
+    var today = calTodayStr();
+    var sel = calState.selectedDate;
+    var html = [];
+    for (var i = 0; i < total; i++) {
+      var ds = calAddDays(startDate, i);
+      var dd = calDateObj(ds);
+      var inMonth = (dd.getMonth() === m && dd.getFullYear() === y);
+      var evs = calState.byDate[ds] || [];
+      var holTitle = '';
+      for (var k = 0; k < evs.length; k++) {
+        if (evs[k].cal === 'holiday') { holTitle = evs[k].title; break; }
+      }
+      var cls = 'calCell';
+      if (!inMonth) cls += ' calOut';
+      if (ds === today) cls += ' calToday';
+      if (ds === sel) cls += ' calSel';
+      if (holTitle) cls += ' calHol';
+      var dots = '';
+      if (evs.length) {
+        var seen = {}, arr = [];
+        for (var j = 0; j < evs.length && arr.length < 4; j++) {
+          var c = String(evs[j].cal || '');
+          if (seen[c]) continue;
+          seen[c] = true;
+          arr.push('<span class="calDot calDot-' + calEsc(c) + '"></span>');
+        }
+        dots = arr.join('');
+      }
+      html.push('<div class="' + cls + '" data-date="' + ds + '"><div class="calCellIn">' +
+        '<span class="calDay">' + dd.getDate() + '</span>' +
+        '<span class="calDots">' + dots + '</span>' +
+        (holTitle ? '<span class="calCellLbl calHolLbl">' + calEsc(holTitle) + '</span>' : '') +
+        '</div></div>');
+    }
+    byId('calCells').innerHTML = html.join('');
+  }
+
+  function calUpcomingList() {
+    var today = calTodayStr();
+    var out = [];
+    for (var i = 0; i < calState.events.length; i++) {
+      var e = calState.events[i];
+      if (e.eDate < today) continue;
+      out.push(e);
+    }
+    out.sort(calSortEvents);
+    return out;
+  }
+
+  function calRenderList() {
+    var box = byId('calList');
+    var titleEl = byId('calListTitle');
+    var resetBtn = byId('calListReset');
+    if (calState.listMode === 'date' && calState.selectedDate) {
+      var ds = calState.selectedDate;
+      var evs = calState.byDate[ds] || [];
+      titleEl.textContent = calFmtKoDate(ds) + ' 일정' + (evs.length ? ' · ' + evs.length + '개' : '');
+      resetBtn.className = 'cbtn tSoftBg tSub calListResetBtn';
+      if (!evs.length) { box.innerHTML = '<div class="calEmpty tMuted">이 날은 일정이 없어요.</div>'; return; }
+      var h = [];
+      for (var i = 0; i < evs.length; i++) h.push(calEventRowHtml(evs[i]));
+      box.innerHTML = h.join('');
+      return;
+    }
+    resetBtn.className = 'cbtn tSoftBg tSub calListResetBtn off';
+    titleEl.textContent = '다가오는 일정';
+    var up = calUpcomingList();
+    if (!up.length) { box.innerHTML = '<div class="calEmpty tMuted">다가오는 일정이 없어요.</div>'; return; }
+    var out = [];
+    var lastDay = '';
+    var today = calTodayStr();
+    var shown = up.length > calState.upShown ? calState.upShown : up.length;
+    for (var j = 0; j < shown; j++) {
+      var e = up[j];
+      var dayKey = e.sDate < today ? today : e.sDate;
+      if (dayKey !== lastDay) {
+        lastDay = dayKey;
+        out.push('<div class="calDayGroup tSub">' + calEsc(calFmtKoDate(dayKey)) +
+          (dayKey === today ? '<span class="calDayToday tAccentBg">오늘</span>' : '') + '</div>');
+      }
+      out.push(calEventRowHtml(e));
+    }
+    if (up.length > shown) {
+      out.push('<button type="button" id="calMore" class="cbtn tSoftBg tSub calMoreBtn">더 보기 (남은 ' + (up.length - shown) + '개)</button>');
+    }
+    box.innerHTML = out.join('');
+  }
+
+  function calFmtStamp(ms) {
+    var d = new Date(ms);
+    var hm = pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+    return calYmd(d.getFullYear(), d.getMonth(), d.getDate()) === calTodayStr() ? hm : (d.getMonth() + 1) + '.' + d.getDate() + ' ' + hm;
+  }
+
+  function calRenderMeta() {
+    var txt = '갱신 ' + calFmtStamp(calState.fetchedAt) + ' · 일정 ' + calState.events.length + '개';
+    if (calState.updatedAt) txt += ' · 데이터 ' + calState.updatedAt.slice(0, 10) + ' ' + calState.updatedAt.slice(11, 16);
+    byId('calMeta').textContent = txt;
+  }
+
+  function calRenderAll() {
+    if (!calState.unlocked) {
+      byId('calLockView').className = 'calLock tCard';
+      byId('calMainView').className = 'calMain off';
+      return;
+    }
+    byId('calLockView').className = 'calLock tCard off';
+    byId('calMainView').className = 'calMain';
+    calRenderGrid();
+    calRenderList();
+    calRenderMeta();
+  }
+
+  function calRenderLockView() {
+    byId('calLockView').className = 'calLock tCard';
+    byId('calMainView').className = 'calMain off';
+    byId('calCells').innerHTML = '';
+    byId('calList').innerHTML = '';
+  }
+
+  function calLockMsg(text, cls) {
+    var el = byId('calLockMsg');
+    el.textContent = text || '';
+    el.className = text ? ('calLockMsg' + (cls ? ' ' + cls : '')) : 'calLockMsg off';
+  }
+
+  function calSetUnlockBtn(busy) {
+    var b = byId('calUnlockBtn');
+    b.textContent = busy ? '확인 중…' : '잠금 해제';
+    b.disabled = !!busy;
+  }
+
+  function calSetRefreshBusy(busy) {
+    var b = byId('calRefresh');
+    b.disabled = !!busy;
+    b.textContent = busy ? '불러오는 중…' : '↻ 새로고침';
+  }
+
+  function calDoUnlock() {
+    if (calState.loading) return;
+    var pinRaw = trim(byId('calPin').value).replace(/\s+/g, '');
+    if (!/^[0-9]{4,8}$/.test(pinRaw)) {
+      calLockMsg('숫자 PIN을 입력해 주세요.');
+      byId('calPin').focus();
+      return;
+    }
+    calState.pin = pinRaw;
+    calAttemptFetch(false);
+  }
+
+  function calAttemptFetch(fromSaved) {
+    calState.loading = true;
+    calLockMsg('');
+    calSetUnlockBtn(true);
+    if (fromSaved) {
+      byId('calLockView').className = 'calLock tCard off';
+      byId('calMainView').className = 'calMain';
+      calRenderGrid();
+      byId('calListTitle').textContent = '다가오는 일정';
+      byId('calListReset').className = 'cbtn tSoftBg tSub calListResetBtn off';
+      byId('calList').innerHTML = '<div class="calEmpty tMuted">일정을 불러오는 중…</div>';
+      byId('calMeta').textContent = '불러오는 중…';
+    }
+    calFetch(function (res) {
+      calState.loading = false;
+      calSetUnlockBtn(false);
+      calState.unlocked = true;
+      ssSet(SS_CAL_PIN, calState.pin);
+      calState.selectedDate = '';
+      calState.listMode = 'upcoming';
+      calState.upShown = 15;
+      calRenderAll();
+    }, function (err) {
+      calState.loading = false;
+      calSetUnlockBtn(false);
+      calState.unlocked = false;
+      calRenderLockView();
+      var code = err && err.error ? String(err.error) : '';
+      if (code === 'forbidden' || code === 'too_many_attempts') ssDel(SS_CAL_PIN);
+      if (!fromSaved && (code === 'forbidden' || code === 'too_many_attempts')) {
+        calState.pin = '';
+        byId('calPin').value = '';
+      }
+      if (fromSaved && (code === 'forbidden' || code === 'too_many_attempts' || code === 'pin_not_set' || code === 'no_server')) calState.pin = '';
+      calLockMsg(calErrText(err));
+      try { byId('calPin').focus(); } catch (e1) {}
+    });
+  }
+
+  function calRefresh() {
+    if (!calState.unlocked || calState.loading) return;
+    calState.loading = true;
+    calSetRefreshBusy(true);
+    byId('calStatus').textContent = '새로 불러오는 중…';
+    calFetch(function () {
+      calState.loading = false;
+      calSetRefreshBusy(false);
+      byId('calStatus').textContent = '';
+      calState.upShown = 15;
+      calRenderAll();
+      toast('캘린더를 새로고침했어요.');
+    }, function (err) {
+      calState.loading = false;
+      calSetRefreshBusy(false);
+      var code = err && err.error ? String(err.error) : '';
+      if (code === 'forbidden' || code === 'too_many_attempts') {
+        calLockNow('다시 잠겼어요. ' + calErrText(err));
+        return;
+      }
+      byId('calStatus').textContent = '새로고침 실패: ' + calErrText(err) + ' (마지막 데이터를 보여 주고 있어요.)';
+    });
+  }
+
+  function calLockNow(msg) {
+    calCancel();
+    calState.loading = false;
+    calState.unlocked = false;
+    calState.pin = '';
+    calState.events = [];
+    calState.byDate = {};
+    calState.updatedAt = '';
+    calState.fileModifiedAt = '';
+    calState.fetchedAt = 0;
+    calState.selectedDate = '';
+    calState.listMode = 'upcoming';
+    calState.upShown = 15;
+    ssDel(SS_CAL_PIN);
+    byId('calPin').value = '';
+    calSetUnlockBtn(false);
+    calSetRefreshBusy(false);
+    byId('calStatus').textContent = '';
+    calRenderLockView();
+    calLockMsg(msg || '');
+  }
+
+  function calGoMonth(delta) {
+    var d = new Date(calState.vy, calState.vm + delta, 1);
+    calState.vy = d.getFullYear();
+    calState.vm = d.getMonth();
+    calState.selectedDate = '';
+    calState.listMode = 'upcoming';
+    calState.upShown = 15;
+    calRenderGrid();
+    calRenderList();
+  }
+
+  function calGoToday() {
+    var n = new Date();
+    calState.vy = n.getFullYear();
+    calState.vm = n.getMonth();
+    calState.selectedDate = '';
+    calState.listMode = 'upcoming';
+    calState.upShown = 15;
+    calRenderGrid();
+    calRenderList();
+  }
+
+  function calSelectDate(ds) {
+    if (!ds) return;
+    var d = calDateObj(ds);
+    calState.vy = d.getFullYear();
+    calState.vm = d.getMonth();
+    calState.selectedDate = ds;
+    calState.listMode = 'date';
+    calRenderGrid();
+    calRenderList();
+  }
+
+  function calResetList() {
+    calState.selectedDate = '';
+    calState.listMode = 'upcoming';
+    calState.upShown = 15;
+    calRenderGrid();
+    calRenderList();
+  }
+
+  function calLoadServerInput() {
+    byId('calServer').value = calServerUrl();
+  }
+
+  function calSaveServer() {
+    var u = trim(byId('calServer').value);
+    if (!u) {
+      lsSet(LS_CAL_SERVER, '');
+      calLoadServerInput();
+      calLockMsg('기본 서버 주소를 사용합니다.', 'ok');
+      return;
+    }
+    if (!calValidServer(u)) {
+      calLockMsg('서버 주소는 https://script.google.com/macros/s/…/exec 형식이어야 해요.');
+      return;
+    }
+    lsSet(LS_CAL_SERVER, u);
+    calLockMsg('서버 주소를 저장했어요.', 'ok');
+  }
+
+  function calResetServer() {
+    lsSet(LS_CAL_SERVER, '');
+    calLoadServerInput();
+    calLockMsg('기본 서버 주소로 되돌렸어요.', 'ok');
+  }
+
+  function calToggleSrv() {
+    var b = byId('calSrvBox');
+    var opening = hasClass(b, 'off');
+    b.className = opening ? 'calSrvBox' : 'calSrvBox off';
+    byId('calSrvToggle').textContent = opening ? '⚙ 서버 주소 설정 숨기기' : '⚙ 서버 주소 설정';
+    if (opening) calLoadServerInput();
+  }
+
+  function calInit() {
+    var n = new Date();
+    calState.vy = n.getFullYear();
+    calState.vm = n.getMonth();
+    var saved = ssGet(SS_CAL_PIN);
+    if (saved) {
+      calState.pin = String(saved);
+      calAttemptFetch(true);
+    } else {
+      calRenderLockView();
+    }
+  }
+
   function bind() {
     on(byId('tab-clock'), 'click', function () { showTab('clock'); });
     on(byId('tab-timer'), 'click', function () { showTab('timer'); });
     on(byId('tab-tools'), 'click', function () { showTab('tools'); });
     on(byId('tab-radio'), 'click', function () { showTab('radio'); });
+    on(byId('tab-calendar'), 'click', function () { showTab('calendar'); });
+
+    on(byId('calUnlockBtn'), 'click', calDoUnlock);
+    on(byId('calPin'), 'keyup', function (ev) { if (ev && ev.keyCode === 13) calDoUnlock(); });
+    on(byId('calPrev'), 'click', function () { calGoMonth(-1); });
+    on(byId('calNext'), 'click', function () { calGoMonth(1); });
+    on(byId('calTodayBtn'), 'click', calGoToday);
+    on(byId('calRefresh'), 'click', calRefresh);
+    on(byId('calLockBtn'), 'click', function () { calLockNow('잠겼어요. 일정을 다시 보려면 PIN을 입력해 주세요.'); toast('캘린더를 잠갔어요.'); });
+    on(byId('calListReset'), 'click', calResetList);
+    on(byId('calSrvToggle'), 'click', calToggleSrv);
+    on(byId('calSrvSave'), 'click', calSaveServer);
+    on(byId('calSrvReset'), 'click', calResetServer);
+    on(byId('calServer'), 'keyup', function (ev) { if (ev && ev.keyCode === 13) calSaveServer(); });
+    on(byId('calCells'), 'click', function (ev) {
+      var t = ev && ev.target;
+      var box = byId('calCells');
+      while (t && t !== box) {
+        if (t.getAttribute && t.getAttribute('data-date')) { calSelectDate(t.getAttribute('data-date')); return; }
+        t = t.parentNode;
+      }
+    });
+    on(byId('calList'), 'click', function (ev) {
+      var t = ev && ev.target;
+      if (t && t.id === 'calMore') { calState.upShown += 20; calRenderList(); }
+    });
 
     on(byId('miniToggle'), 'click', onMiniToggle);
     on(byId('miniClose'), 'click', function () { stopRadio(true); toast('라디오를 껐어요.'); });
@@ -3258,6 +4055,7 @@ body.th-white .radRowOn{ border-color:#E6E6E6; }
     loadYtHistory();
     loadFocus();
     loadTimer();
+    calInit();
 
     bind();
     applyTheme(theme);
