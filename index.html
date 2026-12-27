@@ -510,6 +510,37 @@ body.th-white .radRowOn{ border-color:#E6E6E6; }
 .radCustomHead{ margin:10px 2px 4px; }
 .radCustomTitle{ font-size:13px; font-weight:800; letter-spacing:0.05em; }
 .radEmpty{ font-size:12.5px; padding:4px 2px 2px; }
+.radTimerBox{ margin-top:12px; padding:11px 14px 12px; border-radius:14px; border:1px solid; }
+.radTimerHead{
+  display:-webkit-box; display:-webkit-flex; display:flex;
+  -webkit-box-align:center; -webkit-align-items:center; align-items:center;
+  -webkit-box-pack:justify; -webkit-justify-content:space-between; justify-content:space-between;
+}
+.radTimerLeft{ font-size:13px; font-weight:800; }
+.radTimerBtns{
+  display:-webkit-box; display:-webkit-flex; display:flex;
+  -webkit-flex-wrap:wrap; flex-wrap:wrap; margin:8px -3px 0;
+}
+.radTB{
+  min-width:56px; height:44px; line-height:42px; padding:0 12px; margin:3px;
+  border-radius:11px; border:1px solid; font-size:14px; font-weight:800; text-align:center;
+}
+.radTB:active{ opacity:0.65; }
+.radTimerCustom{
+  display:-webkit-box; display:-webkit-flex; display:flex;
+  -webkit-box-align:center; -webkit-align-items:center; align-items:center; margin-top:6px;
+}
+.radTimerCustom .fld{
+  -webkit-box-flex:1; -webkit-flex:1 1 auto; flex:1 1 auto; min-width:0;
+  margin:0 6px 0 0; color:inherit;
+}
+.radTimerCustom .cbtn{ -webkit-flex-shrink:0; flex-shrink:0; height:44px; margin:0; }
+.miniTimer{
+  -webkit-flex-shrink:0; flex-shrink:0; height:30px; line-height:28px; padding:0 9px;
+  margin-right:4px; border-radius:15px; border:1px solid;
+  font-size:12px; font-weight:800; white-space:nowrap;
+}
+.miniTimer.off{ display:none; }
 
 /* 하단 미니 플레이어 (탭 패널 밖 · 어느 탭에서도 재생 유지) */
 .miniBar{
@@ -721,6 +752,24 @@ body.th-white .radRowOn{ border-color:#E6E6E6; }
         <div id="radNowSub" class="radNowSub tMuted">탭 한 번으로 바로 재생 · 다른 탭으로 옮겨도 계속 흘러요</div>
       </div>
 
+      <div id="radTimerBox" class="radTimerBox tCard">
+        <div class="radTimerHead">
+          <span class="secTitle tSub" style="margin:0;">⏰ 취침 타이머</span>
+          <span id="radTimerLeft" class="radTimerLeft tMuted">꺼짐</span>
+        </div>
+        <div class="radTimerBtns">
+          <button type="button" class="radTB tAccentBg" data-min="0">끄기</button>
+          <button type="button" class="radTB tSoftBg tSub" data-min="15">15분</button>
+          <button type="button" class="radTB tSoftBg tSub" data-min="30">30분</button>
+          <button type="button" class="radTB tSoftBg tSub" data-min="60">60분</button>
+          <button type="button" class="radTB tSoftBg tSub" data-min="90">90분</button>
+        </div>
+        <div class="radTimerCustom">
+          <input id="radTimerMin" class="fld tMain" type="number" inputmode="numeric" pattern="[0-9]*" min="1" max="240" placeholder="직접 입력 (1~240분)" maxlength="3">
+          <button type="button" id="radTimerSet" class="cbtn tSoftBg tSub">설정</button>
+        </div>
+      </div>
+
       <div class="secTitle tSub" style="margin-top:14px;">📻 국내 라디오</div>
       <div id="radListKr" class="radList"></div>
 
@@ -751,6 +800,7 @@ body.th-white .radRowOn{ border-color:#E6E6E6; }
       <div id="miniName" class="miniName tMain">채널</div>
       <div id="miniStatus" class="miniStatus tMuted">정지</div>
     </div>
+    <span id="miniTimer" class="miniTimer tSoftBg tAccent off"></span>
     <button type="button" id="miniClose" class="miniClose tSub" aria-label="라디오 끄기">✕</button>
   </div>
   <audio id="radioAudio" preload="none" playsinline webkit-playsinline></audio>
@@ -2025,30 +2075,35 @@ body.th-white .radRowOn{ border-color:#E6E6E6; }
     { id: 'afn', name: 'AFN Humphreys', desc: '미군 방송 (평택 험프리스)', url: 'https://playerservices.streamtheworld.com/api/livestream-redirect/AFNP_OSN_SC' }
   ];
   var MUSIC_STATIONS = [
-    { id: 'groovesalad', name: 'Groove Salad', desc: 'SomaFM · 다운템포·앰비언트', url: 'https://ice1.somafm.com/groovesalad-128-mp3' },
-    { id: 'dronezone', name: 'Drone Zone', desc: 'SomaFM · 드론·앰비언트', url: 'https://ice1.somafm.com/dronezone-128-mp3' },
-    { id: 'spacestation', name: 'Space Station Soma', desc: 'SomaFM · 스페이스 앰비언트', url: 'https://ice1.somafm.com/spacestation-128-mp3' },
-    { id: 'lush', name: 'Lush', desc: 'SomaFM · 드림팝·여성 보컬', url: 'https://ice1.somafm.com/lush-128-mp3' },
-    { id: 'secretagent', name: 'Secret Agent', desc: 'SomaFM · 스파이 재즈·라운지', url: 'https://ice1.somafm.com/secretagent-128-mp3' },
-    { id: 'deepspaceone', name: 'Deep Space One', desc: 'SomaFM · 우주 앰비언트', url: 'https://ice1.somafm.com/deepspaceone-128-mp3' },
-    { id: 'indiepop', name: 'Indie Pop Rocks!', desc: 'SomaFM · 인디팝', url: 'https://ice1.somafm.com/indiepop-128-mp3' },
-    { id: 'u80s', name: 'Underground 80s', desc: 'SomaFM · 80년대 신스팝', url: 'https://ice1.somafm.com/u80s-128-mp3' },
-    { id: 'bootliquor', name: 'Boot Liquor', desc: 'SomaFM · 아메리카나·컨트리', url: 'https://ice1.somafm.com/bootliquor-128-mp3' },
-    { id: 'beatblender', name: 'Beat Blender', desc: 'SomaFM · 딥하우스·다운템포', url: 'https://ice1.somafm.com/beatblender-128-mp3' },
-    { id: 'rp-main', name: 'Radio Paradise Main Mix', desc: '에클레틱 록·팝 (AAC 128k)', url: 'https://stream.radioparadise.com/aac-128' },
-    { id: 'rp-mellow', name: 'Radio Paradise Mellow Mix', desc: '멜로우·어쿠스틱', url: 'https://stream.radioparadise.com/mellow-128' },
-    { id: 'rp-rock', name: 'Radio Paradise Rock Mix', desc: '록 중심 믹스', url: 'https://stream.radioparadise.com/rock-128' },
-    { id: 'rp-global', name: 'Radio Paradise Global Mix', desc: '월드 뮤직 믹스', url: 'https://stream.radioparadise.com/global-128' },
-    { id: 'rp-eclectic', name: 'Radio Paradise Eclectic Mix', desc: '글로벌 에클레틱 믹스', url: 'https://stream.radioparadise.com/eclectic-128' },
-    { id: 'fip', name: 'FIP', desc: '프랑스 · 장르 혼합 음악 (MP3)', url: 'https://icecast.radiofrance.fr/fip-midfi.mp3' },
-    { id: 'fipjazz', name: 'FIP Jazz', desc: '프랑스 · 재즈', url: 'https://icecast.radiofrance.fr/fipjazz-midfi.mp3' },
-    { id: 'frmusique', name: 'France Musique', desc: '프랑스 · 클래식', url: 'https://icecast.radiofrance.fr/francemusique-midfi.mp3' },
+    /* iOS 8.4.1 Safari 호환: 인증서 체인이 구형 신뢰 루트(USERTrust RSA · GoDaddy G2)까지 이어지는 호스트만 수록.
+       - ice2.somafm.com: ZeroSSL → Sectigo R46 → USERTrust RSA (ios 8 신뢰) · TLS1.2 · 302 후 200 audio/mpeg
+       - stream.radioparadise.com / icecast.radiofrance.fr: 신규 루트(Sectigo R46 단독 / Let's Encrypt) → iOS 8.4.1 인증서 오류로 교체 */
+    { id: 'groovesalad', name: 'Groove Salad', desc: 'SomaFM · 다운템포·앰비언트', url: 'https://ice2.somafm.com/groovesalad-128-mp3' },
+    { id: 'dronezone', name: 'Drone Zone', desc: 'SomaFM · 드론·앰비언트', url: 'https://ice2.somafm.com/dronezone-128-mp3' },
+    { id: 'spacestation', name: 'Space Station Soma', desc: 'SomaFM · 스페이스 앰비언트', url: 'https://ice2.somafm.com/spacestation-128-mp3' },
+    { id: 'lush', name: 'Lush', desc: 'SomaFM · 드림팝·여성 보컬', url: 'https://ice2.somafm.com/lush-128-mp3' },
+    { id: 'secretagent', name: 'Secret Agent', desc: 'SomaFM · 스파이 재즈·라운지', url: 'https://ice2.somafm.com/secretagent-128-mp3' },
+    { id: 'deepspaceone', name: 'Deep Space One', desc: 'SomaFM · 우주 앰비언트', url: 'https://ice2.somafm.com/deepspaceone-128-mp3' },
+    { id: 'indiepop', name: 'Indie Pop Rocks!', desc: 'SomaFM · 인디팝', url: 'https://ice2.somafm.com/indiepop-128-mp3' },
+    { id: 'u80s', name: 'Underground 80s', desc: 'SomaFM · 80년대 신스팝', url: 'https://ice2.somafm.com/u80s-128-mp3' },
+    { id: 'bootliquor', name: 'Boot Liquor', desc: 'SomaFM · 아메리카나·컨트리', url: 'https://ice2.somafm.com/bootliquor-128-mp3' },
+    { id: 'beatblender', name: 'Beat Blender', desc: 'SomaFM · 딥하우스·다운템포', url: 'https://ice2.somafm.com/beatblender-128-mp3' },
+    { id: 'defcon', name: 'Def Con Radio', desc: 'SomaFM · 일렉트로닉·테크노', url: 'https://ice2.somafm.com/defcon-128-mp3' },
+    { id: 'poptron', name: 'PopTron', desc: 'SomaFM · 신스팝·일렉트로팝', url: 'https://ice2.somafm.com/poptron-128-mp3' },
+    { id: 'sonicuniverse', name: 'Sonic Universe', desc: 'SomaFM · 재즈·아방가르드', url: 'https://ice2.somafm.com/sonicuniverse-128-mp3' },
+    { id: 'illstreet', name: 'Illinois Street Lounge', desc: 'SomaFM · 라운지·빈티지', url: 'https://ice2.somafm.com/illstreet-128-mp3' },
+    { id: 'thistle', name: 'ThistleRadio', desc: 'SomaFM · 켈틱·포크', url: 'https://ice2.somafm.com/thistle-128-mp3' },
+    { id: 'fluid', name: 'Fluid', desc: 'SomaFM · 인스트루멘털 힙합', url: 'https://ice2.somafm.com/fluid-128-mp3' },
+    { id: 'folkfwd', name: 'Folk Forward', desc: 'SomaFM · 인디 포크', url: 'https://ice2.somafm.com/folkfwd-128-mp3' },
+    { id: 'seventies', name: 'Seventies', desc: 'SomaFM · 70년대 팝·록', url: 'https://ice2.somafm.com/seventies-128-mp3' },
     { id: 'kusc', name: 'Classical KUSC', desc: '로스앤젤레스 · 클래식', url: 'https://playerservices.streamtheworld.com/api/livestream-redirect/KUSCMP128.mp3' },
     { id: 'wqxr', name: 'WQXR', desc: '뉴욕 · 클래식', url: 'https://stream.wqxr.org/wqxr' },
     { id: 'venice', name: 'Venice Classic Radio', desc: '베네치아 · 클래식', url: 'https://uk2.streamingpulse.com/ssl/vcr1' }
   ];
 
-  var radio = { cur: null, status: 'idle', seq: 0, direct: null };
+  var radio = { cur: null, status: 'idle', seq: 0, direct: null, errCode: 0, note: '' };
+  var RAD_ERR_KEY = { 1: '중단됨', 2: '네트워크', 3: '디코딩·형식', 4: '네트워크·형식·인증서' };
+  var sleepT = { endAt: 0, preset: 0, shown: '' };
   var radioCustom = [];
   var radLoadTimer = null;
   var kbsUrls = {};      /* code -> { url, at } */
@@ -2063,10 +2118,97 @@ body.th-white .radRowOn{ border-color:#E6E6E6; }
     return null;
   }
   function radStatusText() {
+    if (radio.note) return radio.note;
     if (radio.status === 'loading') return '연결 중…';
     if (radio.status === 'playing') return '재생 중';
-    if (radio.status === 'error') return '재생 실패 — 다른 채널 선택';
+    if (radio.status === 'error') {
+      if (radio.errCode) return '재생 실패 (코드 ' + radio.errCode + '·' + (RAD_ERR_KEY[radio.errCode] || '알 수 없음') + ') — 다른 채널 선택';
+      return '재생 실패 — 다른 채널 선택';
+    }
     return '정지';
+  }
+  function sleepActive() { return sleepT.endAt > 0; }
+  function p2pad(n) { return (n < 10 ? '0' : '') + n; }
+  function fmtSleep(ms) {
+    var s = Math.ceil(ms / 1000);
+    if (s < 0) s = 0;
+    var h = Math.floor(s / 3600);
+    var m = Math.floor((s % 3600) / 60);
+    var ss = s % 60;
+    if (h > 0) return h + ':' + p2pad(m) + ':' + p2pad(ss);
+    return p2pad(m) + ':' + p2pad(ss);
+  }
+  function updateSleepUI() {
+    var isOn = sleepActive();
+    var txt = isOn ? fmtSleep(sleepT.endAt - new Date().getTime()) : '';
+    var left = byId('radTimerLeft');
+    if (left) {
+      left.textContent = isOn ? ('남은 시간 ' + txt) : '꺼짐';
+      left.className = isOn ? 'radTimerLeft tAccent' : 'radTimerLeft tMuted';
+    }
+    var badge = byId('miniTimer');
+    if (badge) {
+      badge.textContent = isOn ? ('⏰ ' + txt) : '';
+      badge.className = isOn ? 'miniTimer tSoftBg tAccent' : 'miniTimer tSoftBg tAccent off';
+    }
+    var tbs = document.querySelectorAll('.radTB');
+    for (var i = 0; i < tbs.length; i++) {
+      var v = parseInt(tbs[i].getAttribute('data-min'), 10);
+      var sel = isOn ? (sleepT.preset > 0 && v === sleepT.preset) : (v === 0);
+      tbs[i].className = sel ? 'radTB tAccentBg' : 'radTB tSoftBg tSub';
+    }
+  }
+  function tickSleep(now) {
+    if (!sleepActive()) return;
+    var rem = sleepT.endAt - now;
+    if (rem <= 0) {
+      sleepT.endAt = 0; sleepT.preset = 0; sleepT.shown = '';
+      sleepExpire();
+      updateSleepUI();
+      return;
+    }
+    var t = fmtSleep(rem);
+    if (t !== sleepT.shown) { sleepT.shown = t; updateSleepUI(); }
+  }
+  function sleepExpire() {
+    radio.seq++;
+    var a = byId('radioAudio');
+    if (a) {
+      try { a.pause(); } catch (e) {}
+      try { a.removeAttribute('src'); } catch (e2) {}
+      try { a.load(); } catch (e3) {}
+    }
+    if (radLoadTimer) { clearTimeout(radLoadTimer); radLoadTimer = null; }
+    radio.status = 'paused';
+    radio.errCode = 0;
+    radio.note = '타이머 종료 — 재생을 멈췄어요';
+    updateRadioUI();
+    toast('타이머 종료 — 재생을 멈췄어요');
+  }
+  function setSleepTimer(min) {
+    var m = parseInt(min, 10);
+    if (!m || m < 1) {
+      sleepT.endAt = 0; sleepT.preset = 0; sleepT.shown = '';
+      radio.note = '';
+      updateSleepUI();
+      updateRadioUI();
+      toast('취침 타이머를 껐어요.');
+      return;
+    }
+    if (m > 240) m = 240;
+    sleepT.endAt = new Date().getTime() + m * 60000;
+    sleepT.preset = (m === 15 || m === 30 || m === 60 || m === 90) ? m : -1;
+    sleepT.shown = '';
+    radio.note = '';
+    updateSleepUI();
+    updateRadioUI();
+    toast('취침 타이머 ' + m + '분 — 시간이 끝나면 재생을 멈춰요.');
+  }
+  function applyRadTimer() {
+    var v = parseInt(trim(byId('radTimerMin').value), 10);
+    if (!v || v < 1 || v > 240) { toast('1~240 사이의 분을 입력해 주세요.'); byId('radTimerMin').focus(); return; }
+    byId('radTimerMin').value = '';
+    setSleepTimer(v);
   }
   function updateRadioUI() {
     var cur = radio.cur;
@@ -2080,7 +2222,8 @@ body.th-white .radRowOn{ border-color:#E6E6E6; }
     byId('radNowSub').textContent = cur ? (cur.desc || cur.url || '') : '탭 한 번으로 바로 재생 · 다른 탭으로 옮겨도 계속 흘러요';
 
     var mini = byId('miniBar');
-    mini.className = cur ? 'miniBar' : 'miniBar off';
+    var showMini = !!cur || sleepActive();
+    mini.className = showMini ? 'miniBar' : 'miniBar off';
     if (cur) {
       byId('miniName').textContent = cur.name;
       var ms = byId('miniStatus');
@@ -2096,6 +2239,15 @@ body.th-white .radRowOn{ border-color:#E6E6E6; }
         mt.setAttribute('aria-label', '라디오 재생');
         mt.className = 'miniBtn tSoftBg tSub';
       }
+    } else if (showMini) {
+      byId('miniName').textContent = '취침 타이머';
+      var ms0 = byId('miniStatus');
+      ms0.textContent = '음악을 재생하면 남은 시간 뒤 멈춰요';
+      ms0.className = 'miniStatus tMuted';
+      var mt0 = byId('miniToggle');
+      mt0.textContent = '▶';
+      mt0.setAttribute('aria-label', '라디오 재생');
+      mt0.className = 'miniBtn tSoftBg tSub';
     }
     var rows = document.querySelectorAll('.radRow');
     for (var i = 0; i < rows.length; i++) {
@@ -2195,6 +2347,8 @@ body.th-white .radRowOn{ border-color:#E6E6E6; }
     radio.seq++;
     var seq = radio.seq;
     radio.cur = st;
+    radio.errCode = 0;
+    radio.note = '';
     setRadioStatus('loading');
     if (st.kbs) {
       kbsFetch(st.kbs, function (url) {
@@ -2212,6 +2366,8 @@ body.th-white .radRowOn{ border-color:#E6E6E6; }
   }
   function stopRadio(clear) {
     radio.seq++;
+    radio.errCode = 0;
+    radio.note = '';
     var a = byId('radioAudio');
     if (a) {
       try { a.pause(); } catch (e) {}
@@ -2388,7 +2544,12 @@ body.th-white .radRowOn{ border-color:#E6E6E6; }
     on(a, 'playing', function () { if (radio.cur) setRadioStatus('playing'); });
     on(a, 'waiting', function () { if (radio.cur && radio.status === 'playing') setRadioStatus('loading'); });
     on(a, 'stalled', function () { if (radio.cur && radio.status === 'playing') setRadioStatus('loading'); });
-    on(a, 'error', function () { if (radio.cur) setRadioStatus('error'); });
+    on(a, 'error', function () {
+      if (!radio.cur) return;
+      try { if (a.error && a.error.code) radio.errCode = a.error.code; } catch (e) {}
+      radio.note = '';
+      setRadioStatus('error');
+    });
     on(a, 'ended', function () { if (radio.cur) setRadioStatus('paused'); });
   }
 
@@ -2405,6 +2566,14 @@ body.th-white .radRowOn{ border-color:#E6E6E6; }
     on(byId('radPlayUrl'), 'click', playRadioDirect);
     on(byId('radUrl'), 'keyup', function (ev) { if (ev && ev.keyCode === 13) addRadioCustom(true); });
     on(byId('radName'), 'keyup', function (ev) { if (ev && ev.keyCode === 13) addRadioCustom(true); });
+    var rtbs = document.querySelectorAll('.radTB');
+    for (var ri = 0; ri < rtbs.length; ri++) {
+      (function (btn) {
+        on(btn, 'click', function () { setSleepTimer(parseInt(btn.getAttribute('data-min'), 10)); });
+      })(rtbs[ri]);
+    }
+    on(byId('radTimerSet'), 'click', applyRadTimer);
+    on(byId('radTimerMin'), 'keyup', function (ev) { if (ev && ev.keyCode === 13) applyRadTimer(); });
     bindRadioAudio();
 
     on(byId('btnFmt'), 'click', function () {
@@ -2510,6 +2679,7 @@ body.th-white .radRowOn{ border-color:#E6E6E6; }
     var now = new Date();
     renderClock(now);
     tickTimer(now.getTime());
+    tickSleep(now.getTime());
   }
 
   function init() {
@@ -2538,6 +2708,7 @@ body.th-white .radRowOn{ border-color:#E6E6E6; }
     renderStationList('radListMusic', MUSIC_STATIONS);
     renderRadioCustom();
     updateRadioUI();
+    updateSleepUI();
     showTab(tab);
 
     renderClock(new Date());
