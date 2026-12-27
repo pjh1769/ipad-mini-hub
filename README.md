@@ -36,6 +36,13 @@ GitHub Pages에서 그대로 열립니다.
 - 타이머가 도는 중에 페이지를 새로 열어도 이어서 진행(종료 시각 기준)
 
 ### 🔗 도구
+- 도구 탭의 모든 외부 링크(고정 카드·나만의 바로가기·바로 검색·유튜브 `단독 화면으로 열기`·최근 재생 `열기`·뉴스 제목)는 **새 창**(`target="_blank" rel="noopener noreferrer"`)으로 열립니다 — 허브 페이지는 그대로 유지됩니다.
+- 🔍 바로 검색: 검색어 입력칸 + `네이버`·`구글`·`다음` 버튼(44px). 메인 화면을 건너뛰고 결과 페이지를 새 창으로 엽니다.
+  - `네이버` → `https://m.search.naver.com/search.naver?query=<encodeURIComponent>`
+  - `구글` → `https://www.google.com/search?q=<encodeURIComponent>`
+  - `다음` → `https://m.search.daum.net/search?q=<encodeURIComponent>`
+  - 버튼은 실제 `<a target="_blank" rel="noopener noreferrer">` 이고 `href`는 입력할 때마다 갱신. 빈 검색어는 `href`를 지우고 가벼운 안내 토스트만 표시.
+  - `Enter`는 마지막으로 누른 엔진(기본 네이버)으로 검색. 선택은 `localStorage` 키 `ipadhub.v1.searchEngine`에 저장.
 - 고정 카드: 📚 eBook 서재(https://pjh1769.github.io/ebook-library-reader/), 📝 공유 메모장(https://pjh1769.github.io/shared-memo/, 짧은 주소 `is.gd/yHnzPA`)
 - ➕ 나만의 바로가기 추가·삭제(이름 + URL)
 - ▶️ 유튜브 링크 바로 재생기
@@ -45,10 +52,15 @@ GitHub Pages에서 그대로 열립니다.
   - 최근 재생 목록: `localStorage` 키 `ipadhub.v1.ytHistory`에 최근 5개(최신이 위, 중복은 맨 위로 이동). 각 항목에 `열기`·`여기 재생`·`삭제`, `전체 지우기` 버튼.
   - 안내: 피드·추천 없이 영상만 가볍게 엽니다. iOS 8.4.1 사파리에서는 일부 영상이 제한될 수 있어요.
 - 📝 로컬 한 줄 메모(이 기기에만 자동 저장, 기기 간 공유는 공유 메모장 이용)
+- 📰 오늘의 뉴스 (글자 전용, 도구 탭 맨 아래)
+  - 같은 출처 스냅샷 `news.json`(날씨 `weather.json`과 같은 구조·같은 주기)을 읽어 제목·출처·시각·원문 링크만 최대 30건 표시합니다(이미지·본문 없음, 전부 텍스트).
+  - 제목은 `<a target="_blank" rel="noopener noreferrer">` — 새 창으로 원문이 열립니다.
+  - 10분마다 자동 확인(`ipadhub.v1.news`에 캐시), ↻ 버튼으로 즉시 새로고침. 90분 넘으면 `오래된 정보`, 실패 시 `뉴스 연결 실패 (HTTP 0 / XHR)` 같은 간결한 원인 힌트를 표시합니다(날씨와 같은 어투).
 
 ## 사용 메모
 - 아이패드 사파리에서 공유 → **홈 화면에 추가**를 하면 전체 화면 앱처럼 실행됩니다(`apple-mobile-web-app-capable`, `apple-mobile-web-app-title` = `미니 허브`, `status-bar-style` = `black`).
 - 모든 설정·D-Day·바로가기·메모·유튜브 최근 목록·날씨 위치와 캐시는 기기 `localStorage`에 저장됩니다(`ipadhub.v1.*`). 사파리 방문 기록/데이터를 지우면 초기화됩니다.
 - 아이폰 폭(375px)에서도 열리며, 가로 1024×768 · 세로 768×1024에 맞춰 글자 크기가 조정됩니다.
 - 날씨 데이터: `.github/workflows/weather.yml`(매 10분) + `scripts/weather_snapshot.py` → `gh-pages`의 `weather.json`. Actions가 멈추면 `weather.json`이 낡아(90분 후 `오래된 정보`) 앱은 Open-Meteo 직접 호출(인증서 신뢰되는 기기만)과 캐시로 버팁니다.
+- 뉴스 데이터: 같은 워크플로가 `scripts/news_snapshot.py`로 연합뉴스·SBS·한겨레·경향·조선·매일경제·노컷·오마이·BBC 코리아의 공개 RSS를 서버에서 읽어 `gh-pages`의 `news.json`에 커밋합니다(최대 30건, 출처당 4건, 제목·출처·시각·원문 링크만). 한 피드가 실패하면 그 피드만 건너뜁니다. `weather.json`·`news.json` 둘 다 한 워크플로에서 갱신하도록 바뀐 정본은 `verify/update-snapshots.yml` 사본에 있습니다 — GitHub App 토큰으로는 `.github/workflows/*`를 푸시할 수 없어, GitHub 웹에서 `.github/workflows/weather.yml`에 한 번 붙여넣어야 합니다.
 - 실기기(아이패드 미니 1세대 iOS 8.4.1)에서의 육안 확인은 아직 별도입니다. 검증은 ES5 정적 검사(esprima)와 데스크톱 Chromium(Playwright, iOS 8.4.1 UA 에뮬레이션 포함)으로 했습니다. iOS 8.4.1 신뢰 저장소(2015051300)에 ISRG Root X1/X2·USERTrust·Sectigo 가 없음을 Apple 공개 목록으로 확인했고, 그래서 날씨는 같은 출처 스냅샷을 1순위로 씁니다.

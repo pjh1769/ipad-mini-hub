@@ -426,6 +426,34 @@ body.th-white #flashPulse{ background:#E6E6E6; }
   .cell{ width:100%; }
 }
 
+/* 🔍 바로 검색 + 📰 오늘의 뉴스 (글자 전용) */
+.searchBox{ margin:0 0 14px; padding:12px 14px 8px; border-radius:14px; border:1px solid; }
+.searchBox .secTitle, .newsBox .secTitle{ margin:0 2px 8px; }
+.qInput{ margin:0 0 8px; }
+.qBtns{ margin:0; }
+.qBtn{ min-width:86px; margin-right:8px; }
+.qBtn.qDisabled{ opacity:0.4; }
+.newsBox{ margin-top:14px; padding:12px 14px 10px; border-radius:14px; border:1px solid; }
+.newsHead{
+  display:-webkit-box; display:-webkit-flex; display:flex;
+  -webkit-box-align:center; -webkit-align-items:center; align-items:center;
+  margin:0 2px 6px;
+}
+.newsHead .secTitle{ margin:0; -webkit-box-flex:1; -webkit-flex:1 1 auto; flex:1 1 auto; min-width:0; white-space:nowrap; }
+.newsMeta{ font-size:12px; font-weight:700; line-height:1.3; margin-right:4px; text-align:right; }
+.newsRefresh{ width:44px; height:44px; margin:-8px -8px -8px 0; border-radius:22px; text-align:center; -webkit-flex-shrink:0; flex-shrink:0; }
+.newsRefresh svg{ display:block; width:22px; height:22px; margin:11px auto 0; }
+.newsRefresh:active{ opacity:0.55; }
+.newsRefresh.busy{ opacity:0.35; }
+.newsList{ display:block; }
+.newsItem{ display:block; min-height:48px; padding:9px 4px 9px; border-top:1px solid; }
+.newsItem:first-child{ border-top:0; }
+.newsItem:active{ opacity:0.65; }
+.newsTitle{ display:block; font-size:15px; font-weight:700; line-height:1.35; }
+.newsSrc{ display:block; font-size:12px; margin-top:2px; line-height:1.3; }
+.newsEmpty{ font-size:13px; padding:6px 2px 8px; line-height:1.5; }
+.newsBox .hint{ margin-top:2px; }
+
 /* ---------------------------------------------------------------- D-Day 관리 모달 */
 .modal{
   position:fixed; top:0; left:0; right:0; bottom:0; z-index:110;
@@ -726,9 +754,19 @@ body.th-white .radRowOn{ border-color:#E6E6E6; }
   <!-- ============================== 🔗 도구 ============================== -->
   <section id="pane-tools" class="pane">
     <div class="toolsWrap">
+      <div id="qBox" class="searchBox tCard">
+        <div class="secTitle tSub">🔍 바로 검색</div>
+        <input id="qInput" class="fld tMain qInput" type="text" placeholder="검색어를 입력하세요" maxlength="200" autocomplete="off" autocapitalize="off" autocorrect="off">
+        <div class="qBtns">
+          <a id="qNaver" class="cbtn tSoftBg tSub qBtn" target="_blank" rel="noopener noreferrer">네이버</a>
+          <a id="qGoogle" class="cbtn tSoftBg tSub qBtn" target="_blank" rel="noopener noreferrer">구글</a>
+          <a id="qDaum" class="cbtn tSoftBg tSub qBtn" target="_blank" rel="noopener noreferrer">다음</a>
+        </div>
+        <div class="hint"><span class="tMuted">검색 결과 페이지를 새 창으로 바로 엽니다 · Enter는 선택한 엔진(기본 네이버)</span></div>
+      </div>
       <div class="secTitle tSub">바로가기</div>
       <div class="cardGrid">
-        <a class="cell" href="https://pjh1769.github.io/ebook-library-reader/">
+        <a class="cell" href="https://pjh1769.github.io/ebook-library-reader/" target="_blank" rel="noopener noreferrer">
           <span class="card tCard">
             <span class="cardIcon">📚</span>
             <span class="cardBody">
@@ -738,7 +776,7 @@ body.th-white .radRowOn{ border-color:#E6E6E6; }
             <span class="cardArrow tMuted">›</span>
           </span>
         </a>
-        <a class="cell" href="https://pjh1769.github.io/shared-memo/">
+        <a class="cell" href="https://pjh1769.github.io/shared-memo/" target="_blank" rel="noopener noreferrer">
           <span class="card tCard">
             <span class="cardIcon">📝</span>
             <span class="cardBody">
@@ -785,6 +823,16 @@ body.th-white .radRowOn{ border-color:#E6E6E6; }
         <div class="secTitle tSub">📝 로컬 한 줄 메모</div>
         <input id="memoInput" class="fld tMain" type="text" placeholder="이 기기에만 저장되는 한 줄 메모" maxlength="200">
         <div class="hint"><span id="memoState" class="tMuted">자동 저장</span><span class="tMuted"> · 기기 간 공유는 공유 메모장 이용</span></div>
+      </div>
+
+      <div id="newsBox" class="newsBox tCard">
+        <div class="newsHead">
+          <div class="secTitle tSub">📰 오늘의 뉴스</div>
+          <span id="newsMeta" class="newsMeta tMuted">불러오는 중…</span>
+          <button type="button" id="newsRefresh" class="tSub newsRefresh" aria-label="뉴스 새로고침" title="새로고침"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4.5 A7.5 7.5 0 1 1 4.9 9.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M4.6 4.6 L4.9 9.6 L9.9 9.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+        <div id="newsList" class="newsList"></div>
+        <div class="hint"><span class="tMuted">글자만 가볍게 · 제목을 누르면 새 창으로 원문이 열립니다.</span></div>
       </div>
     </div>
   </section>
@@ -917,6 +965,8 @@ body.th-white .radRowOn{ border-color:#E6E6E6; }
   var LS_SHORTCUTS = 'ipadhub.v1.shortcuts';
   var LS_MEMO = 'ipadhub.v1.memo';
   var LS_YT = 'ipadhub.v1.ytHistory';
+  var LS_SEARCH = 'ipadhub.v1.searchEngine';
+  var LS_NEWS = 'ipadhub.v1.news';
   var LS_WX = 'ipadhub.v1.weather';
   var LS_WX_LOC = 'ipadhub.v1.wxLoc';
   var LS_WX_ERR = 'ipadhub.v1.wxLastErr';
@@ -1447,8 +1497,213 @@ body.th-white .radRowOn{ border-color:#E6E6E6; }
   function onWxVisible() {
     var hidden = false;
     try { hidden = (document.hidden === true) || (document.webkitHidden === true); } catch (e) {}
-    if (!hidden) wxAuto();
+    if (!hidden) { wxAuto(); newsAuto(); }
   }
+
+  /* ============================================================ 📰 뉴스 (글자 전용)
+     같은 출처 스냅샷 news.json (GitHub Actions 가 weather.json 과 함께 갱신).
+     제목·출처·시각·원문 링크만 표시하고, 원문은 새 창(target=_blank)으로 연다.
+     실패하면 날씨와 같은 어투로 간결한 오류 힌트 + ↻ 새로고침 버튼. */
+  var NEWS_SNAPSHOT = 'news.json';
+  var NEWS_TTL = 600000;          /* 10분마다 재확인 */
+  var NEWS_RETRY_MS = 60000;      /* 실패 후 1분마다 재시도 */
+  var NEWS_STALE = 5400000;       /* 90분 넘으면 '오래된 정보' */
+  var NEWS_TIMEOUT = 9000;        /* 요청 제한 시간 */
+  var NEWS_SNAP_BUCKET = 300000;  /* 스냅샷 캐시 버스팅 5분 단위 */
+  var NEWS_MAX = 30;
+  var news = { data: null, loading: false, failed: false, staleFlag: false, lastTry: 0, seq: 0, xhr: null, timer: null, err: null };
+
+  function newsValidItem(it) {
+    if (!it || typeof it !== 'object') return null;
+    if (typeof it.title !== 'string' || typeof it.link !== 'string') return null;
+    var title = trim(it.title);
+    var link = trim(it.link);
+    if (!title || title.length > 200) return null;
+    if (!/^https?:\/\//i.test(link) || link.length > 600) return null;
+    var source = (typeof it.source === 'string') ? trim(it.source).substring(0, 24) : '';
+    var when = (typeof it.when === 'string') ? trim(it.when).substring(0, 20) : '';
+    if (title.length > 140) title = title.substring(0, 139) + '…';
+    return { title: title, source: source, when: when, link: link };
+  }
+  function newsValidRecord(o) {
+    if (!o || typeof o !== 'object') return null;
+    if (!wxValidNum(o.at, 1, 9999999999999)) return null;
+    if (!wxValidNum(o.generated, 1, 9999999999999)) return null;
+    if (!isArray(o.items) || !o.items.length) return null;
+    var items = [];
+    for (var i = 0; i < o.items.length && items.length < NEWS_MAX; i++) {
+      var v = newsValidItem(o.items[i]);
+      if (v) items.push(v);
+    }
+    if (!items.length) return null;
+    return { at: Math.floor(o.at), generated: Math.floor(o.generated), items: items };
+  }
+  function loadNews() {
+    var cached = newsValidRecord(parseJson(lsGet(LS_NEWS), null));
+    if (cached) news.data = cached;
+  }
+  function newsRecordFromSnapshot(o) {
+    if (!o || typeof o !== 'object') return null;
+    if (!wxValidNum(o.generated, 1, 9999999999999)) return null;
+    if (!isArray(o.items)) return null;
+    var items = [];
+    for (var i = 0; i < o.items.length && items.length < NEWS_MAX; i++) {
+      var v = newsValidItem(o.items[i]);
+      if (v) items.push(v);
+    }
+    if (!items.length) return null;
+    return { at: new Date().getTime(), generated: Math.floor(o.generated), items: items };
+  }
+  function newsFailText(err) {
+    if (!err) return '뉴스 연결 실패';
+    if (err.code === 'json') return '뉴스 응답 해석 실패 (JSON)';
+    if (err.code === 'shape') return '뉴스 응답 형식 오류';
+    if (err.code === 'timeout') return '뉴스 연결 실패 (응답 시간 초과)';
+    return '뉴스 연결 실패 (' + wxErrTag(err) + ')';
+  }
+  function newsHm(ms) {
+    var d = new Date(ms);
+    return pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+  function renderNews() {
+    var list = byId('newsList');
+    if (!list) return;
+    while (list.firstChild) list.removeChild(list.firstChild);
+    var metaEl = byId('newsMeta');
+    var refEl = byId('newsRefresh');
+    if (refEl) refEl.className = news.loading ? 'tSub newsRefresh busy' : 'tSub newsRefresh';
+    var d = news.data;
+    if (!d) {
+      metaEl.textContent = news.failed ? '' : '불러오는 중…';
+      var empty = document.createElement('div');
+      empty.className = 'newsEmpty tMuted';
+      empty.id = 'newsEmpty';
+      empty.textContent = news.failed ? newsFailText(news.err) : '오늘의 뉴스를 불러오는 중…';
+      list.appendChild(empty);
+      return;
+    }
+    var now = new Date().getTime();
+    var stale = news.staleFlag || (now - d.at) > NEWS_STALE || (now - d.generated) > NEWS_STALE;
+    var meta = d.items.length + '건 · ' + newsHm(d.generated) + ' 갱신';
+    if (stale) meta += (news.failed && news.err) ? (' · 오래된 정보 (' + wxErrTag(news.err) + ')') : ' · 오래된 정보';
+    metaEl.textContent = meta;
+    for (var i = 0; i < d.items.length; i++) {
+      (function (it) {
+        var a = document.createElement('a');
+        a.className = 'newsItem tBrd';
+        a.setAttribute('href', it.link);
+        a.setAttribute('target', '_blank');
+        a.setAttribute('rel', 'noopener noreferrer');
+        var t = document.createElement('span');
+        t.className = 'newsTitle tMain';
+        t.textContent = it.title;
+        a.appendChild(t);
+        var sub = it.source || '';
+        if (it.when) sub = sub ? (sub + ' · ' + it.when) : it.when;
+        if (sub) {
+          var m = document.createElement('span');
+          m.className = 'newsSrc tMuted';
+          m.textContent = sub;
+          a.appendChild(m);
+        }
+        list.appendChild(a);
+      })(d.items[i]);
+    }
+  }
+  function newsCancel() {
+    news.seq++;
+    if (news.timer) { clearTimeout(news.timer); news.timer = null; }
+    if (news.xhr) { try { news.xhr.abort(); } catch (e) {} news.xhr = null; }
+    news.loading = false;
+  }
+  function newsXhr(url, timeoutMs, onOk, onErr) {
+    var xhr;
+    try { xhr = new XMLHttpRequest(); } catch (e) { onErr({ code: 'xhr', status: 0 }); return; }
+    news.xhr = xhr;
+    var done = false;
+    function finish(fn) {
+      if (done) return;
+      done = true;
+      if (news.timer) { clearTimeout(news.timer); news.timer = null; }
+      if (news.xhr === xhr) news.xhr = null;
+      fn();
+    }
+    news.timer = setTimeout(function () {
+      if (done) return;
+      done = true;
+      if (news.timer) { clearTimeout(news.timer); news.timer = null; }
+      if (news.xhr === xhr) news.xhr = null;
+      try { xhr.abort(); } catch (e3) {}
+      onErr({ code: 'timeout', status: 0 });
+    }, timeoutMs);
+    try {
+      xhr.open('GET', url, true);
+      xhr.onreadystatechange = function () {
+        if (xhr.readyState !== 4) return;
+        finish(function () {
+          if (xhr.status === 0) { onErr({ code: 'xhr', status: 0 }); return; }
+          if (xhr.status !== 200) { onErr({ code: 'http', status: xhr.status }); return; }
+          var o = null;
+          try { o = JSON.parse(xhr.responseText); } catch (e2) { o = null; }
+          if (o === null) { onErr({ code: 'json', status: xhr.status }); return; }
+          onOk(o);
+        });
+      };
+      xhr.onerror = function () { finish(function () { onErr({ code: 'xhr', status: 0 }); }); };
+      xhr.ontimeout = function () { finish(function () { onErr({ code: 'timeout', status: 0 }); }); };
+      try { xhr.timeout = timeoutMs; } catch (e4) {}
+      xhr.send();
+    } catch (e5) {
+      finish(function () { onErr({ code: 'xhr', status: 0 }); });
+    }
+  }
+  function newsFail(seq, err) {
+    if (seq !== news.seq) return;
+    news.loading = false;
+    news.failed = true;
+    news.err = err;
+    if (news.data) news.staleFlag = true;
+    renderNews();
+  }
+  function newsSucceed(seq, rec) {
+    if (seq !== news.seq) return;
+    news.loading = false;
+    news.failed = false;
+    news.staleFlag = false;
+    news.err = null;
+    news.data = rec;
+    lsSet(LS_NEWS, JSON.stringify(rec));
+    renderNews();
+  }
+  function fetchNews(force) {
+    if (news.loading) return;
+    var now = new Date().getTime();
+    if (!force && news.data && !news.failed && (now - news.data.at) < NEWS_TTL) return;
+    news.seq++;
+    var seq = news.seq;
+    news.loading = true;
+    news.lastTry = now;
+    news.err = null;
+    renderNews();
+    var bucket = Math.floor(now / NEWS_SNAP_BUCKET);
+    newsXhr(NEWS_SNAPSHOT + '?t=' + bucket, NEWS_TIMEOUT, function (o) {
+      if (seq !== news.seq) return;
+      var rec = newsRecordFromSnapshot(o);
+      if (!rec) { newsFail(seq, { code: 'shape', status: 200 }); return; }
+      newsSucceed(seq, rec);
+    }, function (err) {
+      if (seq !== news.seq) return;
+      newsFail(seq, err);
+    });
+  }
+  function newsAuto() {
+    if (news.loading) return;
+    var now = new Date().getTime();
+    if (!news.data) { fetchNews(false); return; }
+    if ((now - news.data.at) >= NEWS_TTL) { fetchNews(false); return; }
+    if (news.failed && (now - news.lastTry) >= NEWS_RETRY_MS) fetchNews(false);
+  }
+  function refreshNewsNow() { fetchNews(true); }
 
   /* ============================================================ 🖥 전체화면
      iOS 8.4.1 사파리는 Fullscreen API 가 없다 → 앱 내 몰입 모드(#app.fsOn)로
@@ -1967,6 +2222,73 @@ body.th-white .radRowOn{ border-color:#E6E6E6; }
   }
 
   /* ============================================================ 🔗 도구 */
+  /* 🔍 바로 검색 — 네이버·구글·다음 메인을 건너뛰고 결과 페이지를 새 창(target=_blank)으로 연다.
+     버튼은 실제 <a target="_blank" rel="noopener noreferrer"> 이고, href 는 입력할 때마다
+     encodeURIComponent 로 갱신한다. Enter 는 마지막으로 고른 엔진(기본 네이버)으로 연다. */
+  var SEARCH_ENGINES = {
+    naver: { anchor: 'qNaver', url: 'https://m.search.naver.com/search.naver?query=' },
+    google: { anchor: 'qGoogle', url: 'https://www.google.com/search?q=' },
+    daum: { anchor: 'qDaum', url: 'https://m.search.daum.net/search?q=' }
+  };
+  var searchEngine = 'naver';
+  function loadSearch() {
+    var v = lsGet(LS_SEARCH);
+    if (v === 'naver' || v === 'google' || v === 'daum') searchEngine = v;
+  }
+  function searchQuery() { return trim(byId('qInput').value); }
+  function searchUrl(engine, q) { return SEARCH_ENGINES[engine].url + encodeURIComponent(q); }
+  function updateSearchState() {
+    var q = searchQuery();
+    for (var k in SEARCH_ENGINES) {
+      if (!SEARCH_ENGINES.hasOwnProperty(k)) continue;
+      var a = byId(SEARCH_ENGINES[k].anchor);
+      if (!a) continue;
+      var cls = 'cbtn qBtn ' + (k === searchEngine ? 'tOn' : 'tSoftBg tSub');
+      if (q) {
+        a.setAttribute('href', searchUrl(k, q));
+        a.className = cls;
+      } else {
+        a.removeAttribute('href');
+        a.className = cls + ' qDisabled';
+      }
+    }
+  }
+  function chooseSearchEngine(engine) {
+    if (!SEARCH_ENGINES.hasOwnProperty(engine)) return;
+    searchEngine = engine;
+    lsSet(LS_SEARCH, engine);
+    updateSearchState();
+  }
+  function bindSearch() {
+    for (var k in SEARCH_ENGINES) {
+      if (!SEARCH_ENGINES.hasOwnProperty(k)) continue;
+      (function (eng) {
+        var a = byId(SEARCH_ENGINES[eng].anchor);
+        on(a, 'click', function (ev) {
+          var q = searchQuery();
+          if (!q) {
+            if (ev && ev.preventDefault) ev.preventDefault();
+            toast('검색어를 입력해 주세요.');
+            byId('qInput').focus();
+            return;
+          }
+          a.setAttribute('href', searchUrl(eng, q));
+          if (searchEngine !== eng) chooseSearchEngine(eng);
+        });
+      })(k);
+    }
+    on(byId('qInput'), 'input', updateSearchState);
+    on(byId('qInput'), 'change', updateSearchState);
+    on(byId('qInput'), 'keyup', function (ev) {
+      if (!ev || ev.keyCode !== 13) return;
+      var q = searchQuery();
+      if (!q) { toast('검색어를 입력해 주세요.'); return; }
+      var a = byId(SEARCH_ENGINES[searchEngine].anchor);
+      if (!a) return;
+      a.setAttribute('href', searchUrl(searchEngine, q));
+      a.click();   /* 실제 <a target="_blank" rel="noopener noreferrer"> 클릭 → 새 창 */
+    });
+  }
   function loadShortcuts() {
     var arr = parseJson(lsGet(LS_SHORTCUTS), null);
     shortcuts = [];
@@ -2011,6 +2333,8 @@ body.th-white .radRowOn{ border-color:#E6E6E6; }
         var a = document.createElement('a');
         a.className = 'cardLink';
         a.setAttribute('href', it.url);
+        a.setAttribute('target', '_blank');
+        a.setAttribute('rel', 'noopener noreferrer');
         var icon = document.createElement('span');
         icon.className = 'cardIcon';
         icon.textContent = '🔗';
@@ -2875,6 +3199,7 @@ body.th-white .radRowOn{ border-color:#E6E6E6; }
     on(byId('scAdd'), 'click', addShortcut);
     on(byId('scUrl'), 'keyup', function (ev) { if (ev && ev.keyCode === 13) addShortcut(); });
     on(byId('scName'), 'keyup', function (ev) { if (ev && ev.keyCode === 13) addShortcut(); });
+    bindSearch();
 
     on(byId('memoInput'), 'input', onMemoInput);
     on(byId('memoInput'), 'change', onMemoInput);
@@ -2906,6 +3231,7 @@ body.th-white .radRowOn{ border-color:#E6E6E6; }
     on(byId('flash'), 'click', hideFlash);
     on(byId('wxTap'), 'click', toggleWxLoc);
     on(byId('wxRefresh'), 'click', refreshWxNow);
+    on(byId('newsRefresh'), 'click', refreshNewsNow);
     on(document, 'visibilitychange', onWxVisible);
     on(document, 'webkitvisibilitychange', onWxVisible);
     on(window, 'pageshow', onWxVisible);
@@ -2925,6 +3251,8 @@ body.th-white .radRowOn{ border-color:#E6E6E6; }
     loadClock();
     loadDdays();
     loadWeather();
+    loadNews();
+    loadSearch();
     loadShortcuts();
     loadMemo();
     loadYtHistory();
@@ -2939,9 +3267,11 @@ body.th-white .radRowOn{ border-color:#E6E6E6; }
     renderShortcuts();
     renderYtHistory();
     updateYtState();
+    updateSearchState();
     renderFocus();
     updateTimerUI();
     renderWeather();
+    renderNews();
     loadRadioCustom();
     renderStationList('radListKr', KR_STATIONS);
     renderStationList('radListMusic', MUSIC_STATIONS);
@@ -2952,9 +3282,11 @@ body.th-white .radRowOn{ border-color:#E6E6E6; }
 
     renderClock(new Date());
     wxAuto();
+    newsAuto();
     prefetchKbs();
     setInterval(mainLoop, 250);
     setInterval(wxAuto, WX_CHECK_MS);
+    setInterval(newsAuto, WX_CHECK_MS);
   }
 
   init();
