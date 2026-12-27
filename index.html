@@ -455,6 +455,86 @@ body.th-white #flashPulse{ background:#E6E6E6; }
   opacity:1;
   -webkit-transform:translate(-50%, 0); transform:translate(-50%, 0);
 }
+
+/* ---------------------------------------------------------------- 📻 라디오 탭 */
+@media (max-width:420px){
+  .navBtn{ font-size:13px; margin:0 2px; padding:0 2px; }
+}
+#pane-radio.on{ display:block; }
+.radioWrap{ max-width:880px; margin:0 auto; padding:12px 12px 30px; }
+.radNow{ padding:11px 14px 12px; border-radius:14px; border:1px solid; }
+.radNowHead{
+  display:-webkit-box; display:-webkit-flex; display:flex;
+  -webkit-box-align:center; -webkit-align-items:center; align-items:center;
+  -webkit-box-pack:justify; -webkit-justify-content:space-between; justify-content:space-between;
+}
+.radNowLabel{ font-size:12px; font-weight:800; letter-spacing:0.06em; }
+.radNowStatus{ font-size:12.5px; font-weight:700; text-align:right; margin-left:8px; }
+.radNowStatus.radErr, .miniStatus.radErr, .radRowGo.radErr{ color:#E0564B; }
+.radNowName{ font-size:21px; font-weight:800; line-height:1.3; margin-top:2px; }
+.radNowSub{ font-size:12.5px; line-height:1.4; margin-top:2px; }
+.radSec2{ margin-top:18px; }
+.radList{ margin:0; }
+.radRow{
+  display:-webkit-box; display:-webkit-flex; display:flex;
+  -webkit-box-align:center; -webkit-align-items:center; align-items:center;
+  width:100%; min-height:54px; padding:8px 8px 8px 13px; margin-bottom:6px;
+  border-radius:12px; border:1px solid; text-align:left;
+}
+.radRow:active{ opacity:0.65; }
+.radRowBody{
+  display:block; min-width:0;
+  -webkit-box-flex:1; -webkit-flex:1 1 auto; flex:1 1 auto;
+}
+.radRowName{ display:block; font-size:16px; font-weight:800; line-height:1.3; }
+.radRowDesc{ display:block; font-size:12px; line-height:1.35; margin-top:1px; }
+.radRowGo{
+  -webkit-flex-shrink:0; flex-shrink:0; min-width:68px; height:44px; line-height:42px;
+  margin-left:8px; padding:0 10px; border-radius:10px; border:1px solid;
+  font-size:12.5px; font-weight:800; text-align:center; white-space:nowrap;
+}
+.radRowOn{ }
+body.th-amber .radRowOn{ border-color:#FFA51F; }
+body.th-red .radRowOn{ border-color:#E04336; }
+body.th-green .radRowOn{ border-color:#35C262; }
+body.th-white .radRowOn{ border-color:#E6E6E6; }
+.radDelBtn{
+  -webkit-flex-shrink:0; flex-shrink:0; width:44px; height:44px; line-height:44px;
+  margin-left:2px; text-align:center; font-size:15px; font-weight:800; border-radius:10px;
+}
+.radDelBtn:active{ opacity:0.55; }
+.radAddBox{ margin-top:18px; padding:12px 14px 12px; border-radius:14px; border:1px solid; }
+.radAddBox .secTitle{ margin:0 2px 8px; }
+.radAddBox .fld{ color:inherit; }
+.radAddBtns{ margin-bottom:2px; }
+.radCustomHead{ margin:10px 2px 4px; }
+.radCustomTitle{ font-size:13px; font-weight:800; letter-spacing:0.05em; }
+.radEmpty{ font-size:12.5px; padding:4px 2px 2px; }
+
+/* 하단 미니 플레이어 (탭 패널 밖 · 어느 탭에서도 재생 유지) */
+.miniBar{
+  -webkit-flex-shrink:0; flex-shrink:0; z-index:30;
+  display:-webkit-box; display:-webkit-flex; display:flex;
+  -webkit-box-align:center; -webkit-align-items:center; align-items:center;
+  height:56px; padding:6px 8px;
+  background:#050505; border-top:1px solid #1C1C1C;
+}
+.miniBtn{
+  width:44px; height:44px; line-height:42px; border-radius:22px; border:1px solid;
+  -webkit-flex-shrink:0; flex-shrink:0; font-size:17px; font-weight:800; text-align:center;
+}
+.miniBtn:active{ opacity:0.65; }
+.miniInfo{
+  -webkit-box-flex:1; -webkit-flex:1 1 auto; flex:1 1 auto; min-width:0;
+  margin:0 10px; overflow:hidden;
+}
+.miniName{ font-size:15px; font-weight:800; line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.miniStatus{ font-size:11.5px; font-weight:700; line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.miniClose{
+  width:44px; height:44px; line-height:44px; border-radius:22px;
+  -webkit-flex-shrink:0; flex-shrink:0; font-size:15px; font-weight:800; text-align:center;
+}
+.miniClose:active{ opacity:0.55; }
 </style>
 </head>
 <body class="th-amber">
@@ -466,6 +546,7 @@ body.th-white #flashPulse{ background:#E6E6E6; }
       <button type="button" id="tab-clock" class="navBtn tOn">🌙 시계</button>
       <button type="button" id="tab-timer" class="navBtn tSoftBg tSub">⏱ 타이머</button>
       <button type="button" id="tab-tools" class="navBtn tSoftBg tSub">🔗 도구</button>
+      <button type="button" id="tab-radio" class="navBtn tSoftBg tSub">📻 라디오</button>
     </div>
   </header>
 
@@ -628,6 +709,52 @@ body.th-white #flashPulse{ background:#E6E6E6; }
     </div>
   </section>
 
+  <!-- ============================== 📻 라디오 ============================== -->
+  <section id="pane-radio" class="pane">
+    <div class="radioWrap">
+      <div id="radNow" class="radNow tCard">
+        <div class="radNowHead">
+          <span class="radNowLabel tMuted">지금 재생</span>
+          <span id="radNowStatus" class="radNowStatus tSub">정지 · 채널을 선택하세요</span>
+        </div>
+        <div id="radNowName" class="radNowName tMain">채널 선택 전</div>
+        <div id="radNowSub" class="radNowSub tMuted">탭 한 번으로 바로 재생 · 다른 탭으로 옮겨도 계속 흘러요</div>
+      </div>
+
+      <div class="secTitle tSub" style="margin-top:14px;">📻 국내 라디오</div>
+      <div id="radListKr" class="radList"></div>
+
+      <div class="secTitle tSub radSec2">🎵 무료 음악 스트리밍</div>
+      <div id="radListMusic" class="radList"></div>
+
+      <div class="radAddBox tCard">
+        <div class="secTitle tSub">➕ 직접 주소로 듣기 · 나만의 채널</div>
+        <input id="radName" class="fld tMain" type="text" placeholder="이름 (선택 · 예: 내 라디오)" maxlength="40">
+        <input id="radUrl" class="fld tMain" type="url" placeholder="https://… 스트림 주소 (.m3u8 / mp3 / aac)" maxlength="500" autocomplete="off" autocapitalize="off" autocorrect="off">
+        <div class="radAddBtns">
+          <button type="button" id="radAdd" class="cbtn tAccentBg">추가해서 재생</button>
+          <button type="button" id="radPlayUrl" class="cbtn tSoftBg tSub">저장 없이 바로 재생</button>
+        </div>
+        <div class="hint"><span class="tMuted">HTTPS 스트림 주소만 재생할 수 있어요. 추가한 채널은 이 기기에만 저장됩니다.</span></div>
+        <div id="radCustomHead" class="radCustomHead off">
+          <span class="radCustomTitle tSub">나만의 채널</span>
+        </div>
+        <div id="radListCustom"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== 📻 미니 플레이어 (탭 밖 상시) ============================== -->
+  <div id="miniBar" class="miniBar off">
+    <button type="button" id="miniToggle" class="miniBtn tSoftBg tSub" aria-label="라디오 재생">▶</button>
+    <div class="miniInfo">
+      <div id="miniName" class="miniName tMain">채널</div>
+      <div id="miniStatus" class="miniStatus tMuted">정지</div>
+    </div>
+    <button type="button" id="miniClose" class="miniClose tSub" aria-label="라디오 끄기">✕</button>
+  </div>
+  <audio id="radioAudio" preload="none" playsinline webkit-playsinline></audio>
+
 </div><!-- /#app -->
 
 <!-- ============================== D-Day 관리 모달 ============================== -->
@@ -690,6 +817,7 @@ body.th-white #flashPulse{ background:#E6E6E6; }
   var LS_YT = 'ipadhub.v1.ytHistory';
   var LS_WX = 'ipadhub.v1.weather';
   var LS_WX_LOC = 'ipadhub.v1.wxLoc';
+  var LS_RADIO = 'ipadhub.v1.radioCustom';
 
   /* 🌤 날씨: Open-Meteo 무료 공개 API (키 불필요, CORS 허용) */
   var WX_API = 'https://api.open-meteo.com/v1/forecast';
@@ -768,10 +896,10 @@ body.th-white #flashPulse{ background:#E6E6E6; }
 
   /* ============================================================ 탭 */
   function showTab(name) {
-    if (name !== 'clock' && name !== 'timer' && name !== 'tools') name = 'clock';
+    if (name !== 'clock' && name !== 'timer' && name !== 'tools' && name !== 'radio') name = 'clock';
     tab = name;
     lsSet(LS_TAB, name);
-    var names = ['clock', 'timer', 'tools'];
+    var names = ['clock', 'timer', 'tools', 'radio'];
     for (var i = 0; i < names.length; i++) {
       var p = byId('pane-' + names[i]);
       var b = byId('tab-' + names[i]);
@@ -801,7 +929,7 @@ body.th-white #flashPulse{ background:#E6E6E6; }
     var t = lsGet(LS_THEME);
     if (t === 'amber' || t === 'red' || t === 'green' || t === 'white') theme = t;
     var tb = lsGet(LS_TAB);
-    if (tb === 'clock' || tb === 'timer' || tb === 'tools') tab = tb;
+    if (tb === 'clock' || tb === 'timer' || tb === 'tools' || tb === 'radio') tab = tb;
   }
   function saveClock() {
     lsSet(LS_CLOCK, JSON.stringify({ h24: clk.h24, sec: clk.sec, dim: clk.dim, burn: clk.burn }));
@@ -1868,11 +1996,416 @@ body.th-white #flashPulse{ background:#E6E6E6; }
     rememberYt(id);
   }
 
+  /* ============================================================ 📻 라디오
+     - <audio id="radioAudio"> 와 미니 플레이어(#miniBar)는 탭 패널 밖에 있어
+       탭을 옮겨도 재생이 끊기지 않는다. 자동 재생은 하지 않는다(사용자 탭 필수).
+     - 국내: 정적 HTTPS HLS 스트림 + KBS(공식 API, CORS 허용 · 48시간 서명 URL 을
+       페이지 로드 때 미리 받아 두었다가 탭 즉시 재생).
+     - 해외 무료 음악: SomaFM · Radio Paradise · FIP · 클래식 등 HTTPS 직접 스트림. */
+  var KBS_API = 'https://cfpwwwapi.kbs.co.kr/api/v1/landing/live/channel_code/';
+  var KR_STATIONS = [
+    { id: 'kbs1', name: 'KBS 1라디오', desc: '뉴스·시사·교양 · 97.3MHz', kbs: '21' },
+    { id: 'kbs2', name: 'KBS 해피FM (2라디오)', desc: '음악·오락 · 106.1MHz', kbs: '22' },
+    { id: 'kbs3', name: 'KBS 3라디오', desc: '나눔과 소통 채널', kbs: '23' },
+    { id: 'kbs1fm', name: 'KBS 1FM (클래식)', desc: '클래식 음악 · 93.1MHz', kbs: '24' },
+    { id: 'kbs2fm', name: 'KBS 2FM (쿨FM)', desc: '대중음악 · 89.1MHz', kbs: '25' },
+    { id: 'cbs981', name: 'CBS 표준FM 98.1', desc: '뉴스·시사·교양', url: 'https://m-aac.cbs.co.kr/mweb_cbs981/_definst_/cbs981.stream/playlist.m3u8' },
+    { id: 'cbs939', name: 'CBS 음악FM 93.9', desc: '클래식·가곡 중심 음악', url: 'https://m-aac.cbs.co.kr/cbs939/_definst_/cbs939.stream/playlist.m3u8' },
+    { id: 'cbsjoy', name: 'CBS JOY4U', desc: 'CBS 인터넷 음악 채널', url: 'https://m-aac.cbs.co.kr/mweb_cbscmc/_definst_/cbscmc.stream/playlist.m3u8' },
+    { id: 'ebsfm', name: 'EBS FM 104.5', desc: '교육·다큐·음악', url: 'https://ebsonairios.ebs.co.kr/fmradiobandiaod/bandiappaac/playlist.m3u8' },
+    { id: 'ytn', name: 'YTN 라디오', desc: '24시간 뉴스 라디오', url: 'https://radiolive.ytn.co.kr/radio/_definst_/20211118_fmlive/playlist.m3u8' },
+    { id: 'gugak', name: '국악방송', desc: '국악·전통음악', url: 'https://mgugaklive.nowcdn.co.kr/gugakradio/gugakradio.stream/playlist.m3u8' },
+    { id: 'arirang', name: '아리랑 라디오', desc: '외국인을 위한 영어·다국어 방송', url: 'https://amdlive-ch03-ctnd-com.akamaized.net/arirang_3ch/arirang_3ch_audio/chunklist_b128000.m3u8' },
+    { id: 'ifm', name: '경인방송 iFM 90.7', desc: '인천·경기 지역 방송', url: 'https://stream.ifm.kr/live/aod1/playlist.m3u8' },
+    { id: 'andong', name: '안동MBC FM4U', desc: '경북 북부 지역 음악 방송', url: 'https://live.andongmbc.co.kr/live/fmlive/playlist.m3u8' },
+    { id: 'febc', name: '서울극동방송 106.9', desc: '기독교 방송', url: 'https://mlive2.febc.net/live/seoulfm/playlist.m3u8' },
+    { id: 'tbsfm', name: 'TBS FM 95.1', desc: '서울 지역 라디오', url: 'https://cdnfm.tbs.seoul.kr/tbs/_definst_/tbs_fm_web_360.smil/playlist.m3u8' },
+    { id: 'tbsefm', name: 'TBS eFM 101.3', desc: '외국인 대상 영어 방송', url: 'https://cdnefm.tbs.seoul.kr/tbs/_definst_/tbs_efm_web_360.smil/playlist.m3u8' },
+    { id: 'bbs', name: 'BBS 불교방송', desc: '불교·문화·음악', url: 'https://bbstv.clouducs.com/bbstv-live/livestream/playlist.m3u8' },
+    { id: 'afn', name: 'AFN Humphreys', desc: '미군 방송 (평택 험프리스)', url: 'https://playerservices.streamtheworld.com/api/livestream-redirect/AFNP_OSN_SC' }
+  ];
+  var MUSIC_STATIONS = [
+    { id: 'groovesalad', name: 'Groove Salad', desc: 'SomaFM · 다운템포·앰비언트', url: 'https://ice1.somafm.com/groovesalad-128-mp3' },
+    { id: 'dronezone', name: 'Drone Zone', desc: 'SomaFM · 드론·앰비언트', url: 'https://ice1.somafm.com/dronezone-128-mp3' },
+    { id: 'spacestation', name: 'Space Station Soma', desc: 'SomaFM · 스페이스 앰비언트', url: 'https://ice1.somafm.com/spacestation-128-mp3' },
+    { id: 'lush', name: 'Lush', desc: 'SomaFM · 드림팝·여성 보컬', url: 'https://ice1.somafm.com/lush-128-mp3' },
+    { id: 'secretagent', name: 'Secret Agent', desc: 'SomaFM · 스파이 재즈·라운지', url: 'https://ice1.somafm.com/secretagent-128-mp3' },
+    { id: 'deepspaceone', name: 'Deep Space One', desc: 'SomaFM · 우주 앰비언트', url: 'https://ice1.somafm.com/deepspaceone-128-mp3' },
+    { id: 'indiepop', name: 'Indie Pop Rocks!', desc: 'SomaFM · 인디팝', url: 'https://ice1.somafm.com/indiepop-128-mp3' },
+    { id: 'u80s', name: 'Underground 80s', desc: 'SomaFM · 80년대 신스팝', url: 'https://ice1.somafm.com/u80s-128-mp3' },
+    { id: 'bootliquor', name: 'Boot Liquor', desc: 'SomaFM · 아메리카나·컨트리', url: 'https://ice1.somafm.com/bootliquor-128-mp3' },
+    { id: 'beatblender', name: 'Beat Blender', desc: 'SomaFM · 딥하우스·다운템포', url: 'https://ice1.somafm.com/beatblender-128-mp3' },
+    { id: 'rp-main', name: 'Radio Paradise Main Mix', desc: '에클레틱 록·팝 (AAC 128k)', url: 'https://stream.radioparadise.com/aac-128' },
+    { id: 'rp-mellow', name: 'Radio Paradise Mellow Mix', desc: '멜로우·어쿠스틱', url: 'https://stream.radioparadise.com/mellow-128' },
+    { id: 'rp-rock', name: 'Radio Paradise Rock Mix', desc: '록 중심 믹스', url: 'https://stream.radioparadise.com/rock-128' },
+    { id: 'rp-global', name: 'Radio Paradise Global Mix', desc: '월드 뮤직 믹스', url: 'https://stream.radioparadise.com/global-128' },
+    { id: 'rp-eclectic', name: 'Radio Paradise Eclectic Mix', desc: '글로벌 에클레틱 믹스', url: 'https://stream.radioparadise.com/eclectic-128' },
+    { id: 'fip', name: 'FIP', desc: '프랑스 · 장르 혼합 음악 (MP3)', url: 'https://icecast.radiofrance.fr/fip-midfi.mp3' },
+    { id: 'fipjazz', name: 'FIP Jazz', desc: '프랑스 · 재즈', url: 'https://icecast.radiofrance.fr/fipjazz-midfi.mp3' },
+    { id: 'frmusique', name: 'France Musique', desc: '프랑스 · 클래식', url: 'https://icecast.radiofrance.fr/francemusique-midfi.mp3' },
+    { id: 'kusc', name: 'Classical KUSC', desc: '로스앤젤레스 · 클래식', url: 'https://playerservices.streamtheworld.com/api/livestream-redirect/KUSCMP128.mp3' },
+    { id: 'wqxr', name: 'WQXR', desc: '뉴욕 · 클래식', url: 'https://stream.wqxr.org/wqxr' },
+    { id: 'venice', name: 'Venice Classic Radio', desc: '베네치아 · 클래식', url: 'https://uk2.streamingpulse.com/ssl/vcr1' }
+  ];
+
+  var radio = { cur: null, status: 'idle', seq: 0, direct: null };
+  var radioCustom = [];
+  var radLoadTimer = null;
+  var kbsUrls = {};      /* code -> { url, at } */
+  var kbsPending = {};   /* code -> [callback, ...] */
+
+  function findStation(id) {
+    var i;
+    for (i = 0; i < KR_STATIONS.length; i++) { if (KR_STATIONS[i].id === id) return KR_STATIONS[i]; }
+    for (i = 0; i < MUSIC_STATIONS.length; i++) { if (MUSIC_STATIONS[i].id === id) return MUSIC_STATIONS[i]; }
+    for (i = 0; i < radioCustom.length; i++) { if (radioCustom[i].id === id) return radioCustom[i]; }
+    if (radio.direct && radio.direct.id === id) return radio.direct;
+    return null;
+  }
+  function radStatusText() {
+    if (radio.status === 'loading') return '연결 중…';
+    if (radio.status === 'playing') return '재생 중';
+    if (radio.status === 'error') return '재생 실패 — 다른 채널 선택';
+    return '정지';
+  }
+  function updateRadioUI() {
+    var cur = radio.cur;
+    var stTxt = radStatusText();
+    var nowSt = byId('radNowStatus');
+    nowSt.textContent = cur ? stTxt : '정지 · 채널을 선택하세요';
+    nowSt.className = (radio.status === 'error') ? 'radNowStatus radErr' : ((radio.status === 'playing') ? 'radNowStatus tAccent' : 'radNowStatus tSub');
+    var nowName = byId('radNowName');
+    nowName.textContent = cur ? cur.name : '채널 선택 전';
+    nowName.className = (cur && radio.status === 'playing') ? 'radNowName tAccent' : 'radNowName tMain';
+    byId('radNowSub').textContent = cur ? (cur.desc || cur.url || '') : '탭 한 번으로 바로 재생 · 다른 탭으로 옮겨도 계속 흘러요';
+
+    var mini = byId('miniBar');
+    mini.className = cur ? 'miniBar' : 'miniBar off';
+    if (cur) {
+      byId('miniName').textContent = cur.name;
+      var ms = byId('miniStatus');
+      ms.textContent = stTxt;
+      ms.className = (radio.status === 'error') ? 'miniStatus radErr' : ((radio.status === 'playing') ? 'miniStatus tAccent' : 'miniStatus tMuted');
+      var mt = byId('miniToggle');
+      if (radio.status === 'playing' || radio.status === 'loading') {
+        mt.textContent = '■';
+        mt.setAttribute('aria-label', '라디오 정지');
+        mt.className = 'miniBtn tAccentBg';
+      } else {
+        mt.textContent = '▶';
+        mt.setAttribute('aria-label', '라디오 재생');
+        mt.className = 'miniBtn tSoftBg tSub';
+      }
+    }
+    var rows = document.querySelectorAll('.radRow');
+    for (var i = 0; i < rows.length; i++) {
+      var rid = rows[i].getAttribute('data-ch');
+      var isCur = !!(cur && cur.id === rid);
+      var live = isCur && (radio.status === 'playing' || radio.status === 'loading');
+      var go = rows[i].querySelector('.radRowGo');
+      rows[i].className = isCur ? 'radRow tSoftBg radRowOn' : 'radRow tSoftBg';
+      if (isCur) rows[i].setAttribute('aria-current', 'true'); else rows[i].removeAttribute('aria-current');
+      if (go) {
+        go.className = live ? 'radRowGo tOn' : ((isCur && radio.status === 'error') ? 'radRowGo tSoftBg radErr' : 'radRowGo tSoftBg tSub');
+        go.textContent = live ? ((radio.status === 'loading') ? '연결 중' : '■ 정지') : ((isCur && radio.status === 'error') ? '↻ 다시' : '▶ 듣기');
+      }
+    }
+  }
+  function setRadioStatus(st) {
+    radio.status = st;
+    if (radLoadTimer) { clearTimeout(radLoadTimer); radLoadTimer = null; }
+    if (st === 'loading') {
+      var seq = radio.seq;
+      radLoadTimer = setTimeout(function () {
+        if (seq === radio.seq && radio.status === 'loading') {
+          radio.status = 'error';
+          updateRadioUI();
+        }
+      }, 12000);
+    }
+    updateRadioUI();
+  }
+
+  /* KBS 공식 API(JSON, CORS 허용): 서명된 HLS 주소를 받아 둔다. 유효 48시간. */
+  function kbsDone(code, url, err) {
+    if (!kbsPending[code]) return;
+    var cbs = kbsPending[code];
+    kbsPending[code] = null;
+    if (url) kbsUrls[code] = { url: url, at: new Date().getTime() };
+    for (var i = 0; i < cbs.length; i++) { try { cbs[i](url, err); } catch (e) {} }
+  }
+  function kbsFetch(code, cb) {
+    if (kbsUrls[code] && (new Date().getTime() - kbsUrls[code].at) < 43200000) {
+      cb(kbsUrls[code].url, null);
+      return;
+    }
+    if (kbsPending[code]) { kbsPending[code].push(cb); return; }
+    kbsPending[code] = [cb];
+    var xhr;
+    try { xhr = new XMLHttpRequest(); } catch (e) { kbsDone(code, '', 'err'); return; }
+    var finished = false;
+    function fail() { if (finished) return; finished = true; kbsDone(code, '', 'err'); }
+    setTimeout(fail, 9000);
+    xhr.onreadystatechange = function () {
+      if (xhr.readyState !== 4 || finished) return;
+      if (xhr.status !== 200) { fail(); return; }
+      var o = null;
+      try { o = JSON.parse(xhr.responseText); } catch (e2) { o = null; }
+      var url = '';
+      if (o && isArray(o.channel_item)) {
+        for (var i = 0; i < o.channel_item.length; i++) {
+          var it = o.channel_item[i];
+          if (it && it.media_type === 'radio' && typeof it.service_url === 'string' && /^https:\/\//i.test(it.service_url)) { url = it.service_url; break; }
+        }
+        if (!url && o.channel_item[0] && typeof o.channel_item[0].service_url === 'string' && /^https:\/\//i.test(o.channel_item[0].service_url)) url = o.channel_item[0].service_url;
+      }
+      if (finished) return;
+      finished = true;
+      if (!url) kbsDone(code, '', 'err'); else kbsDone(code, url, null);
+    };
+    xhr.onerror = fail;
+    try {
+      xhr.open('GET', KBS_API + code, true);
+      xhr.send();
+    } catch (e3) { fail(); }
+  }
+  function prefetchKbs() {
+    for (var i = 0; i < KR_STATIONS.length; i++) {
+      if (KR_STATIONS[i].kbs) kbsFetch(KR_STATIONS[i].kbs, function () {});
+    }
+  }
+
+  function startAudio(url, seq) {
+    var a = byId('radioAudio');
+    if (!a) return;
+    try { a.pause(); } catch (e) {}
+    try { a.src = url; } catch (e2) {}
+    try { a.load(); } catch (e3) {}
+    var p = null;
+    try { p = a.play(); } catch (e4) { p = null; }
+    if (p && typeof p.then === 'function') {
+      p.then(function () {}, function () {
+        if (seq === radio.seq && radio.status === 'loading') { radio.status = 'error'; updateRadioUI(); }
+      });
+    }
+  }
+  function playStation(id) {
+    var st = findStation(id);
+    if (!st) return;
+    radio.seq++;
+    var seq = radio.seq;
+    radio.cur = st;
+    setRadioStatus('loading');
+    if (st.kbs) {
+      kbsFetch(st.kbs, function (url) {
+        if (seq !== radio.seq) return;
+        if (!url) {
+          setRadioStatus('error');
+          toast('KBS 스트림 주소를 받지 못했어요. 잠시 후 다시 시도해 주세요.');
+          return;
+        }
+        startAudio(url, seq);
+      });
+    } else {
+      startAudio(st.url, seq);
+    }
+  }
+  function stopRadio(clear) {
+    radio.seq++;
+    var a = byId('radioAudio');
+    if (a) {
+      try { a.pause(); } catch (e) {}
+      try { a.removeAttribute('src'); } catch (e2) {}
+      try { a.load(); } catch (e3) {}
+    }
+    if (clear) {
+      radio.cur = null;
+      setRadioStatus('idle');
+    } else {
+      setRadioStatus('paused');
+    }
+  }
+  function onStationTap(id) {
+    if (radio.cur && radio.cur.id === id) {
+      if (radio.status === 'playing' || radio.status === 'loading') {
+        stopRadio(false);
+        return;
+      }
+    }
+    playStation(id);
+  }
+  function onMiniToggle() {
+    if (!radio.cur) return;
+    if (radio.status === 'playing' || radio.status === 'loading') stopRadio(false);
+    else playStation(radio.cur.id);
+  }
+
+  function renderStationList(boxId, arr) {
+    var box = byId(boxId);
+    while (box.firstChild) box.removeChild(box.firstChild);
+    for (var i = 0; i < arr.length; i++) {
+      (function (st) {
+        var b = document.createElement('button');
+        b.setAttribute('type', 'button');
+        b.className = 'radRow tSoftBg';
+        b.setAttribute('data-ch', st.id);
+        var body = document.createElement('span');
+        body.className = 'radRowBody';
+        var nm = document.createElement('span');
+        nm.className = 'radRowName tMain';
+        nm.textContent = st.name;
+        var ds = document.createElement('span');
+        ds.className = 'radRowDesc tMuted';
+        ds.textContent = st.desc || '';
+        body.appendChild(nm);
+        body.appendChild(ds);
+        var go = document.createElement('span');
+        go.className = 'radRowGo tSoftBg tSub';
+        go.textContent = '▶ 듣기';
+        b.appendChild(body);
+        b.appendChild(go);
+        on(b, 'click', function () { onStationTap(st.id); });
+        box.appendChild(b);
+      })(arr[i]);
+    }
+  }
+
+  function loadRadioCustom() {
+    var arr = parseJson(lsGet(LS_RADIO), null);
+    radioCustom = [];
+    if (!isArray(arr)) return;
+    for (var i = 0; i < arr.length && radioCustom.length < 30; i++) {
+      var it = arr[i];
+      if (it && typeof it.name === 'string' && typeof it.url === 'string' && /^https?:\/\/[^\s]+$/i.test(it.url)) {
+        radioCustom.push({ id: String(it.id || ('cu-' + i)), name: String(it.name).substring(0, 40), desc: hostOf(it.url), url: it.url, custom: true });
+      }
+    }
+  }
+  function saveRadioCustom() {
+    var out = [];
+    for (var i = 0; i < radioCustom.length; i++) {
+      out.push({ id: radioCustom[i].id, name: radioCustom[i].name, url: radioCustom[i].url });
+    }
+    lsSet(LS_RADIO, JSON.stringify(out));
+  }
+  function renderRadioCustom() {
+    var box = byId('radListCustom');
+    while (box.firstChild) box.removeChild(box.firstChild);
+    byId('radCustomHead').className = radioCustom.length ? 'radCustomHead' : 'radCustomHead off';
+    if (!radioCustom.length) {
+      var e = document.createElement('div');
+      e.className = 'radEmpty tMuted';
+      e.textContent = '아직 추가한 채널이 없어요.';
+      box.appendChild(e);
+      return;
+    }
+    for (var i = 0; i < radioCustom.length; i++) {
+      (function (st) {
+        var row = document.createElement('div');
+        row.className = 'radRow tSoftBg';
+        row.setAttribute('data-ch', st.id);
+        var body = document.createElement('span');
+        body.className = 'radRowBody';
+        var nm = document.createElement('span');
+        nm.className = 'radRowName tMain';
+        nm.textContent = st.name;
+        var ds = document.createElement('span');
+        ds.className = 'radRowDesc tMuted';
+        ds.textContent = st.desc || '';
+        body.appendChild(nm);
+        body.appendChild(ds);
+        var go = document.createElement('span');
+        go.className = 'radRowGo tSoftBg tSub';
+        go.textContent = '▶ 듣기';
+        var del = document.createElement('button');
+        del.setAttribute('type', 'button');
+        del.className = 'radDelBtn tMuted';
+        del.setAttribute('aria-label', '나만의 채널 삭제');
+        del.textContent = '✕';
+        on(del, 'click', function (ev) {
+          if (ev && ev.stopPropagation) ev.stopPropagation();
+          removeRadioCustom(st.id);
+        });
+        row.appendChild(body);
+        row.appendChild(go);
+        row.appendChild(del);
+        on(row, 'click', function () { onStationTap(st.id); });
+        box.appendChild(row);
+      })(radioCustom[i]);
+    }
+  }
+  function removeRadioCustom(id) {
+    var wasCur = !!(radio.cur && radio.cur.id === id);
+    for (var i = 0; i < radioCustom.length; i++) {
+      if (radioCustom[i].id === id) { radioCustom.splice(i, 1); break; }
+    }
+    saveRadioCustom();
+    if (wasCur) stopRadio(true);
+    renderRadioCustom();
+    updateRadioUI();
+    toast('나만의 채널을 삭제했어요.');
+  }
+  function validStreamUrl(raw) {
+    var u = trim(raw);
+    if (!u || u.length > 500 || /\s/.test(u)) return '';
+    if (!/^https?:\/\//i.test(u)) return '';
+    if (!/^https?:\/\/[A-Za-z0-9.-]+(:\d+)?([\/?#].*)?$/i.test(u)) return '';
+    return u;
+  }
+  function addRadioCustom(playNow) {
+    var url = validStreamUrl(byId('radUrl').value);
+    if (!url) { toast('https:// 로 시작하는 스트림 주소를 확인해 주세요.'); byId('radUrl').focus(); return; }
+    if (!/^https:/i.test(url)) { toast('HTTPS 주소만 재생할 수 있어요.'); byId('radUrl').focus(); return; }
+    var name = trim(byId('radName').value);
+    if (!name) name = hostOf(url);
+    if (name.length > 40) name = name.substring(0, 40);
+    if (radioCustom.length >= 30) { toast('나만의 채널은 30개까지 저장할 수 있어요.'); return; }
+    var st = {
+      id: 'cu-' + new Date().getTime() + '-' + Math.floor(Math.random() * 1000),
+      name: name, desc: hostOf(url), url: url, custom: true
+    };
+    radioCustom.push(st);
+    saveRadioCustom();
+    renderRadioCustom();
+    byId('radName').value = '';
+    byId('radUrl').value = '';
+    toast('나만의 채널에 추가했어요.');
+    if (playNow) playStation(st.id);
+    updateRadioUI();
+  }
+  function playRadioDirect() {
+    var url = validStreamUrl(byId('radUrl').value);
+    if (!url) { toast('https:// 로 시작하는 스트림 주소를 확인해 주세요.'); byId('radUrl').focus(); return; }
+    if (!/^https:/i.test(url)) { toast('HTTPS 주소만 재생할 수 있어요.'); byId('radUrl').focus(); return; }
+    var name = trim(byId('radName').value);
+    if (!name) name = hostOf(url);
+    radio.direct = { id: 'cu-direct', name: name.substring(0, 40), desc: hostOf(url), url: url, custom: true };
+    playStation('cu-direct');
+  }
+  function bindRadioAudio() {
+    var a = byId('radioAudio');
+    if (!a) return;
+    on(a, 'playing', function () { if (radio.cur) setRadioStatus('playing'); });
+    on(a, 'waiting', function () { if (radio.cur && radio.status === 'playing') setRadioStatus('loading'); });
+    on(a, 'stalled', function () { if (radio.cur && radio.status === 'playing') setRadioStatus('loading'); });
+    on(a, 'error', function () { if (radio.cur) setRadioStatus('error'); });
+    on(a, 'ended', function () { if (radio.cur) setRadioStatus('paused'); });
+  }
+
   /* ============================================================ 이벤트 묶기 */
   function bind() {
     on(byId('tab-clock'), 'click', function () { showTab('clock'); });
     on(byId('tab-timer'), 'click', function () { showTab('timer'); });
     on(byId('tab-tools'), 'click', function () { showTab('tools'); });
+    on(byId('tab-radio'), 'click', function () { showTab('radio'); });
+
+    on(byId('miniToggle'), 'click', onMiniToggle);
+    on(byId('miniClose'), 'click', function () { stopRadio(true); toast('라디오를 껐어요.'); });
+    on(byId('radAdd'), 'click', function () { addRadioCustom(true); });
+    on(byId('radPlayUrl'), 'click', playRadioDirect);
+    on(byId('radUrl'), 'keyup', function (ev) { if (ev && ev.keyCode === 13) addRadioCustom(true); });
+    on(byId('radName'), 'keyup', function (ev) { if (ev && ev.keyCode === 13) addRadioCustom(true); });
+    bindRadioAudio();
 
     on(byId('btnFmt'), 'click', function () {
       clk.h24 = !clk.h24; saveClock(); renderClockButtons();
@@ -2000,10 +2533,16 @@ body.th-white #flashPulse{ background:#E6E6E6; }
     renderFocus();
     updateTimerUI();
     renderWeather();
+    loadRadioCustom();
+    renderStationList('radListKr', KR_STATIONS);
+    renderStationList('radListMusic', MUSIC_STATIONS);
+    renderRadioCustom();
+    updateRadioUI();
     showTab(tab);
 
     renderClock(new Date());
     wxAuto();
+    prefetchKbs();
     setInterval(mainLoop, 250);
     setInterval(wxAuto, WX_CHECK_MS);
   }
