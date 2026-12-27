@@ -1023,8 +1023,11 @@ body.th-white .calCell.calSel .calCellIn{ border-color:#E6E6E6; background:#1E1E
   #pane-clock.fs-xl .clockAmpm{ font-size:16.5px; }
 }
 
-/* ---------------------------------------------------------------- ⌚ 카시오 전자시계 (레트로 LCD)
-   #pane-clock 에 'casio' 클래스가 붙으면 기본 숫자(.clockRow·#clockDate)를 숨기고 이 베젤을 보여 준다.
+/* ---------------------------------------------------------------- ⌚ 카시오 전자시계 (프레임리스 레트로 LCD)
+   #pane-clock 에 'casio' 클래스가 붙으면 기본 숫자(.clockRow·#clockDate)를 숨기고 이 시계를 보여 준다.
+   바깥 베젤·테두리·그림자·액정 박스 배경·각인 없이 테마 화면 바탕색 위에 7세그먼트 숫자와
+   상단 표시(SUN · ALARM · 24H/AM/PM) · 하단(날짜 · 날씨)이 바로 놓이는 무테(프레임리스) 디자인.
+   .czBezel 은 장식 없는 레이아웃 래퍼(테두리·배경·그림자·둥근 모서리·여백 0)로만 쓴다.
    7세그먼트 숫자는 외부 폰트 없이 인라인 SVG polygon 7개(a~g)로 그리고, 꺼진 세그먼트는
    낮은 opacity 의 '고스트 세그먼트'로 남겨 실제 LCD 질감을 낸다. (CSS var()·grid·gap 미사용) */
 #casioClock.off{ display:none !important; }
@@ -1032,27 +1035,12 @@ body.th-white .calCell.calSel .calCellIn{ border-color:#E6E6E6; background:#1E1E
 #pane-clock.casio .clockRow,
 #pane-clock.casio #clockDate{ display:none; }
 .czWrap{ display:inline-block; max-width:100%; text-align:center; }
-.czBezel{
-  display:inline-block; max-width:100%; padding:7px 8px 6px; border-radius:18px;
-  border:1px solid #2E3229; background:#161813;
-  background-image:-webkit-linear-gradient(top, #2C3027 0%, #191C16 16%, #0C0E0A 100%);
-  background-image:linear-gradient(to bottom, #2C3027 0%, #191C16 16%, #0C0E0A 100%);
-  -webkit-box-shadow:inset 0 1px 0 rgba(255,255,255,0.12), inset 0 -2px 3px rgba(0,0,0,0.65), 0 5px 14px rgba(0,0,0,0.55);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,0.12), inset 0 -2px 3px rgba(0,0,0,0.65), 0 5px 14px rgba(0,0,0,0.55);
-}
-.czBezelTop, .czBezelBot{
-  display:-webkit-box; display:-webkit-flex; display:flex;
-  -webkit-box-pack:justify; -webkit-justify-content:space-between; justify-content:space-between;
-  padding:0 5px; font-size:8px; font-weight:800; letter-spacing:0.2em; line-height:1.2;
-  color:#8D9481; white-space:nowrap;
-}
-.czBezelTop{ margin-bottom:4px; }
-.czBezelBot{ margin-top:4px; }
+.czBezel{ display:inline-block; max-width:100%; padding:0; border:0; border-radius:0; background:none; }
 .czLcd{
-  display:inline-block; max-width:100%; padding:5px 8px 5px;
-  border-radius:7px; border:1px solid #33280F; background:#171004; color:#FFB93E;
-  -webkit-box-shadow:inset 0 2px 6px rgba(0,0,0,0.8); box-shadow:inset 0 2px 6px rgba(0,0,0,0.8);
-  font-size:12px;
+  display:inline-block; max-width:100%; padding:0;
+  border:0; border-radius:0; background:none;
+  -webkit-box-shadow:none; box-shadow:none;
+  color:#FFB93E; font-size:12px;
 }
 .czTopRow{
   display:-webkit-box; display:-webkit-flex; display:flex;
@@ -1101,12 +1089,12 @@ body.th-white .calCell.calSel .calCellIn{ border-color:#E6E6E6; background:#1E1E
 #pane-clock.casio .czWxSlot .wxTemp{ display:inline-block; font-family:inherit; font-size:1.5em; font-weight:800; margin-left:0.2em; letter-spacing:0; line-height:1; vertical-align:middle; }
 #pane-clock.casio .czWxSlot .wxInfo{ display:none; }
 #pane-clock.casio .czWxSlot .wxRefresh{ display:none; }
-/* 테마 연동: 어두운 4종은 어두운 액정, LCD 테마는 클래식 올리브 그린 액정 + 진한 먹색 */
-body.th-amber .czLcd{ background:#171004; border-color:#33280F; color:#FFB93E; }
-body.th-red .czLcd{ background:#170706; border-color:#3B1613; color:#FF5B4D; }
-body.th-green .czLcd{ background:#07140B; border-color:#173D25; color:#5CE08A; }
-body.th-white .czLcd{ background:#101010; border-color:#2E2E2E; color:#F2F2F2; }
-body.th-lcd .czLcd{ background:#BEC99C; border-color:#7D8963; color:#1A2110; }
+/* 테마 연동(바탕색은 테마 화면색 그대로): 어두운 4종은 검은 바탕 위 테마 색 숫자, LCD 테마는 올리브 그린 바탕 위 진한 먹색 */
+body.th-amber .czLcd{ color:#FFB93E; }
+body.th-red .czLcd{ color:#FF5B4D; }
+body.th-green .czLcd{ color:#5CE08A; }
+body.th-white .czLcd{ color:#F2F2F2; }
+body.th-lcd .czLcd{ color:#1A2110; }
 body.th-lcd .czLcd .sg{ opacity:0.075; }
 body.th-lcd .czLcd .sg.on{ opacity:1; }
 /* 글자 크기: .czLcd 글자크기(위·아래 줄) + .czMain 글자크기 = 7세그먼트 높이(1em) */
@@ -1118,22 +1106,14 @@ body.th-lcd .czLcd .sg.on{ opacity:1; }
 #pane-clock.casio.fs-sm .czMain{ font-size:54px; }
 #pane-clock.casio.fs-lg .czMain{ font-size:75px; }
 #pane-clock.casio.fs-xl .czMain{ font-size:86px; }
-/* 좁은 화면(≤599px): 카시오 베젤 여백을 조금 줄이고, 설정 바 버튼을 살짝 좁혀 5번째 테마(LCD)까지 한 줄에 들어가게 */
+/* 좁은 화면(≤599px): 설정 바 버튼을 살짝 좁혀 5번째 테마(LCD)까지 한 줄에 들어가게 */
 @media (max-width:599px){
-  .czBezel{ padding:5px 6px 4px; border-radius:14px; }
-  .czBezelTop, .czBezelBot{ font-size:7px; }
-  .czBezelTop{ margin-bottom:3px; }
-  .czBezelBot{ margin-top:3px; }
-  .czLcd{ padding:4px 6px 3px; }
   .ctlBar .cbtn{ padding:0 9px; margin-bottom:3px; }
   .ctlBar .cbtn.fsBtn{ padding:0 8px; }
   .ctlBar .fsBtn, .ctlBar .cbtn{ margin-right:4px; }
   .ctlBar .ctlLabel{ margin-right:2px; margin-bottom:3px; }
 }
 @media (min-width:600px){
-  .czBezel{ padding:8px 10px 7px; border-radius:20px; }
-  .czBezelTop, .czBezelBot{ font-size:9px; }
-  .czLcd{ padding:7px 10px 6px; }
   #pane-clock.casio .czLcd{ font-size:16px; }
   #pane-clock.casio.fs-sm .czLcd{ font-size:15px; }
   #pane-clock.casio.fs-lg .czLcd{ font-size:18px; }
@@ -1144,9 +1124,6 @@ body.th-lcd .czLcd .sg.on{ opacity:1; }
   #pane-clock.casio.fs-xl .czMain{ font-size:190px; }
 }
 @media (min-width:900px){
-  .czBezel{ padding:10px 12px 9px; border-radius:22px; }
-  .czBezelTop, .czBezelBot{ font-size:10px; }
-  .czLcd{ padding:8px 12px 7px; }
   #pane-clock.casio .czLcd{ font-size:19px; }
   #pane-clock.casio.fs-sm .czLcd{ font-size:18px; }
   #pane-clock.casio.fs-lg .czLcd{ font-size:21px; }
@@ -1156,7 +1133,7 @@ body.th-lcd .czLcd .sg.on{ opacity:1; }
   #pane-clock.casio.fs-lg .czMain{ font-size:232px; }
   #pane-clock.casio.fs-xl .czMain{ font-size:262px; }
 }
-/* 사파리 주소창이 보이는 짧은 가로 화면(1024×672 등): 설정 줄이 늘어도 베젤이 잘리지 않게 */
+/* 사파리 주소창이 보이는 짧은 가로 화면(1024×672 등): 설정 줄이 늘어도 시계가 잘리지 않게 */
 @media (min-width:900px) and (max-height:720px){
   #pane-clock.casio .czMain{ font-size:150px; }
   #pane-clock.casio.fs-sm .czMain{ font-size:126px; }
@@ -1167,7 +1144,7 @@ body.th-lcd .czLcd .sg.on{ opacity:1; }
   #pane-clock.casio.fs-lg .czLcd{ font-size:18px; }
   #pane-clock.casio.fs-xl .czLcd{ font-size:19px; }
 }
-/* 🖥 전체화면: 카시오 베젤도 숨기지 않고 화면 가득 키운다 */
+/* 🖥 전체화면: 프레임리스 카시오 시계도 숨기지 않고 화면 가득 키운다 */
 #app.fsOn #pane-clock.casio .czWxSlot .wxTemp{ font-size:1.5em; }
 #app.fsOn #pane-clock.casio .czLcd{ font-size:14px; }
 #app.fsOn #pane-clock.casio.fs-sm .czLcd{ font-size:13px; }
@@ -1538,10 +1515,9 @@ body.th-lcd .czLcd .sg.on{ opacity:1; }
           </button>
           <button type="button" id="wxRefresh" class="tSub wxRefresh" aria-label="날씨 새로고침" title="새로고침"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4.5 A7.5 7.5 0 1 1 4.9 9.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M4.6 4.6 L4.9 9.6 L9.9 9.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
-      <!-- ⌚ 카시오 전자시계 모드 (기본 시계를 숨기고 이 베젤을 보여 준다 · 인라인 SVG 7세그먼트) -->
+      <!-- ⌚ 카시오 전자시계 모드 (기본 시계를 숨기고 프레임리스 카시오 시계를 보여 준다 · 인라인 SVG 7세그먼트) -->
       <div id="casioClock" class="czWrap off" role="group" aria-label="카시오 전자시계">
         <div class="czBezel">
-          <div class="czBezelTop"><span>QUARTZ</span><span>DIGITAL</span></div>
           <div class="czLcd">
             <div class="czTopRow">
               <span id="czDay" class="czDay">SUN</span>
@@ -1564,7 +1540,6 @@ body.th-lcd .czLcd .sg.on{ opacity:1; }
               <span id="czWxSlot" class="czWxSlot"></span>
             </div>
           </div>
-          <div class="czBezelBot"><span>CHRONO</span><span>WR</span><span>LIGHT</span></div>
         </div>
       </div>
       </div>
