@@ -163,6 +163,7 @@ body.th-lcd .ddForm{ border-top-color:#697550; }
 .cbtn:active{ opacity:0.65; }
 .ctlGrp{ display:inline-block; vertical-align:top; }
 .ctlNowrap{ white-space:nowrap; }
+.ctlWrap{ white-space:normal; max-width:100%; }
 .ctlLabel{
   display:inline-block; font-size:12px; font-weight:700; letter-spacing:0.04em;
   line-height:44px; vertical-align:top; margin:0 4px 6px 0;
@@ -207,9 +208,11 @@ body.th-lcd .ddForm{ border-top-color:#697550; }
 .ctlBar{
   -webkit-flex-shrink:0; flex-shrink:0;
   background:#050505; border-top:1px solid #1A1A1A;
-  padding:8px 6px 2px; text-align:center;
+  padding:6px 6px 1px; text-align:center;
 }
 .ctlRow{ text-align:center; }
+/* 시계 모양 7종 줄이 늘어도 높이를 조금 아끼도록 설정 바 버튼 아래 여백을 1px 줄인다 */
+.ctlBar .cbtn{ margin-bottom:5px; }
 
 @media (min-width:600px){
   .clockHM{ font-size:168px; letter-spacing:-4px; }
@@ -834,7 +837,7 @@ body.th-white .calCell.calSel .calCellIn{ border-color:#E6E6E6; background:#1E1E
 /* 🌙 시계 탭 */
 #pane-clock.fs-sm .clockHM{ font-size:75.7px; }
 #pane-clock.fs-lg .clockHM{ font-size:96.8px; }
-#pane-clock.fs-xl .clockHM{ font-size:105.6px; }
+#pane-clock.fs-xl .clockHM{ font-size:98px; }
 @media (min-width:600px){
   #pane-clock.fs-sm .clockHM{ font-size:144.5px; }
   #pane-clock.fs-lg .clockHM{ font-size:184.8px; }
@@ -983,39 +986,41 @@ body.th-white .calCell.calSel .calCellIn{ border-color:#E6E6E6; background:#1E1E
 }
 /* 가로 1024×768처럼 높이가 짧은 화면: 시계 숫자를 더 키우면 세로로 잘리므로 확대 폭을 줄인다(12시간제 오전/오후 줄 포함) */
 @media (min-width:900px) and (max-height:820px){
-  #pane-clock.fs-lg .clockHM{ font-size:237px; }
-  #pane-clock.fs-lg .clockSec{ font-size:67.8px; }
+  #pane-clock.fs-lg .clockHM{ font-size:230px; }
+  #pane-clock.fs-lg .clockSec{ font-size:66px; }
   #pane-clock.fs-lg .clockDate{ font-size:24.8px; }
   #pane-clock.fs-lg .clockAmpm{ font-size:26px; }
-  #pane-clock.fs-lg .wxTemp{ font-size:101px; }
+  #pane-clock.fs-lg .wxTemp{ font-size:98px; }
   #pane-clock.fs-lg .wxInfo{ font-size:21.6px; }
-  #pane-clock.fs-xl .clockHM{ font-size:244px; }
-  #pane-clock.fs-xl .clockSec{ font-size:70.4px; }
-  #pane-clock.fs-xl .clockDate{ font-size:26.5px; }
-  #pane-clock.fs-xl .clockAmpm{ font-size:26px; }
-  #pane-clock.fs-xl .wxTemp{ font-size:104px; }
-  #pane-clock.fs-xl .wxInfo{ font-size:23px; }
+  #pane-clock.fs-xl .clockHM{ font-size:236px; }
+  #pane-clock.fs-xl .clockSec{ font-size:68px; }
+  #pane-clock.fs-xl .clockDate{ font-size:25.5px; }
+  #pane-clock.fs-xl .clockAmpm{ font-size:25px; }
+  #pane-clock.fs-xl .wxTemp{ font-size:100px; }
+  #pane-clock.fs-xl .wxInfo{ font-size:22px; }
 }
-/* 사파리 주소창이 보이는 등 높이가 더 짧은 가로 화면(≤720px): 보통·크게·아주 크게 순서를 지키며 시계가 다 보이게 줄임 */
+/* 사파리 주소창이 보이는 등 높이가 더 짧은 가로 화면(≤720px): 보통·크게·아주 크게 순서를 지키며 시계가 다 보이게 줄임
+   (시계 모양 7종 줄이 늘어 높이가 빠듯해진 만큼 iPad 안내 한 줄은 숨김) */
 @media (min-width:900px) and (max-height:720px){
+  .ctlBar .fsTip{ display:none; }
   #pane-clock .clockHM{ font-size:190px; }
   #pane-clock .clockSec{ font-size:54px; }
   #pane-clock .clockDate{ font-size:19px; }
   #pane-clock .clockAmpm{ font-size:22px; }
   #pane-clock .wxTemp{ font-size:80px; }
   #pane-clock .wxInfo{ font-size:17.5px; }
-  #pane-clock.fs-lg .clockHM{ font-size:200px; }
-  #pane-clock.fs-lg .clockSec{ font-size:58px; }
+  #pane-clock.fs-lg .clockHM{ font-size:194px; }
+  #pane-clock.fs-lg .clockSec{ font-size:57px; }
   #pane-clock.fs-lg .clockDate{ font-size:21px; }
   #pane-clock.fs-lg .clockAmpm{ font-size:23px; }
-  #pane-clock.fs-lg .wxTemp{ font-size:86px; }
+  #pane-clock.fs-lg .wxTemp{ font-size:84px; }
   #pane-clock.fs-lg .wxInfo{ font-size:18.5px; }
-  #pane-clock.fs-xl .clockHM{ font-size:204px; }
-  #pane-clock.fs-xl .clockSec{ font-size:59px; }
-  #pane-clock.fs-xl .clockDate{ font-size:21.5px; }
+  #pane-clock.fs-xl .clockHM{ font-size:196px; }
+  #pane-clock.fs-xl .clockSec{ font-size:58px; }
+  #pane-clock.fs-xl .clockDate{ font-size:21px; }
   #pane-clock.fs-xl .clockAmpm{ font-size:21px; }
-  #pane-clock.fs-xl .wxTemp{ font-size:88px; }
-  #pane-clock.fs-xl .wxInfo{ font-size:19px; }
+  #pane-clock.fs-xl .wxTemp{ font-size:87px; }
+  #pane-clock.fs-xl .wxInfo{ font-size:18.5px; }
 }
 /* 좁은 화면(≤599px) 12시간제 아주 크게: 오전/오후 줄까지 넣어도 세로로 잘리지 않게 */
 @media (max-width:599px){
@@ -1106,12 +1111,17 @@ body.th-lcd .czLcd .sg.on{ opacity:1; }
 #pane-clock.casio.fs-sm .czMain{ font-size:54px; }
 #pane-clock.casio.fs-lg .czMain{ font-size:75px; }
 #pane-clock.casio.fs-xl .czMain{ font-size:86px; }
-/* 좁은 화면(≤599px): 설정 바 버튼을 살짝 좁혀 5번째 테마(LCD)까지 한 줄에 들어가게 */
+/* 좁은 화면(≤599px): 설정 바 버튼을 살짝 좁혀 시계 모양 7종까지 깔끔하게 줄바꿈(세로 공간도 아낌) */
 @media (max-width:599px){
-  .ctlBar .cbtn{ padding:0 9px; margin-bottom:3px; }
+  .ctlBar{ padding:4px 6px 0; }
+  .ctlBar .cbtn{ padding:0 9px; margin-bottom:0; }
   .ctlBar .cbtn.fsBtn{ padding:0 8px; }
   .ctlBar .fsBtn, .ctlBar .cbtn{ margin-right:4px; }
-  .ctlBar .ctlLabel{ margin-right:2px; margin-bottom:3px; }
+  .ctlBar .ctlLabel{ margin-right:2px; margin-bottom:0; }
+  .ctlBar .fsTip{ display:none; }
+  /* 좁은 화면에서는 글자 크기를 키워도 설정 바 버튼 글자는 14px 로 유지해 줄 수가 늘지 않게 한다 */
+  #pane-clock.fs-sm .cbtn, #pane-clock.fs-lg .cbtn, #pane-clock.fs-xl .cbtn{ font-size:14px; }
+  #pane-clock.fs-sm .ctlLabel, #pane-clock.fs-lg .ctlLabel, #pane-clock.fs-xl .ctlLabel{ font-size:12px; }
 }
 @media (min-width:600px){
   #pane-clock.casio .czLcd{ font-size:16px; }
@@ -1174,6 +1184,228 @@ body.th-lcd .czLcd .sg.on{ opacity:1; }
   #app.fsOn #pane-clock.casio.fs-lg .czMain{ font-size:285px; }
   #app.fsOn #pane-clock.casio.fs-xl .czMain{ font-size:300px; }
 }
+
+
+/* ================================================================ 🕰 시계 모양 5종 (플립 · 스위스 철도 · 브라운 · 닉시 · 워드)
+   tmpwork/clock-samples.html 의 샘플 5종 디자인을 허브 🌙 시계 탭에 통합한 것.
+   순수 CSS + 인라인 SVG (외부 폰트/CDN 없음, var()/grid/gap/env()/sticky 미사용).
+   각 디자인은 .hkBox 안의 .hkIn(자연 크기 px)을 JS layoutHkClock() 이 -webkit-transform:scale 로 시계 영역에 맞춘다.
+   날씨는 디자인 아래 .hkWxSlot 으로 기존 #wxBox/#wxRow 노드를 옮겨 재사용한다. */
+#flipClock.off, #mondaineClock.off, #braunClock.off, #nixieClock.off, #qlockClock.off{ display:none !important; }
+#pane-clock.flip .clockAmpm, #pane-clock.flip .clockRow, #pane-clock.flip #clockDate,
+#pane-clock.mondaine .clockAmpm, #pane-clock.mondaine .clockRow, #pane-clock.mondaine #clockDate,
+#pane-clock.braun .clockAmpm, #pane-clock.braun .clockRow, #pane-clock.braun #clockDate,
+#pane-clock.nixie .clockAmpm, #pane-clock.nixie .clockRow, #pane-clock.nixie #clockDate,
+#pane-clock.qlock .clockAmpm, #pane-clock.qlock .clockRow, #pane-clock.qlock #clockDate,
+#pane-clock.board .clockAmpm, #pane-clock.board .clockRow, #pane-clock.board #clockDate{ display:none; }
+#pane-clock.flip .clockArea{ background:radial-gradient(ellipse at 50% 42%, #18191D 0%, #0D0E11 54%, #070809 100%); }
+#pane-clock.mondaine .clockArea{ background:radial-gradient(circle at 50% 44%, #272B31 0%, #14161A 48%, #08090B 100%); }
+#pane-clock.braun .clockArea{ background:radial-gradient(circle at 50% 44%, #202021 0%, #131314 50%, #0A0A0B 100%); }
+#pane-clock.nixie .clockArea{ background:radial-gradient(ellipse at 50% 40%, #1F1008 0%, #0E0806 42%, #090605 72%, #060403 100%); }
+#pane-clock.qlock .clockArea{ background:radial-gradient(ellipse at 50% 45%, #1C1A18 0%, #0E0D0C 55%, #070606 100%); }
+.hkClock{ display:block; text-align:center; }
+.hkBox{ position:relative; margin:0 auto; }
+.hkIn{ position:absolute; left:0; top:0; -webkit-transform-origin:0 0; transform-origin:0 0; text-align:center; }
+#flipIn{ width:880px; height:516px; }
+#mondaineIn, #braunIn{ width:600px; height:600px; }
+#nixieIn{ width:1024px; height:504px; }
+#qlockIn{ width:696px; height:574px; }
+.hkFoot{ padding-top:2px; }
+.hkMode{
+  position:absolute; display:inline-block; padding:5px 11px 4px; border-radius:9px;
+  border:1px solid #3B2C12; background:#221907; color:#FFB93E;
+  font-size:12px; font-weight:800; letter-spacing:0.14em; line-height:1.25; white-space:nowrap;
+}
+#mondaineIn .hkMode{ left:14px; top:14px; }
+#braunIn .hkMode{ left:14px; top:14px; }
+#nixieIn .hkMode{ left:16px; top:6px; }
+
+/* 날씨 슬롯(5종 공통 · 기존 #wxBox/#wxRow 재사용) — 디자인 아래 컴팩트 표시 */
+#pane-clock .hkWxSlot{ display:inline-block; }
+#pane-clock .hkWxSlot .wxBox{ margin-top:0; display:inline-block; vertical-align:middle; }
+#pane-clock .hkWxSlot .wxTap{
+  display:-webkit-box; display:-webkit-flex; display:flex;
+  -webkit-box-align:center; -webkit-align-items:center; align-items:center;
+  -webkit-box-pack:center; -webkit-justify-content:center; justify-content:center;
+  min-height:48px; padding:0 10px; text-align:center; line-height:1;
+}
+#pane-clock .hkWxSlot .wxRow{ display:inline-block; line-height:1; white-space:nowrap; }
+#pane-clock .hkWxSlot .wxIcon{ width:30px; height:30px; vertical-align:middle; color:#FFB93E; }
+#pane-clock .hkWxSlot .wxTemp{
+  display:inline-block; font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  font-size:30px; font-weight:700; margin-left:8px; letter-spacing:-0.5px; line-height:1; vertical-align:middle;
+  color:#FFB93E;
+}
+#pane-clock .hkWxSlot .wxInfo{ display:none; }
+#pane-clock .hkWxSlot .wxRefresh{ display:none; }
+#app.fsOn #pane-clock .hkWxSlot .wxBox{ margin-top:0; }
+#app.fsOn #pane-clock .hkWxSlot .wxIcon{ width:30px; height:30px; }
+#app.fsOn #pane-clock .hkWxSlot .wxTemp{ font-size:30px; margin-left:8px; letter-spacing:-0.5px; }
+#app.fsOn #pane-clock .hkWxSlot .wxInfo{ display:none; }
+
+/* ---------------------------------------------------------------- 플립 (레트로 탁상) */
+.flDay{ position:absolute; left:26px; top:18px; font-size:13px; font-weight:800; letter-spacing:0.22em; color:#666A73; }
+.flCorner{ position:absolute; right:24px; top:14px; text-align:right; }
+.flPill{ display:inline-block; padding:5px 11px 4px; margin-left:6px; border-radius:9px; border:1px solid #3B2C12; background:#221907; color:#FFB93E; font-size:12px; font-weight:800; letter-spacing:0.14em; line-height:1.25; vertical-align:top; }
+.flPillDim{ background:transparent; border-color:#2B2D33; color:#7B8089; }
+.flSecRow{ margin-top:10px; line-height:1; }
+.flSecLbl{ display:inline-block; vertical-align:middle; margin-right:9px; font-size:11px; font-weight:800; letter-spacing:0.22em; color:#5F636C; }
+.flRow{
+  position:absolute; left:0; right:0; top:158px;
+  display:-webkit-box; display:-webkit-flex; display:flex;
+  -webkit-box-align:center; -webkit-align-items:center; align-items:center;
+  -webkit-box-pack:center; -webkit-justify-content:center; justify-content:center;
+}
+.flCard{ position:relative; width:392px; height:348px; }
+.flHalf{ position:absolute; left:0; right:0; height:174px; overflow:hidden; }
+.flTopH{ top:0; border-radius:24px 24px 5px 5px;
+  background:-webkit-linear-gradient(top,#2C2D33 0%,#1F2025 100%); background:linear-gradient(180deg,#2C2D33 0%,#1F2025 100%);
+  -webkit-box-shadow:inset 0 1px 0 rgba(255,255,255,0.11), inset 0 -12px 16px rgba(0,0,0,0.30);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.11), inset 0 -12px 16px rgba(0,0,0,0.30); }
+.flBotH{ bottom:0; border-radius:5px 5px 24px 24px;
+  background:-webkit-linear-gradient(top,#1C1D22 0%,#131418 100%); background:linear-gradient(180deg,#1C1D22 0%,#131418 100%);
+  -webkit-box-shadow:inset 0 1px 0 rgba(255,255,255,0.06), inset 0 -10px 14px rgba(0,0,0,0.38);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.06), inset 0 -10px 14px rgba(0,0,0,0.38); }
+.flDig{ position:absolute; left:0; right:0; height:348px; overflow:hidden;
+  display:-webkit-box; display:-webkit-flex; display:flex;
+  -webkit-box-align:center; -webkit-align-items:center; align-items:center;
+  -webkit-box-pack:center; -webkit-justify-content:center; justify-content:center; }
+.flDig span{ display:block; line-height:1; white-space:nowrap; text-align:center;
+  font-family:"Helvetica Neue","Liberation Sans",Helvetica,Arial,sans-serif; font-weight:700; font-size:252px; letter-spacing:-3px; }
+.flDigTop{ top:0; }
+.flDigTop span{ color:#F8F4EA; text-shadow:0 1px 0 rgba(0,0,0,0.35); }
+.flDigBot{ bottom:0; }
+.flDigBot span{ color:#DBD6C9; }
+.flSeam{ position:absolute; left:0; right:0; top:174px; height:4px; margin-top:-2px; background:#060709; z-index:3;
+  -webkit-box-shadow:0 1px 0 rgba(255,255,255,0.10), 0 -1px 0 rgba(0,0,0,0.55); box-shadow:0 1px 0 rgba(255,255,255,0.10), 0 -1px 0 rgba(0,0,0,0.55); }
+.flPin{ position:absolute; top:174px; width:13px; height:42px; margin-top:-21px; z-index:4; border-radius:4px;
+  background:-webkit-linear-gradient(top,#50535D 0%,#23252B 52%,#0F1013 100%); background:linear-gradient(180deg,#50535D 0%,#23252B 52%,#0F1013 100%);
+  -webkit-box-shadow:0 1px 3px rgba(0,0,0,0.75); box-shadow:0 1px 3px rgba(0,0,0,0.75); }
+.flPinL{ left:-6px; }
+.flPinR{ right:-6px; }
+.flColon{ width:60px; text-align:center; }
+.flColon i{ display:block; width:21px; height:21px; border-radius:11px; margin:0 auto; background:#FFB93E; opacity:0.16;
+  -webkit-box-shadow:0 0 18px rgba(255,170,50,0.65); box-shadow:0 0 18px rgba(255,170,50,0.65); }
+.flColon.on i{ opacity:1; }
+.flColon i:first-child{ margin-bottom:48px; }
+.flMini{ position:relative; display:inline-block; vertical-align:middle; width:82px; height:96px; }
+.flMini .flHalf{ height:48px; }
+.flMini .flTopH{ border-radius:12px 12px 3px 3px; }
+.flMini .flBotH{ border-radius:3px 3px 12px 12px; }
+.flMini .flDig{ height:96px; }
+.flMini .flDig span{ font-size:64px; letter-spacing:0; }
+.flMini .flSeam{ top:48px; height:3px; margin-top:-1.5px; }
+.flMini .flPin{ top:48px; width:8px; height:20px; margin-top:-10px; border-radius:2px; }
+.flMini .flPinL{ left:-4px; }
+.flMini .flPinR{ right:-4px; }
+
+/* ---------------------------------------------------------------- 스위스 철도 시계 */
+.mnWrap{ position:absolute; left:30px; top:30px; width:540px; height:540px; }
+.mnGlow{ position:absolute; left:-30px; top:-30px; width:600px; height:600px; border-radius:300px;
+  background:radial-gradient(circle, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.03) 36%, rgba(255,255,255,0) 68%); }
+.mnWrap svg{ position:relative; display:block; width:540px; height:540px; }
+
+/* ---------------------------------------------------------------- 브라운 다이얼 시계 */
+.brWrap{ position:absolute; left:30px; top:30px; width:540px; height:540px; }
+.brGlow{ position:absolute; left:-30px; top:-30px; width:600px; height:600px; border-radius:300px;
+  background:radial-gradient(circle, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 40%, rgba(255,255,255,0) 68%); }
+.brWrap svg{ position:relative; display:block; width:540px; height:540px; }
+
+/* ---------------------------------------------------------------- 닉시 튜브 시계 */
+.nxWrap{ position:absolute; left:0; top:26px; width:1024px; height:474px; }
+.nxWrap svg{ display:block; width:1024px; height:474px; }
+
+/* ---------------------------------------------------------------- 워드 클락 (한글 7×6) */
+.qlBoard{ display:inline-block; padding:24px 30px 14px; border-radius:18px; border:1px solid #2B2622;
+  background:-webkit-linear-gradient(top,#171614 0%,#0E0D0C 100%); background:linear-gradient(180deg,#171614 0%,#0E0D0C 100%);
+  -webkit-box-shadow:0 24px 60px rgba(0,0,0,0.65), inset 0 1px 0 rgba(255,255,255,0.05);
+  box-shadow:0 24px 60px rgba(0,0,0,0.65), inset 0 1px 0 rgba(255,255,255,0.05); text-align:center; }
+.qlRow{ white-space:nowrap; text-align:center; height:84px; }
+.qlCell{ display:inline-block; width:84px; height:84px; line-height:84px; margin:0 3px; vertical-align:top; text-align:center;
+  font-family:"Apple SD Gothic Neo","Nanum Gothic","Malgun Gothic",sans-serif; font-size:48px; font-weight:800; color:#37322C; }
+.qlCell.on{ color:#FFE3B3; text-shadow:0 0 10px rgba(255,190,110,0.85), 0 0 26px rgba(255,150,60,0.5); }
+.qlDots{ margin-top:14px; height:12px; line-height:12px; text-align:center; }
+.qlDot{ display:inline-block; width:10px; height:10px; border-radius:5px; margin:0 8px; vertical-align:top; background:#3A342E; }
+.qlDot.on{ background:#FFD9A0; -webkit-box-shadow:0 0 12px rgba(255,180,90,0.9); box-shadow:0 0 12px rgba(255,180,90,0.9); }
+.qlDot.half{ background:#8E7150; }
+
+
+/* ================================================================ 🕰 시계 모양 8번째: 보드 (딥 슬레이트 대시보드)
+   첨부 사진(2026-12-27) 디자인 재현 — 딥 슬레이트 네이비 바탕 + 라운드 다크 카드.
+   좌상단 큰 시각 + 민트 진행 막대 + 날짜 / 우상단 날씨 카드(#wxBox 데이터·상태 동기화, 탭 시 호평동↔문래동)
+   하단 3칸: D-Day·메모 카드 / 일정 카드(잠금 시 안내만, 해제 시 다가오는 일정 2~3건) / 하루 진행률 링 카드. */
+#pane-clock.board .clockArea{ background:-webkit-linear-gradient(135deg,#192028 0%,#141A21 100%); background:linear-gradient(135deg,#192028 0%,#141A21 100%); }
+#pane-clock.board #clockShift > #wxBox{ display:none; }
+#boardIn{ width:960px; height:520px; }
+.bdTop{ position:absolute; left:24px; top:22px; width:912px; height:232px; }
+.bdTimeCol{ position:absolute; left:0; top:0; width:560px; height:232px; text-align:left; }
+.bdTimeRow{ position:absolute; left:0; top:14px; width:560px; height:132px; white-space:nowrap; }
+.bdHM{ display:inline-block; font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; font-size:132px; font-weight:800; line-height:1; letter-spacing:-4px; color:#EAF0F6; }
+.bdSec{ display:inline-block; font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; font-size:38px; font-weight:700; line-height:1; letter-spacing:-1px; color:#63D5B1; margin-left:8px; }
+.bdBar{ position:absolute; left:4px; top:158px; width:420px; height:8px; border-radius:4px; background:#2C3743; overflow:hidden; }
+.bdBarFill{ display:block; width:0%; height:8px; border-radius:4px; background:#63D5B1; }
+.bdDate{ position:absolute; left:4px; top:180px; font-size:20px; font-weight:700; letter-spacing:0.1em; color:#93A6B8; }
+.bdWxCard{
+  position:absolute; right:0; top:0; width:332px; height:232px; padding:18px 20px;
+  border:1px solid #323E4B; border-radius:16px; background:#232C37;
+  display:block; text-align:left; color:#C6D3DF;
+}
+.bdWxCard:active{ opacity:0.7; }
+.bdWxTop{
+  display:-webkit-box; display:-webkit-flex; display:flex;
+  -webkit-box-align:center; -webkit-align-items:center; align-items:center;
+  -webkit-box-pack:justify; -webkit-justify-content:space-between; justify-content:space-between;
+  height:36px;
+}
+.bdMintBar{ display:inline-block; width:36px; height:5px; border-radius:3px; background:#63D5B1; }
+.bdWxIco{ display:inline-block; width:34px; height:34px; color:#B8C7D6; }
+.bdWxIco svg{ display:block; width:100%; height:100%; }
+.bdWxTemp{ display:block; margin-top:8px; font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; font-size:58px; font-weight:800; line-height:1.05; letter-spacing:-1px; color:#EAF0F6; }
+.bdWxLine1{ display:block; margin-top:10px; font-size:17px; font-weight:700; color:#C6D3DF; line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.bdWxLine2{ display:block; margin-top:4px; font-size:15px; font-weight:600; color:#7F92A5; line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.bdBot{ position:absolute; left:24px; top:270px; width:912px; height:228px; }
+.bdCard{
+  position:absolute; top:0; width:292px; height:228px; padding:18px 18px 14px;
+  border:1px solid #323E4B; border-radius:16px; background:#232C37;
+  display:block; text-align:left; color:#DCE6EF; overflow:hidden;
+}
+button.bdCard:active{ opacity:0.75; }
+.bdMemoCard{ left:0; }
+.bdCalCard{ left:310px; }
+.bdRingCard{ left:620px; }
+.bdCardPlus{ position:absolute; right:18px; top:12px; font-size:26px; font-weight:600; line-height:1; color:#8FA3B5; }
+.bdMemoRow{
+  display:-webkit-box; display:-webkit-flex; display:flex;
+  -webkit-box-align:stretch; align-items:stretch;
+  margin-top:34px;
+}
+.bdMemoRow + .bdMemoRow{ margin-top:16px; }
+.bdRuleMint{ display:block; width:4px; border-radius:2px; background:#63D5B1; margin-right:12px; -webkit-flex-shrink:0; flex-shrink:0; }
+.bdRuleViolet{ display:block; width:4px; border-radius:2px; background:#9B87F5; margin-right:12px; -webkit-flex-shrink:0; flex-shrink:0; }
+.bdLines{ display:block; min-width:0; font-size:18px; font-weight:700; line-height:1.4; color:#DCE6EF; overflow:hidden; }
+.bdLine{ display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.bdLine em{ font-style:normal; font-weight:800; color:#63D5B1; margin-left:6px; }
+.bdMemoText{ max-height:52px; color:#DCE6EF; }
+.bdMuted{ color:#7F92A5; font-weight:600; }
+.bdCalBody{ display:block; width:100%; height:100%; }
+.bdCalLock{ display:block; margin-top:74px; text-align:center; font-size:18px; font-weight:700; color:#93A6B8; line-height:1.45; }
+.bdCalRow{
+  display:-webkit-box; display:-webkit-flex; display:flex;
+  -webkit-box-align:center; -webkit-align-items:center; align-items:center;
+  margin-bottom:12px;
+}
+.bdCalIco{ display:inline-block; width:24px; height:24px; margin-right:12px; color:#63D5B1; -webkit-flex-shrink:0; flex-shrink:0; }
+.bdCalIco svg{ display:block; width:100%; height:100%; }
+.bdCalTxt{ display:block; min-width:0; -webkit-box-flex:1; -webkit-flex:1 1 auto; flex:1 1 auto; }
+.bdCalWhen{ display:block; font-size:14px; font-weight:700; color:#8FA3B5; line-height:1.35; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.bdCalTitle{ display:block; font-size:17px; font-weight:700; color:#DCE6EF; line-height:1.35; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.bdCalMore{ display:block; font-size:14px; font-weight:700; color:#7F92A5; margin-top:2px; }
+.bdRingWrap{ position:relative; width:140px; height:140px; margin:4px auto 0; }
+.bdRingWrap svg{ display:block; width:140px; height:140px; }
+.bdRingPct{ position:absolute; left:0; top:0; width:140px; height:140px; line-height:140px; text-align:center; font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; font-size:30px; font-weight:800; color:#EAF0F6; }
+.bdRingBar{ position:relative; margin:14px 36px 0; height:5px; border-radius:3px; background:#2C3743; overflow:hidden; }
+.bdRingBarFill{ display:block; width:0%; height:5px; border-radius:3px; background:#63D5B1; }
+.bdRingCap{ display:block; margin-top:8px; text-align:center; font-size:14px; font-weight:700; letter-spacing:0.06em; color:#7F92A5; }
 
 /* ⏱ 타이머 탭 */
 #pane-timer.fs-sm .timerDisp{ font-size:72.2px; }
@@ -1542,6 +1774,107 @@ body.th-lcd .czLcd .sg.on{ opacity:1; }
           </div>
         </div>
       </div>
+
+      <!-- 🕰 시계 모양 5종: 플립 (레트로 탁상) -->
+      <div id="flipClock" class="hkClock off" role="img" aria-label="플립 시계">
+        <div class="hkBox" id="flipBox">
+          <div class="hkIn" id="flipIn">
+            <div class="flDay" id="flipDay">SUN · 12.27</div>
+            <div class="flCorner">
+              <div><span class="flPill" id="flipPillAp">PM</span><span class="flPill flPillDim" id="flipPill24">24H</span></div>
+              <div class="flSecRow" id="flipSecRow"><span class="flSecLbl">SEC</span><span class="flMini"><div class="flHalf flTopH"><div class="flDig flDigTop"><span id="flipST">00</span></div></div><div class="flHalf flBotH"><div class="flDig flDigBot"><span id="flipSB">00</span></div></div><span class="flSeam"></span><span class="flPin flPinL"></span><span class="flPin flPinR"></span></span></div>
+            </div>
+            <div class="flRow">
+              <div class="flCard"><div class="flHalf flTopH"><div class="flDig flDigTop"><span id="flipHT">--</span></div></div><div class="flHalf flBotH"><div class="flDig flDigBot"><span id="flipHB">--</span></div></div><span class="flSeam"></span><span class="flPin flPinL"></span><span class="flPin flPinR"></span></div>
+              <div class="flColon" id="flipColon"><i></i><i></i></div>
+              <div class="flCard"><div class="flHalf flTopH"><div class="flDig flDigTop"><span id="flipMT">--</span></div></div><div class="flHalf flBotH"><div class="flDig flDigBot"><span id="flipMB">--</span></div></div><span class="flSeam"></span><span class="flPin flPinL"></span><span class="flPin flPinR"></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="hkFoot" id="flipFoot"><span id="flipWxSlot" class="hkWxSlot"></span></div>
+      </div>
+
+      <!-- 🕰 시계 모양 5종: 스위스 철도 (화이트 다이얼 · 빨간 원반 초침) -->
+      <div id="mondaineClock" class="hkClock off" role="img" aria-label="스위스 철도 시계">
+        <div class="hkBox" id="mondaineBox">
+          <div class="hkIn" id="mondaineIn">
+            <div class="mnWrap"><div class="mnGlow"></div><svg viewBox="0 0 600 600" width="540" height="540" aria-hidden="true" focusable="false"><defs><radialGradient id="mnFace" cx="50%" cy="32%" r="78%"><stop offset="0" stop-color="#FCFBF8"/><stop offset="0.55" stop-color="#F6F4EF"/><stop offset="1" stop-color="#EAE7DF"/></radialGradient><radialGradient id="mnRim" cx="50%" cy="8%" r="95%"><stop offset="0" stop-color="#4C5057"/><stop offset="0.5" stop-color="#1F2125"/><stop offset="1" stop-color="#0A0B0D"/></radialGradient></defs><circle cx="300" cy="300" r="294" fill="url(#mnRim)"/><circle cx="300" cy="300" r="287" fill="#0A0B0C"/><circle cx="300" cy="300" r="279" fill="#101113"/><circle cx="300" cy="300" r="267" fill="url(#mnFace)"/><circle cx="300" cy="300" r="273" fill="none" stroke="#101113" stroke-width="12"/><line x1="300" y1="40" x2="300" y2="64" stroke="#111214" stroke-width="5.5" transform="rotate(0 300 300)"/><line x1="300" y1="40" x2="300" y2="54" stroke="#111214" stroke-width="3" transform="rotate(6 300 300)"/><line x1="300" y1="40" x2="300" y2="54" stroke="#111214" stroke-width="3" transform="rotate(12 300 300)"/><line x1="300" y1="40" x2="300" y2="54" stroke="#111214" stroke-width="3" transform="rotate(18 300 300)"/><line x1="300" y1="40" x2="300" y2="54" stroke="#111214" stroke-width="3" transform="rotate(24 300 300)"/><line x1="300" y1="40" x2="300" y2="64" stroke="#111214" stroke-width="5.5" transform="rotate(30 300 300)"/><line x1="300" y1="40" x2="300" y2="54" stroke="#111214" stroke-width="3" transform="rotate(36 300 300)"/><line x1="300" y1="40" x2="300" y2="54" stroke="#111214" stroke-width="3" transform="rotate(42 300 300)"/><line x1="300" y1="40" x2="300" y2="54" stroke="#111214" stroke-width="3" transform="rotate(48 300 300)"/><line x1="300" y1="40" x2="300" y2="54" stroke="#111214" stroke-width="3" transform="rotate(54 300 300)"/><line x1="300" y1="40" x2="300" y2="64" stroke="#111214" stroke-width="5.5" transform="rotate(60 300 300)"/><line x1="300" y1="40" x2="300" y2="54" stroke="#111214" stroke-width="3" transform="rotate(66 300 300)"/><line x1="300" y1="40" x2="300" y2="54" stroke="#111214" stroke-width="3" transform="rotate(72 300 300)"/><line x1="300" y1="40" x2="300" y2="54" stroke="#111214" stroke-width="3" transform="rotate(78 300 300)"/><line x1="300" y1="40" x2="300" y2="54" stroke="#111214" stroke-width="3" transform="rotate(84 300 300)"/><line x1="300" y1="40" x2="300" y2="64" stroke="#111214" stroke-width="5.5" transform="rotate(90 300 300)"/><line x1="300" y1="40" x2="300" y2="54" stroke="#111214" stroke-width="3" transform="rotate(96 300 300)"/><line x1="300" y1="40" x2="300" y2="54" stroke="#111214" stroke-width="3" transform="rotate(102 300 300)"/><line x1="300" y1="40" x2="300" y2="54" stroke="#111214" stroke-width="3" transform="rotate(108 300 300)"/><line x1="300" y1="40" x2="300" y2="54" stroke="#111214" stroke-width="3" transform="rotate(114 300 300)"/><line x1="300" y1="40" x2="300" y2="64" stroke="#111214" stroke-width="5.5" transform="rotate(120 300 300)"/><line x1="300" y1="40" x2="300" y2="54" stroke="#111214" stroke-width="3" transform="rotate(126 300 300)"/><line x1="300" y1="40" x2="300" y2="54" stroke="#111214" stroke-width="3" transform="rotate(132 300 300)"/><line x1="300" y1="40" x2="300" y2="54" stroke="#111214" stroke-width="3" transform="rotate(138 300 300)"/><line x1="300" y1="40" x2="300" y2="54" stroke="#111214" stroke-width="3" transform="rotate(144 300 300)"/><line x1="300" y1="40" x2="300" y2="64" stroke="#111214" stroke-width="5.5" transform="rotate(150 300 300)"/><line x1="300" y1="40" x2="300" y2="54" stroke="#111214" stroke-width="3" transform="rotate(156 300 300)"/><line x1="300" y1="40" x2="300" y2="54" stroke="#111214" stroke-width="3" transform="rotate(162 300 300)"/><line x1="300" y1="40" x2="300" y2="54" stroke="#111214" stroke-width="3" transform="rotate(168 300 300)"/><line x1="300" y1="40" x2="300" y2="54" stroke="#111214" stroke-width="3" transform="rotate(174 300 300)"/><line x1="300" y1="40" x2="300" y2="64" stroke="#111214" stroke-width="5.5" transform="rotate(180 300 300)"/><line x1="300" y1="40" x2="300" y2="54" stroke="#111214" stroke-width="3" transform="rotate(186 300 300)"/><line x1="300" y1="40" x2="300" y2="54" stroke="#111214" stroke-width="3" transform="rotate(192 300 300)"/><line x1="300" y1="40" x2="300" y2="54" stroke="#111214" stroke-width="3" transform="rotate(198 300 300)"/><line x1="300" y1="40" x2="300" y2="54" stroke="#111214" stroke-width="3" transform="rotate(204 300 300)"/><line x1="300" y1="40" x2="300" y2="64" stroke="#111214" stroke-width="5.5" transform="rotate(210 300 300)"/><line x1="300" y1="40" x2="300" y2="54" stroke="#111214" stroke-width="3" transform="rotate(216 300 300)"/><line x1="300" y1="40" x2="300" y2="54" stroke="#111214" stroke-width="3" transform="rotate(222 300 300)"/><line x1="300" y1="40" x2="300" y2="54" stroke="#111214" stroke-width="3" transform="rotate(228 300 300)"/><line x1="300" y1="40" x2="300" y2="54" stroke="#111214" stroke-width="3" transform="rotate(234 300 300)"/><line x1="300" y1="40" x2="300" y2="64" stroke="#111214" stroke-width="5.5" transform="rotate(240 300 300)"/><line x1="300" y1="40" x2="300" y2="54" stroke="#111214" stroke-width="3" transform="rotate(246 300 300)"/><line x1="300" y1="40" x2="300" y2="54" stroke="#111214" stroke-width="3" transform="rotate(252 300 300)"/><line x1="300" y1="40" x2="300" y2="54" stroke="#111214" stroke-width="3" transform="rotate(258 300 300)"/><line x1="300" y1="40" x2="300" y2="54" stroke="#111214" stroke-width="3" transform="rotate(264 300 300)"/><line x1="300" y1="40" x2="300" y2="64" stroke="#111214" stroke-width="5.5" transform="rotate(270 300 300)"/><line x1="300" y1="40" x2="300" y2="54" stroke="#111214" stroke-width="3" transform="rotate(276 300 300)"/><line x1="300" y1="40" x2="300" y2="54" stroke="#111214" stroke-width="3" transform="rotate(282 300 300)"/><line x1="300" y1="40" x2="300" y2="54" stroke="#111214" stroke-width="3" transform="rotate(288 300 300)"/><line x1="300" y1="40" x2="300" y2="54" stroke="#111214" stroke-width="3" transform="rotate(294 300 300)"/><line x1="300" y1="40" x2="300" y2="64" stroke="#111214" stroke-width="5.5" transform="rotate(300 300 300)"/><line x1="300" y1="40" x2="300" y2="54" stroke="#111214" stroke-width="3" transform="rotate(306 300 300)"/><line x1="300" y1="40" x2="300" y2="54" stroke="#111214" stroke-width="3" transform="rotate(312 300 300)"/><line x1="300" y1="40" x2="300" y2="54" stroke="#111214" stroke-width="3" transform="rotate(318 300 300)"/><line x1="300" y1="40" x2="300" y2="54" stroke="#111214" stroke-width="3" transform="rotate(324 300 300)"/><line x1="300" y1="40" x2="300" y2="64" stroke="#111214" stroke-width="5.5" transform="rotate(330 300 300)"/><line x1="300" y1="40" x2="300" y2="54" stroke="#111214" stroke-width="3" transform="rotate(336 300 300)"/><line x1="300" y1="40" x2="300" y2="54" stroke="#111214" stroke-width="3" transform="rotate(342 300 300)"/><line x1="300" y1="40" x2="300" y2="54" stroke="#111214" stroke-width="3" transform="rotate(348 300 300)"/><line x1="300" y1="40" x2="300" y2="54" stroke="#111214" stroke-width="3" transform="rotate(354 300 300)"/><rect x="289" y="74" width="22" height="60" rx="2" fill="#101113" transform="rotate(30 300 300)"/><rect x="289" y="74" width="22" height="60" rx="2" fill="#101113" transform="rotate(60 300 300)"/><rect x="289" y="74" width="22" height="60" rx="2" fill="#101113" transform="rotate(90 300 300)"/><rect x="289" y="74" width="22" height="60" rx="2" fill="#101113" transform="rotate(120 300 300)"/><rect x="289" y="74" width="22" height="60" rx="2" fill="#101113" transform="rotate(150 300 300)"/><rect x="289" y="74" width="22" height="60" rx="2" fill="#101113" transform="rotate(180 300 300)"/><rect x="289" y="74" width="22" height="60" rx="2" fill="#101113" transform="rotate(210 300 300)"/><rect x="289" y="74" width="22" height="60" rx="2" fill="#101113" transform="rotate(240 300 300)"/><rect x="289" y="74" width="22" height="60" rx="2" fill="#101113" transform="rotate(270 300 300)"/><rect x="289" y="74" width="22" height="60" rx="2" fill="#101113" transform="rotate(300 300 300)"/><rect x="289" y="74" width="22" height="60" rx="2" fill="#101113" transform="rotate(330 300 300)"/><rect x="289" y="74" width="22" height="60" rx="2" fill="#101113" transform="rotate(360 300 300)"/><g id="mnHour" transform="rotate(0 300 300)"><rect x="286" y="146" width="28" height="154" rx="3" fill="#111214"/></g><g id="mnMin" transform="rotate(0 300 300)"><rect x="291" y="52" width="18" height="248" rx="3" fill="#111214"/></g><g id="mnSec" transform="rotate(0 300 300)"><rect x="296" y="44" width="8" height="300" fill="#E1251B"/><circle cx="300" cy="100" r="25" fill="#E1251B"/><circle cx="300" cy="344" r="12" fill="#E1251B"/></g><circle cx="300" cy="300" r="15" fill="#111214"/><circle cx="300" cy="300" r="7" fill="#E1251B"/></svg></div>
+            <span class="hkMode" id="mnMode">24H</span>
+          </div>
+        </div>
+        <div class="hkFoot" id="mondaineFoot"><span id="mondaineWxSlot" class="hkWxSlot"></span></div>
+      </div>
+
+      <!-- 🕰 시계 모양 5종: 브라운 (무광 다크 다이얼 · 노란 초침 · 날짜 창) -->
+      <div id="braunClock" class="hkClock off" role="img" aria-label="브라운 다이얼 시계">
+        <div class="hkBox" id="braunBox">
+          <div class="hkIn" id="braunIn">
+            <div class="brWrap"><div class="brGlow"></div><svg viewBox="0 0 600 600" width="540" height="540" aria-hidden="true" focusable="false"><defs><radialGradient id="brFace" cx="50%" cy="38%" r="72%"><stop offset="0" stop-color="#24262A"/><stop offset="0.62" stop-color="#191A1C"/><stop offset="1" stop-color="#101112"/></radialGradient><linearGradient id="brRim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#383B3F"/><stop offset="0.5" stop-color="#1B1C1E"/><stop offset="1" stop-color="#09090A"/></linearGradient></defs><circle cx="300" cy="300" r="294" fill="url(#brRim)"/><circle cx="300" cy="300" r="286" fill="#0B0C0D"/><circle cx="300" cy="300" r="279" fill="url(#brFace)"/><circle cx="300" cy="300" r="278" fill="none" stroke="#3B3E42" stroke-width="2"/><line x1="300" y1="34" x2="300" y2="61" stroke="#F1F2EE" stroke-opacity="0.92" stroke-width="3.5" transform="rotate(0 300 300)"/><line x1="300" y1="39" x2="300" y2="49" stroke="#F1F2EE" stroke-opacity="0.42" stroke-width="2" transform="rotate(6 300 300)"/><line x1="300" y1="39" x2="300" y2="49" stroke="#F1F2EE" stroke-opacity="0.42" stroke-width="2" transform="rotate(12 300 300)"/><line x1="300" y1="39" x2="300" y2="49" stroke="#F1F2EE" stroke-opacity="0.42" stroke-width="2" transform="rotate(18 300 300)"/><line x1="300" y1="39" x2="300" y2="49" stroke="#F1F2EE" stroke-opacity="0.42" stroke-width="2" transform="rotate(24 300 300)"/><line x1="300" y1="34" x2="300" y2="61" stroke="#F1F2EE" stroke-opacity="0.92" stroke-width="3.5" transform="rotate(30 300 300)"/><line x1="300" y1="39" x2="300" y2="49" stroke="#F1F2EE" stroke-opacity="0.42" stroke-width="2" transform="rotate(36 300 300)"/><line x1="300" y1="39" x2="300" y2="49" stroke="#F1F2EE" stroke-opacity="0.42" stroke-width="2" transform="rotate(42 300 300)"/><line x1="300" y1="39" x2="300" y2="49" stroke="#F1F2EE" stroke-opacity="0.42" stroke-width="2" transform="rotate(48 300 300)"/><line x1="300" y1="39" x2="300" y2="49" stroke="#F1F2EE" stroke-opacity="0.42" stroke-width="2" transform="rotate(54 300 300)"/><line x1="300" y1="34" x2="300" y2="61" stroke="#F1F2EE" stroke-opacity="0.92" stroke-width="3.5" transform="rotate(60 300 300)"/><line x1="300" y1="39" x2="300" y2="49" stroke="#F1F2EE" stroke-opacity="0.42" stroke-width="2" transform="rotate(66 300 300)"/><line x1="300" y1="39" x2="300" y2="49" stroke="#F1F2EE" stroke-opacity="0.42" stroke-width="2" transform="rotate(72 300 300)"/><line x1="300" y1="39" x2="300" y2="49" stroke="#F1F2EE" stroke-opacity="0.42" stroke-width="2" transform="rotate(78 300 300)"/><line x1="300" y1="39" x2="300" y2="49" stroke="#F1F2EE" stroke-opacity="0.42" stroke-width="2" transform="rotate(84 300 300)"/><line x1="300" y1="34" x2="300" y2="61" stroke="#F1F2EE" stroke-opacity="0.92" stroke-width="3.5" transform="rotate(90 300 300)"/><line x1="300" y1="39" x2="300" y2="49" stroke="#F1F2EE" stroke-opacity="0.42" stroke-width="2" transform="rotate(96 300 300)"/><line x1="300" y1="39" x2="300" y2="49" stroke="#F1F2EE" stroke-opacity="0.42" stroke-width="2" transform="rotate(102 300 300)"/><line x1="300" y1="39" x2="300" y2="49" stroke="#F1F2EE" stroke-opacity="0.42" stroke-width="2" transform="rotate(108 300 300)"/><line x1="300" y1="39" x2="300" y2="49" stroke="#F1F2EE" stroke-opacity="0.42" stroke-width="2" transform="rotate(114 300 300)"/><line x1="300" y1="34" x2="300" y2="61" stroke="#F1F2EE" stroke-opacity="0.92" stroke-width="3.5" transform="rotate(120 300 300)"/><line x1="300" y1="39" x2="300" y2="49" stroke="#F1F2EE" stroke-opacity="0.42" stroke-width="2" transform="rotate(126 300 300)"/><line x1="300" y1="39" x2="300" y2="49" stroke="#F1F2EE" stroke-opacity="0.42" stroke-width="2" transform="rotate(132 300 300)"/><line x1="300" y1="39" x2="300" y2="49" stroke="#F1F2EE" stroke-opacity="0.42" stroke-width="2" transform="rotate(138 300 300)"/><line x1="300" y1="39" x2="300" y2="49" stroke="#F1F2EE" stroke-opacity="0.42" stroke-width="2" transform="rotate(144 300 300)"/><line x1="300" y1="34" x2="300" y2="61" stroke="#F1F2EE" stroke-opacity="0.92" stroke-width="3.5" transform="rotate(150 300 300)"/><line x1="300" y1="39" x2="300" y2="49" stroke="#F1F2EE" stroke-opacity="0.42" stroke-width="2" transform="rotate(156 300 300)"/><line x1="300" y1="39" x2="300" y2="49" stroke="#F1F2EE" stroke-opacity="0.42" stroke-width="2" transform="rotate(162 300 300)"/><line x1="300" y1="39" x2="300" y2="49" stroke="#F1F2EE" stroke-opacity="0.42" stroke-width="2" transform="rotate(168 300 300)"/><line x1="300" y1="39" x2="300" y2="49" stroke="#F1F2EE" stroke-opacity="0.42" stroke-width="2" transform="rotate(174 300 300)"/><line x1="300" y1="34" x2="300" y2="61" stroke="#F1F2EE" stroke-opacity="0.92" stroke-width="3.5" transform="rotate(180 300 300)"/><line x1="300" y1="39" x2="300" y2="49" stroke="#F1F2EE" stroke-opacity="0.42" stroke-width="2" transform="rotate(186 300 300)"/><line x1="300" y1="39" x2="300" y2="49" stroke="#F1F2EE" stroke-opacity="0.42" stroke-width="2" transform="rotate(192 300 300)"/><line x1="300" y1="39" x2="300" y2="49" stroke="#F1F2EE" stroke-opacity="0.42" stroke-width="2" transform="rotate(198 300 300)"/><line x1="300" y1="39" x2="300" y2="49" stroke="#F1F2EE" stroke-opacity="0.42" stroke-width="2" transform="rotate(204 300 300)"/><line x1="300" y1="34" x2="300" y2="61" stroke="#F1F2EE" stroke-opacity="0.92" stroke-width="3.5" transform="rotate(210 300 300)"/><line x1="300" y1="39" x2="300" y2="49" stroke="#F1F2EE" stroke-opacity="0.42" stroke-width="2" transform="rotate(216 300 300)"/><line x1="300" y1="39" x2="300" y2="49" stroke="#F1F2EE" stroke-opacity="0.42" stroke-width="2" transform="rotate(222 300 300)"/><line x1="300" y1="39" x2="300" y2="49" stroke="#F1F2EE" stroke-opacity="0.42" stroke-width="2" transform="rotate(228 300 300)"/><line x1="300" y1="39" x2="300" y2="49" stroke="#F1F2EE" stroke-opacity="0.42" stroke-width="2" transform="rotate(234 300 300)"/><line x1="300" y1="34" x2="300" y2="61" stroke="#F1F2EE" stroke-opacity="0.92" stroke-width="3.5" transform="rotate(240 300 300)"/><line x1="300" y1="39" x2="300" y2="49" stroke="#F1F2EE" stroke-opacity="0.42" stroke-width="2" transform="rotate(246 300 300)"/><line x1="300" y1="39" x2="300" y2="49" stroke="#F1F2EE" stroke-opacity="0.42" stroke-width="2" transform="rotate(252 300 300)"/><line x1="300" y1="39" x2="300" y2="49" stroke="#F1F2EE" stroke-opacity="0.42" stroke-width="2" transform="rotate(258 300 300)"/><line x1="300" y1="39" x2="300" y2="49" stroke="#F1F2EE" stroke-opacity="0.42" stroke-width="2" transform="rotate(264 300 300)"/><line x1="300" y1="34" x2="300" y2="61" stroke="#F1F2EE" stroke-opacity="0.92" stroke-width="3.5" transform="rotate(270 300 300)"/><line x1="300" y1="39" x2="300" y2="49" stroke="#F1F2EE" stroke-opacity="0.42" stroke-width="2" transform="rotate(276 300 300)"/><line x1="300" y1="39" x2="300" y2="49" stroke="#F1F2EE" stroke-opacity="0.42" stroke-width="2" transform="rotate(282 300 300)"/><line x1="300" y1="39" x2="300" y2="49" stroke="#F1F2EE" stroke-opacity="0.42" stroke-width="2" transform="rotate(288 300 300)"/><line x1="300" y1="39" x2="300" y2="49" stroke="#F1F2EE" stroke-opacity="0.42" stroke-width="2" transform="rotate(294 300 300)"/><line x1="300" y1="34" x2="300" y2="61" stroke="#F1F2EE" stroke-opacity="0.92" stroke-width="3.5" transform="rotate(300 300 300)"/><line x1="300" y1="39" x2="300" y2="49" stroke="#F1F2EE" stroke-opacity="0.42" stroke-width="2" transform="rotate(306 300 300)"/><line x1="300" y1="39" x2="300" y2="49" stroke="#F1F2EE" stroke-opacity="0.42" stroke-width="2" transform="rotate(312 300 300)"/><line x1="300" y1="39" x2="300" y2="49" stroke="#F1F2EE" stroke-opacity="0.42" stroke-width="2" transform="rotate(318 300 300)"/><line x1="300" y1="39" x2="300" y2="49" stroke="#F1F2EE" stroke-opacity="0.42" stroke-width="2" transform="rotate(324 300 300)"/><line x1="300" y1="34" x2="300" y2="61" stroke="#F1F2EE" stroke-opacity="0.92" stroke-width="3.5" transform="rotate(330 300 300)"/><line x1="300" y1="39" x2="300" y2="49" stroke="#F1F2EE" stroke-opacity="0.42" stroke-width="2" transform="rotate(336 300 300)"/><line x1="300" y1="39" x2="300" y2="49" stroke="#F1F2EE" stroke-opacity="0.42" stroke-width="2" transform="rotate(342 300 300)"/><line x1="300" y1="39" x2="300" y2="49" stroke="#F1F2EE" stroke-opacity="0.42" stroke-width="2" transform="rotate(348 300 300)"/><line x1="300" y1="39" x2="300" y2="49" stroke="#F1F2EE" stroke-opacity="0.42" stroke-width="2" transform="rotate(354 300 300)"/><text x="401" y="141.16" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="46" font-weight="500" fill="#F1F2EE">1</text><text x="474.94" y="215.1" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="46" font-weight="500" fill="#F1F2EE">2</text><text x="502" y="316.1" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="46" font-weight="500" fill="#F1F2EE">3</text><text x="474.94" y="417.1" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="46" font-weight="500" fill="#F1F2EE">4</text><text x="401" y="491.04" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="46" font-weight="500" fill="#F1F2EE">5</text><text x="300" y="518.1" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="46" font-weight="500" fill="#F1F2EE">6</text><text x="199" y="491.04" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="46" font-weight="500" fill="#F1F2EE">7</text><text x="125.06" y="417.1" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="46" font-weight="500" fill="#F1F2EE">8</text><text x="98" y="316.1" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="46" font-weight="500" fill="#F1F2EE">9</text><text x="125.06" y="215.1" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="46" font-weight="500" fill="#F1F2EE">10</text><text x="199" y="141.16" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="46" font-weight="500" fill="#F1F2EE">11</text><text x="300" y="114.1" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="46" font-weight="500" fill="#F1F2EE">12</text><rect x="242" y="404" width="116" height="32" rx="3" fill="#0B0C0D" stroke="#34373B" stroke-width="1.4"/><text id="brDate" x="300" y="426" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" letter-spacing="3" fill="#EDEEE9">SUN 27</text><g id="brHour" transform="rotate(0 300 300)"><rect x="292" y="166" width="16" height="134" rx="2" fill="#F2F3EF"/></g><g id="brMin" transform="rotate(0 300 300)"><rect x="295" y="76" width="10" height="224" rx="2" fill="#F2F3EF"/></g><g id="brSec" transform="rotate(0 300 300)"><rect x="297.5" y="52" width="5" height="300" fill="#F2C200"/><circle cx="300" cy="114" r="9" fill="#F2C200"/><circle cx="300" cy="346" r="6" fill="#F2C200"/></g><circle cx="300" cy="300" r="11" fill="#0D0E0F"/><circle cx="300" cy="300" r="4" fill="#F2C200"/></svg></div>
+            <span class="hkMode" id="brMode">24H</span>
+          </div>
+        </div>
+        <div class="hkFoot" id="braunFoot"><span id="braunWxSlot" class="hkWxSlot"></span></div>
+      </div>
+
+      <!-- 🕰 시계 모양 5종: 닉시 튜브 (유리관 6개 · 네온 주황 숫자) -->
+      <div id="nixieClock" class="hkClock off" role="img" aria-label="닉시 튜브 시계">
+        <div class="hkBox" id="nixieBox">
+          <div class="hkIn" id="nixieIn">
+            <div class="nxWrap"><svg viewBox="0 0 1024 474" width="1024" height="474" aria-hidden="true" focusable="false"><defs><linearGradient id="nxGlass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.10"/><stop offset="0.14" stop-color="#FFFFFF" stop-opacity="0.03"/><stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.012"/><stop offset="0.84" stop-color="#FFC08A" stop-opacity="0.05"/><stop offset="1" stop-color="#FFE2C6" stop-opacity="0.13"/></linearGradient><pattern id="nxMesh" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 7 L7 0 M-1 1 L1 -1 M6 8 L8 6" fill="none" stroke="#E09A55" stroke-width="0.7" stroke-opacity="0.55"/></pattern><linearGradient id="nxBase" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A2E1B"/><stop offset="0.35" stop-color="#2A1A0F"/><stop offset="1" stop-color="#100906"/></linearGradient><linearGradient id="nxCore" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF4DE"/><stop offset="0.4" stop-color="#FFC57A"/><stop offset="0.8" stop-color="#FF9A3E"/><stop offset="1" stop-color="#FF7A18"/></linearGradient><radialGradient id="nxGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FF8A2A" stop-opacity="0.5"/><stop offset="0.55" stop-color="#FF7A18" stop-opacity="0.2"/><stop offset="1" stop-color="#FF7A18" stop-opacity="0"/></radialGradient><radialGradient id="nxRefl" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FF7A18" stop-opacity="0.3"/><stop offset="1" stop-color="#FF7A18" stop-opacity="0"/></radialGradient><filter id="nxB15" x="-120%" y="-120%" width="340%" height="340%"><feGaussianBlur stdDeviation="15"/></filter><filter id="nxB8" x="-90%" y="-90%" width="280%" height="280%"><feGaussianBlur stdDeviation="8"/></filter><filter id="nxB3" x="-70%" y="-70%" width="240%" height="240%"><feGaussianBlur stdDeviation="2.6"/></filter></defs><ellipse cx="512" cy="230" rx="470" ry="200" fill="url(#nxGlow)" opacity="0.7"/><g id="nxT0" transform="translate(36 0)"><ellipse cx="66" cy="205" rx="74" ry="150" fill="url(#nxGlow)"/><ellipse cx="66" cy="446" rx="56" ry="16" fill="url(#nxRefl)"/><path d="M 66 6 C 29 6 12 29 12 62 L 12 340 C 12 356 22 366 36 372 L 96 372 C 110 366 120 356 120 340 L 120 62 C 120 29 103 6 66 6 Z" fill="url(#nxGlass)" stroke="#FFE2C4" stroke-opacity="0.24" stroke-width="1.5"/><rect x="19" y="70" width="94" height="266" fill="url(#nxMesh)" opacity="0.85"/><path d="M 30 80 C 24 88 22 100 22 114 L 22 322" fill="none" stroke="#FFFFFF" stroke-opacity="0.15" stroke-width="7" stroke-linecap="round"/><path d="M 44 30 C 54 22 72 20 84 24" fill="none" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="4" stroke-linecap="round"/><text class="nxGhost" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" fill="#FF9A55" fill-opacity="0.095">0</text><text class="nxGhost" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" fill="#FF9A55" fill-opacity="0.095">1</text><text class="nxGhost" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" fill="#FF9A55" fill-opacity="0.095">2</text><text class="nxGhost" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" fill="#FF9A55" fill-opacity="0.095">3</text><text class="nxGhost" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" fill="#FF9A55" fill-opacity="0.095">4</text><text class="nxGhost" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" fill="#FF9A55" fill-opacity="0.095">5</text><text class="nxGhost" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" fill="#FF9A55" fill-opacity="0.095">6</text><text class="nxGhost" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" fill="#FF9A55" fill-opacity="0.095">7</text><text class="nxGhost" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" fill="#FF9A55" fill-opacity="0.095">8</text><text class="nxGhost" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" fill="#FF9A55" fill-opacity="0.095">9</text><ellipse cx="66" cy="200" rx="42" ry="66" fill="url(#nxGlow)"/><text class="nxLit" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" font-weight="500" fill="#FF6A00" fill-opacity="0.62" filter="url(#nxB15)">0</text><text class="nxLit" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" font-weight="500" fill="#FF7A18" fill-opacity="0.92" filter="url(#nxB8)">0</text><text class="nxLit" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" font-weight="500" fill="#FF9838" fill-opacity="0.96" filter="url(#nxB3)">0</text><text class="nxLit" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" font-weight="500" fill="url(#nxCore)" stroke="#FFE9C6" stroke-opacity="0.45" stroke-width="1.2">0</text><line x1="66" y1="298" x2="66" y2="360" stroke="#FF7A18" stroke-opacity="0.28" stroke-width="1.6"/><rect x="22" y="364" width="88" height="48" rx="8" fill="url(#nxBase)"/><rect x="17" y="359" width="98" height="9" rx="4.5" fill="#563319"/><rect x="22" y="372" width="88" height="3.5" fill="#D18E4C" fill-opacity="0.9"/><rect x="22" y="397" width="88" height="3" fill="#A6662C" fill-opacity="0.75"/><rect x="33" y="411" width="5" height="11" rx="1" fill="#8A5A30" fill-opacity="0.8"/><rect x="47" y="411" width="5" height="11" rx="1" fill="#8A5A30" fill-opacity="0.8"/><rect x="61" y="411" width="5" height="11" rx="1" fill="#8A5A30" fill-opacity="0.8"/><rect x="75" y="411" width="5" height="11" rx="1" fill="#8A5A30" fill-opacity="0.8"/><rect x="89" y="411" width="5" height="11" rx="1" fill="#8A5A30" fill-opacity="0.8"/></g><g id="nxT1" transform="translate(184 0)"><ellipse cx="66" cy="205" rx="74" ry="150" fill="url(#nxGlow)"/><ellipse cx="66" cy="446" rx="56" ry="16" fill="url(#nxRefl)"/><path d="M 66 6 C 29 6 12 29 12 62 L 12 340 C 12 356 22 366 36 372 L 96 372 C 110 366 120 356 120 340 L 120 62 C 120 29 103 6 66 6 Z" fill="url(#nxGlass)" stroke="#FFE2C4" stroke-opacity="0.24" stroke-width="1.5"/><rect x="19" y="70" width="94" height="266" fill="url(#nxMesh)" opacity="0.85"/><path d="M 30 80 C 24 88 22 100 22 114 L 22 322" fill="none" stroke="#FFFFFF" stroke-opacity="0.15" stroke-width="7" stroke-linecap="round"/><path d="M 44 30 C 54 22 72 20 84 24" fill="none" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="4" stroke-linecap="round"/><text class="nxGhost" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" fill="#FF9A55" fill-opacity="0.095">0</text><text class="nxGhost" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" fill="#FF9A55" fill-opacity="0.095">1</text><text class="nxGhost" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" fill="#FF9A55" fill-opacity="0.095">2</text><text class="nxGhost" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" fill="#FF9A55" fill-opacity="0.095">3</text><text class="nxGhost" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" fill="#FF9A55" fill-opacity="0.095">4</text><text class="nxGhost" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" fill="#FF9A55" fill-opacity="0.095">5</text><text class="nxGhost" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" fill="#FF9A55" fill-opacity="0.095">6</text><text class="nxGhost" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" fill="#FF9A55" fill-opacity="0.095">7</text><text class="nxGhost" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" fill="#FF9A55" fill-opacity="0.095">8</text><text class="nxGhost" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" fill="#FF9A55" fill-opacity="0.095">9</text><ellipse cx="66" cy="200" rx="42" ry="66" fill="url(#nxGlow)"/><text class="nxLit" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" font-weight="500" fill="#FF6A00" fill-opacity="0.62" filter="url(#nxB15)">0</text><text class="nxLit" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" font-weight="500" fill="#FF7A18" fill-opacity="0.92" filter="url(#nxB8)">0</text><text class="nxLit" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" font-weight="500" fill="#FF9838" fill-opacity="0.96" filter="url(#nxB3)">0</text><text class="nxLit" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" font-weight="500" fill="url(#nxCore)" stroke="#FFE9C6" stroke-opacity="0.45" stroke-width="1.2">0</text><line x1="66" y1="298" x2="66" y2="360" stroke="#FF7A18" stroke-opacity="0.28" stroke-width="1.6"/><rect x="22" y="364" width="88" height="48" rx="8" fill="url(#nxBase)"/><rect x="17" y="359" width="98" height="9" rx="4.5" fill="#563319"/><rect x="22" y="372" width="88" height="3.5" fill="#D18E4C" fill-opacity="0.9"/><rect x="22" y="397" width="88" height="3" fill="#A6662C" fill-opacity="0.75"/><rect x="33" y="411" width="5" height="11" rx="1" fill="#8A5A30" fill-opacity="0.8"/><rect x="47" y="411" width="5" height="11" rx="1" fill="#8A5A30" fill-opacity="0.8"/><rect x="61" y="411" width="5" height="11" rx="1" fill="#8A5A30" fill-opacity="0.8"/><rect x="75" y="411" width="5" height="11" rx="1" fill="#8A5A30" fill-opacity="0.8"/><rect x="89" y="411" width="5" height="11" rx="1" fill="#8A5A30" fill-opacity="0.8"/></g><g id="nxT2" transform="translate(372 0)"><ellipse cx="66" cy="205" rx="74" ry="150" fill="url(#nxGlow)"/><ellipse cx="66" cy="446" rx="56" ry="16" fill="url(#nxRefl)"/><path d="M 66 6 C 29 6 12 29 12 62 L 12 340 C 12 356 22 366 36 372 L 96 372 C 110 366 120 356 120 340 L 120 62 C 120 29 103 6 66 6 Z" fill="url(#nxGlass)" stroke="#FFE2C4" stroke-opacity="0.24" stroke-width="1.5"/><rect x="19" y="70" width="94" height="266" fill="url(#nxMesh)" opacity="0.85"/><path d="M 30 80 C 24 88 22 100 22 114 L 22 322" fill="none" stroke="#FFFFFF" stroke-opacity="0.15" stroke-width="7" stroke-linecap="round"/><path d="M 44 30 C 54 22 72 20 84 24" fill="none" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="4" stroke-linecap="round"/><text class="nxGhost" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" fill="#FF9A55" fill-opacity="0.095">0</text><text class="nxGhost" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" fill="#FF9A55" fill-opacity="0.095">1</text><text class="nxGhost" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" fill="#FF9A55" fill-opacity="0.095">2</text><text class="nxGhost" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" fill="#FF9A55" fill-opacity="0.095">3</text><text class="nxGhost" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" fill="#FF9A55" fill-opacity="0.095">4</text><text class="nxGhost" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" fill="#FF9A55" fill-opacity="0.095">5</text><text class="nxGhost" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" fill="#FF9A55" fill-opacity="0.095">6</text><text class="nxGhost" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" fill="#FF9A55" fill-opacity="0.095">7</text><text class="nxGhost" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" fill="#FF9A55" fill-opacity="0.095">8</text><text class="nxGhost" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" fill="#FF9A55" fill-opacity="0.095">9</text><ellipse cx="66" cy="200" rx="42" ry="66" fill="url(#nxGlow)"/><text class="nxLit" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" font-weight="500" fill="#FF6A00" fill-opacity="0.62" filter="url(#nxB15)">0</text><text class="nxLit" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" font-weight="500" fill="#FF7A18" fill-opacity="0.92" filter="url(#nxB8)">0</text><text class="nxLit" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" font-weight="500" fill="#FF9838" fill-opacity="0.96" filter="url(#nxB3)">0</text><text class="nxLit" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" font-weight="500" fill="url(#nxCore)" stroke="#FFE9C6" stroke-opacity="0.45" stroke-width="1.2">0</text><line x1="66" y1="298" x2="66" y2="360" stroke="#FF7A18" stroke-opacity="0.28" stroke-width="1.6"/><rect x="22" y="364" width="88" height="48" rx="8" fill="url(#nxBase)"/><rect x="17" y="359" width="98" height="9" rx="4.5" fill="#563319"/><rect x="22" y="372" width="88" height="3.5" fill="#D18E4C" fill-opacity="0.9"/><rect x="22" y="397" width="88" height="3" fill="#A6662C" fill-opacity="0.75"/><rect x="33" y="411" width="5" height="11" rx="1" fill="#8A5A30" fill-opacity="0.8"/><rect x="47" y="411" width="5" height="11" rx="1" fill="#8A5A30" fill-opacity="0.8"/><rect x="61" y="411" width="5" height="11" rx="1" fill="#8A5A30" fill-opacity="0.8"/><rect x="75" y="411" width="5" height="11" rx="1" fill="#8A5A30" fill-opacity="0.8"/><rect x="89" y="411" width="5" height="11" rx="1" fill="#8A5A30" fill-opacity="0.8"/></g><g id="nxT3" transform="translate(520 0)"><ellipse cx="66" cy="205" rx="74" ry="150" fill="url(#nxGlow)"/><ellipse cx="66" cy="446" rx="56" ry="16" fill="url(#nxRefl)"/><path d="M 66 6 C 29 6 12 29 12 62 L 12 340 C 12 356 22 366 36 372 L 96 372 C 110 366 120 356 120 340 L 120 62 C 120 29 103 6 66 6 Z" fill="url(#nxGlass)" stroke="#FFE2C4" stroke-opacity="0.24" stroke-width="1.5"/><rect x="19" y="70" width="94" height="266" fill="url(#nxMesh)" opacity="0.85"/><path d="M 30 80 C 24 88 22 100 22 114 L 22 322" fill="none" stroke="#FFFFFF" stroke-opacity="0.15" stroke-width="7" stroke-linecap="round"/><path d="M 44 30 C 54 22 72 20 84 24" fill="none" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="4" stroke-linecap="round"/><text class="nxGhost" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" fill="#FF9A55" fill-opacity="0.095">0</text><text class="nxGhost" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" fill="#FF9A55" fill-opacity="0.095">1</text><text class="nxGhost" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" fill="#FF9A55" fill-opacity="0.095">2</text><text class="nxGhost" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" fill="#FF9A55" fill-opacity="0.095">3</text><text class="nxGhost" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" fill="#FF9A55" fill-opacity="0.095">4</text><text class="nxGhost" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" fill="#FF9A55" fill-opacity="0.095">5</text><text class="nxGhost" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" fill="#FF9A55" fill-opacity="0.095">6</text><text class="nxGhost" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" fill="#FF9A55" fill-opacity="0.095">7</text><text class="nxGhost" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" fill="#FF9A55" fill-opacity="0.095">8</text><text class="nxGhost" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" fill="#FF9A55" fill-opacity="0.095">9</text><ellipse cx="66" cy="200" rx="42" ry="66" fill="url(#nxGlow)"/><text class="nxLit" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" font-weight="500" fill="#FF6A00" fill-opacity="0.62" filter="url(#nxB15)">0</text><text class="nxLit" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" font-weight="500" fill="#FF7A18" fill-opacity="0.92" filter="url(#nxB8)">0</text><text class="nxLit" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" font-weight="500" fill="#FF9838" fill-opacity="0.96" filter="url(#nxB3)">0</text><text class="nxLit" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" font-weight="500" fill="url(#nxCore)" stroke="#FFE9C6" stroke-opacity="0.45" stroke-width="1.2">0</text><line x1="66" y1="298" x2="66" y2="360" stroke="#FF7A18" stroke-opacity="0.28" stroke-width="1.6"/><rect x="22" y="364" width="88" height="48" rx="8" fill="url(#nxBase)"/><rect x="17" y="359" width="98" height="9" rx="4.5" fill="#563319"/><rect x="22" y="372" width="88" height="3.5" fill="#D18E4C" fill-opacity="0.9"/><rect x="22" y="397" width="88" height="3" fill="#A6662C" fill-opacity="0.75"/><rect x="33" y="411" width="5" height="11" rx="1" fill="#8A5A30" fill-opacity="0.8"/><rect x="47" y="411" width="5" height="11" rx="1" fill="#8A5A30" fill-opacity="0.8"/><rect x="61" y="411" width="5" height="11" rx="1" fill="#8A5A30" fill-opacity="0.8"/><rect x="75" y="411" width="5" height="11" rx="1" fill="#8A5A30" fill-opacity="0.8"/><rect x="89" y="411" width="5" height="11" rx="1" fill="#8A5A30" fill-opacity="0.8"/></g><g id="nxT4" transform="translate(708 0)"><ellipse cx="66" cy="205" rx="74" ry="150" fill="url(#nxGlow)"/><ellipse cx="66" cy="446" rx="56" ry="16" fill="url(#nxRefl)"/><path d="M 66 6 C 29 6 12 29 12 62 L 12 340 C 12 356 22 366 36 372 L 96 372 C 110 366 120 356 120 340 L 120 62 C 120 29 103 6 66 6 Z" fill="url(#nxGlass)" stroke="#FFE2C4" stroke-opacity="0.24" stroke-width="1.5"/><rect x="19" y="70" width="94" height="266" fill="url(#nxMesh)" opacity="0.85"/><path d="M 30 80 C 24 88 22 100 22 114 L 22 322" fill="none" stroke="#FFFFFF" stroke-opacity="0.15" stroke-width="7" stroke-linecap="round"/><path d="M 44 30 C 54 22 72 20 84 24" fill="none" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="4" stroke-linecap="round"/><text class="nxGhost" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" fill="#FF9A55" fill-opacity="0.095">0</text><text class="nxGhost" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" fill="#FF9A55" fill-opacity="0.095">1</text><text class="nxGhost" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" fill="#FF9A55" fill-opacity="0.095">2</text><text class="nxGhost" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" fill="#FF9A55" fill-opacity="0.095">3</text><text class="nxGhost" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" fill="#FF9A55" fill-opacity="0.095">4</text><text class="nxGhost" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" fill="#FF9A55" fill-opacity="0.095">5</text><text class="nxGhost" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" fill="#FF9A55" fill-opacity="0.095">6</text><text class="nxGhost" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" fill="#FF9A55" fill-opacity="0.095">7</text><text class="nxGhost" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" fill="#FF9A55" fill-opacity="0.095">8</text><text class="nxGhost" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" fill="#FF9A55" fill-opacity="0.095">9</text><ellipse cx="66" cy="200" rx="42" ry="66" fill="url(#nxGlow)"/><text class="nxLit" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" font-weight="500" fill="#FF6A00" fill-opacity="0.62" filter="url(#nxB15)">0</text><text class="nxLit" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" font-weight="500" fill="#FF7A18" fill-opacity="0.92" filter="url(#nxB8)">0</text><text class="nxLit" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" font-weight="500" fill="#FF9838" fill-opacity="0.96" filter="url(#nxB3)">0</text><text class="nxLit" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" font-weight="500" fill="url(#nxCore)" stroke="#FFE9C6" stroke-opacity="0.45" stroke-width="1.2">0</text><line x1="66" y1="298" x2="66" y2="360" stroke="#FF7A18" stroke-opacity="0.28" stroke-width="1.6"/><rect x="22" y="364" width="88" height="48" rx="8" fill="url(#nxBase)"/><rect x="17" y="359" width="98" height="9" rx="4.5" fill="#563319"/><rect x="22" y="372" width="88" height="3.5" fill="#D18E4C" fill-opacity="0.9"/><rect x="22" y="397" width="88" height="3" fill="#A6662C" fill-opacity="0.75"/><rect x="33" y="411" width="5" height="11" rx="1" fill="#8A5A30" fill-opacity="0.8"/><rect x="47" y="411" width="5" height="11" rx="1" fill="#8A5A30" fill-opacity="0.8"/><rect x="61" y="411" width="5" height="11" rx="1" fill="#8A5A30" fill-opacity="0.8"/><rect x="75" y="411" width="5" height="11" rx="1" fill="#8A5A30" fill-opacity="0.8"/><rect x="89" y="411" width="5" height="11" rx="1" fill="#8A5A30" fill-opacity="0.8"/></g><g id="nxT5" transform="translate(856 0)"><ellipse cx="66" cy="205" rx="74" ry="150" fill="url(#nxGlow)"/><ellipse cx="66" cy="446" rx="56" ry="16" fill="url(#nxRefl)"/><path d="M 66 6 C 29 6 12 29 12 62 L 12 340 C 12 356 22 366 36 372 L 96 372 C 110 366 120 356 120 340 L 120 62 C 120 29 103 6 66 6 Z" fill="url(#nxGlass)" stroke="#FFE2C4" stroke-opacity="0.24" stroke-width="1.5"/><rect x="19" y="70" width="94" height="266" fill="url(#nxMesh)" opacity="0.85"/><path d="M 30 80 C 24 88 22 100 22 114 L 22 322" fill="none" stroke="#FFFFFF" stroke-opacity="0.15" stroke-width="7" stroke-linecap="round"/><path d="M 44 30 C 54 22 72 20 84 24" fill="none" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="4" stroke-linecap="round"/><text class="nxGhost" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" fill="#FF9A55" fill-opacity="0.095">0</text><text class="nxGhost" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" fill="#FF9A55" fill-opacity="0.095">1</text><text class="nxGhost" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" fill="#FF9A55" fill-opacity="0.095">2</text><text class="nxGhost" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" fill="#FF9A55" fill-opacity="0.095">3</text><text class="nxGhost" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" fill="#FF9A55" fill-opacity="0.095">4</text><text class="nxGhost" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" fill="#FF9A55" fill-opacity="0.095">5</text><text class="nxGhost" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" fill="#FF9A55" fill-opacity="0.095">6</text><text class="nxGhost" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" fill="#FF9A55" fill-opacity="0.095">7</text><text class="nxGhost" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" fill="#FF9A55" fill-opacity="0.095">8</text><text class="nxGhost" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" fill="#FF9A55" fill-opacity="0.095">9</text><ellipse cx="66" cy="200" rx="42" ry="66" fill="url(#nxGlow)"/><text class="nxLit" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" font-weight="500" fill="#FF6A00" fill-opacity="0.62" filter="url(#nxB15)">0</text><text class="nxLit" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" font-weight="500" fill="#FF7A18" fill-opacity="0.92" filter="url(#nxB8)">0</text><text class="nxLit" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" font-weight="500" fill="#FF9838" fill-opacity="0.96" filter="url(#nxB3)">0</text><text class="nxLit" x="66" y="239" text-anchor="middle" font-family="'Helvetica Neue', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="108" font-weight="500" fill="url(#nxCore)" stroke="#FFE9C6" stroke-opacity="0.45" stroke-width="1.2">0</text><line x1="66" y1="298" x2="66" y2="360" stroke="#FF7A18" stroke-opacity="0.28" stroke-width="1.6"/><rect x="22" y="364" width="88" height="48" rx="8" fill="url(#nxBase)"/><rect x="17" y="359" width="98" height="9" rx="4.5" fill="#563319"/><rect x="22" y="372" width="88" height="3.5" fill="#D18E4C" fill-opacity="0.9"/><rect x="22" y="397" width="88" height="3" fill="#A6662C" fill-opacity="0.75"/><rect x="33" y="411" width="5" height="11" rx="1" fill="#8A5A30" fill-opacity="0.8"/><rect x="47" y="411" width="5" height="11" rx="1" fill="#8A5A30" fill-opacity="0.8"/><rect x="61" y="411" width="5" height="11" rx="1" fill="#8A5A30" fill-opacity="0.8"/><rect x="75" y="411" width="5" height="11" rx="1" fill="#8A5A30" fill-opacity="0.8"/><rect x="89" y="411" width="5" height="11" rx="1" fill="#8A5A30" fill-opacity="0.8"/></g><g id="nxColon1" transform="translate(0 0)"><circle cx="344" cy="176" r="15" fill="#FF7A18" fill-opacity="0.55" filter="url(#nxB8)"/><circle cx="344" cy="176" r="5.5" fill="#FFC880"/><circle cx="344" cy="176" r="2.6" fill="#FFF0D6" fill-opacity="0.9"/><circle cx="344" cy="224" r="15" fill="#FF7A18" fill-opacity="0.55" filter="url(#nxB8)"/><circle cx="344" cy="224" r="5.5" fill="#FFC880"/><circle cx="344" cy="224" r="2.6" fill="#FFF0D6" fill-opacity="0.9"/></g><g id="nxColon2" transform="translate(0 0)"><circle cx="680" cy="176" r="15" fill="#FF7A18" fill-opacity="0.55" filter="url(#nxB8)"/><circle cx="680" cy="176" r="5.5" fill="#FFC880"/><circle cx="680" cy="176" r="2.6" fill="#FFF0D6" fill-opacity="0.9"/><circle cx="680" cy="224" r="15" fill="#FF7A18" fill-opacity="0.55" filter="url(#nxB8)"/><circle cx="680" cy="224" r="5.5" fill="#FFC880"/><circle cx="680" cy="224" r="2.6" fill="#FFF0D6" fill-opacity="0.9"/></g></svg></div>
+            <span class="hkMode" id="nxMode">24H</span>
+          </div>
+        </div>
+        <div class="hkFoot" id="nixieFoot"><span id="nixieWxSlot" class="hkWxSlot"></span></div>
+      </div>
+
+      <!-- 🕰 시계 모양 5종: 워드 클락 (한글 7×6 격자 · 초 점 4개) -->
+      <div id="qlockClock" class="hkClock off" role="img" aria-label="워드 클락">
+        <div class="hkBox" id="qlockBox">
+          <div class="hkIn" id="qlockIn">
+            <div class="qlBoard" id="qlBoard"><div class="qlRow"><span class="qlCell">오</span><span class="qlCell">전</span><span class="qlCell">후</span><span class="qlCell">한</span><span class="qlCell">두</span><span class="qlCell">세</span><span class="qlCell">네</span></div><div class="qlRow"><span class="qlCell">다</span><span class="qlCell">섯</span><span class="qlCell">여</span><span class="qlCell">섯</span><span class="qlCell">일</span><span class="qlCell">곱</span><span class="qlCell">여</span></div><div class="qlRow"><span class="qlCell">덟</span><span class="qlCell">아</span><span class="qlCell">홉</span><span class="qlCell">열</span><span class="qlCell">한</span><span class="qlCell">열</span><span class="qlCell">두</span></div><div class="qlRow"><span class="qlCell">시</span><span class="qlCell">정</span><span class="qlCell">각</span><span class="qlCell">이</span><span class="qlCell">십</span><span class="qlCell">삼</span><span class="qlCell">십</span></div><div class="qlRow"><span class="qlCell">사</span><span class="qlCell">십</span><span class="qlCell">오</span><span class="qlCell">십</span><span class="qlCell">일</span><span class="qlCell">이</span><span class="qlCell">삼</span></div><div class="qlRow"><span class="qlCell">사</span><span class="qlCell">오</span><span class="qlCell">육</span><span class="qlCell">칠</span><span class="qlCell">팔</span><span class="qlCell">구</span><span class="qlCell">분</span></div><div class="qlDots" id="qlDots"><span class="qlDot"></span><span class="qlDot"></span><span class="qlDot"></span><span class="qlDot"></span></div></div>
+          </div>
+        </div>
+        <div class="hkFoot" id="qlockFoot"><span id="qlockWxSlot" class="hkWxSlot"></span></div>
+      </div>
+
+      <!-- 🕰 시계 모양 8종: 보드 (딥 슬레이트 대시보드 — 시각·날씨 카드·D-Day/메모·일정·링 카드) -->
+      <div id="boardClock" class="hkClock off" role="group" aria-label="보드 시계">
+        <div class="hkBox" id="boardBox">
+          <div class="hkIn" id="boardIn">
+            <div class="bdTop">
+              <div class="bdTimeCol">
+                <div class="bdTimeRow"><span id="boardHM" class="bdHM">--:--</span><span id="boardSec" class="bdSec">:00</span></div>
+                <div class="bdBar"><span id="boardBarFill" class="bdBarFill"></span></div>
+                <div id="boardDate" class="bdDate">2026-12-27 SUN</div>
+              </div>
+              <button type="button" id="boardWxBtn" class="bdWxCard" aria-label="날씨 위치 바꾸기: 호평동 ↔ 문래동">
+                <span class="bdWxTop"><span class="bdMintBar"></span><span id="boardWxIco" class="bdWxIco" aria-hidden="true"></span></span>
+                <span id="boardWxTemp" class="bdWxTemp">--°</span>
+                <span id="boardWxL1" class="bdWxLine1">호평동 · 날씨 확인 중…</span>
+                <span id="boardWxL2" class="bdWxLine2"></span>
+              </button>
+            </div>
+            <div class="bdBot">
+              <button type="button" id="boardMemoBtn" class="bdCard bdMemoCard" aria-label="D-Day 편집">
+                <span class="bdCardPlus" aria-hidden="true">+</span>
+                <span class="bdMemoRow"><span class="bdRuleMint"></span><span id="boardDd" class="bdLines">D-Day</span></span>
+                <span class="bdMemoRow"><span class="bdRuleViolet"></span><span id="boardMemo" class="bdLines bdMemoText">메모 없음</span></span>
+              </button>
+              <button type="button" id="boardCalBtn" class="bdCard bdCalCard" aria-label="캘린더 탭 열기">
+                <span id="boardCalBody" class="bdCalBody"><span class="bdCalLock">캘린더 잠금됨 · 탭하여 열기</span></span>
+              </button>
+              <div class="bdCard bdRingCard">
+                <div class="bdRingWrap">
+                  <svg viewBox="0 0 140 140" width="140" height="140" aria-hidden="true" focusable="false"><circle cx="70" cy="70" r="56" fill="none" stroke="#2E3A47" stroke-width="12"/><circle id="boardRingArc" cx="70" cy="70" r="56" fill="none" stroke="#63D5B1" stroke-width="12" stroke-linecap="round" transform="rotate(-90 70 70)" stroke-dasharray="351.86" stroke-dashoffset="351.86"/></svg>
+                  <span id="boardRingPct" class="bdRingPct">0%</span>
+                </div>
+                <div class="bdRingBar"><span id="boardRingBarFill" class="bdRingBarFill"></span></div>
+                <span class="bdRingCap">오늘 진행률</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
       </div>
 
     </div>
@@ -1563,12 +1896,20 @@ body.th-lcd .czLcd .sg.on{ opacity:1; }
           <button type="button" class="cbtn tSoftBg tSub fsBtn" data-fs-tab="clock" data-fs="3">아주 크게</button>
         </span>
       </div>
-      <div class="ctlRow">
-        <span class="ctlGrp ctlNowrap" role="group" aria-label="시계 모양">
+      <div class="ctlRow" id="ctlStyleRow">
+        <span class="ctlGrp ctlWrap" role="group" aria-label="시계 모양">
           <span class="ctlLabel tMuted">시계 모양</span>
           <button type="button" class="cbtn tOn csBtn" data-cs="default">기본</button>
           <button type="button" class="cbtn tSoftBg tSub csBtn" data-cs="casio">카시오</button>
+          <button type="button" class="cbtn tSoftBg tSub csBtn" data-cs="flip">플립</button>
+          <button type="button" class="cbtn tSoftBg tSub csBtn" data-cs="mondaine">철도</button>
+          <button type="button" class="cbtn tSoftBg tSub csBtn" data-cs="braun">브라운</button>
+          <button type="button" class="cbtn tSoftBg tSub csBtn" data-cs="nixie">닉시</button>
+          <button type="button" class="cbtn tSoftBg tSub csBtn" data-cs="qlock">워드</button>
+          <button type="button" class="cbtn tSoftBg tSub csBtn" data-cs="board">보드</button>
         </span>
+      </div>
+      <div class="ctlRow">
         <span class="ctlGrp ctlNowrap">
           <span class="ctlLabel tMuted">테마</span>
           <button type="button" class="cbtn tOn thBtn" data-theme="amber">앰버</button>
@@ -1989,6 +2330,22 @@ body.th-lcd .czLcd .sg.on{ opacity:1; }
   /* ⌚ 카시오 전자시계: 요일 약어 + 7세그먼트 a~g 중 켜는 세그먼트(인라인 SVG polygon 순서 a,b,c,d,e,f,g) */
   var CZ_DAY = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
   var CZ_SEG = ['abcdef', 'bc', 'abged', 'abgcd', 'fgbc', 'afgcd', 'afgecd', 'abc', 'abcdefg', 'abcdfg'];
+  /* 🕰 시계 모양 5종(플립·스위스 철도·브라운·닉시·워드): 디자인 자연 크기(px) · 날씨 슬롯 · 글자 크기 배율 */
+  var HK_LIST = ['flip', 'mondaine', 'braun', 'nixie', 'qlock', 'board'];
+  var HK_BOX = { flip: [880, 516], mondaine: [600, 600], braun: [600, 600], nixie: [1024, 504], qlock: [696, 574], board: [960, 520] };
+  var HK_LEVELS = [0.72, 0.84, 0.93, 1.0];   /* 작게·보통·크게·아주 크게 → 시계 영역 최대 맞춤 배율 대비 */
+  var HK_EN_DAY = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+  var NX_XS6 = [36, 184, 372, 520, 708, 856];
+  var NX_XS4 = [224, 372, 520, 668];
+  var NX_COLON_OFF = 168;
+  /* 워드 클락 7×6 격자 (42칸) — 행 우선 인덱스 r*7+c.
+     원본 샘플 격자는 5분 단위 단어만 있어(육·칠·팔·구 없음) 임의의 분(예: 59분)을 정확히 읽을 수 없으므로,
+     같은 7×6 격자 틀 그대로 육·칠·팔·구를 포함한 정확 분 단어를 모두 담도록 글자판을 구성했다. */
+  var QL_HOUR = [[], [3], [4], [5], [6], [7, 8], [9, 10], [11, 12], [13, 14], [15, 16], [17], [17, 18], [19, 20]];
+  var QL_TENS = [[], [25], [24, 25], [26, 27], [28, 29], [30, 31]];
+  var QL_UNIT = [[], [32], [33], [34], [35], [36], [37], [38], [39], [40]];
+  var qlCellEls = null;
+  var qlDotEls = null;
   /* 번인 방지: 5분마다 옮겨 가는 위치(px). 화면 안쪽을 작게 돈다. */
   var BURN_OFFSETS = [[0, 0], [7, 4], [-7, 5], [6, -5], [-6, -4], [0, 5], [7, -3], [-8, 1]];
   var MAX_CUSTOM_MIN = 180;
@@ -2028,7 +2385,7 @@ body.th-lcd .czLcd .sg.on{ opacity:1; }
   /* ------------------------------------------------------------ 상태 */
   var clk = { h24: true, sec: true, dim: 0, burn: true };
   var theme = 'amber';
-  var clockStyle = 'default';   /* 'default' | 'casio' — 시계 모양 */
+  var clockStyle = 'default';   /* 'default' | 'casio' | 'flip' | 'mondaine' | 'braun' | 'nixie' | 'qlock' — 시계 모양 */
   var tab = 'clock';
   /* 🔤 탭별 글자 크기: 0 작게(fs-sm) · 1 보통(기본) · 2 크게(fs-lg) · 3 아주 크게(fs-xl) */
   var FONT_TABS = ['clock', 'timer', 'tools', 'radio', 'calendar'];
@@ -2078,6 +2435,7 @@ body.th-lcd .czLcd .sg.on{ opacity:1; }
         b.className = 'navBtn tSoftBg tSub';
       }
     }
+    if (name === 'clock') { lastClockKey = ''; renderClock(new Date()); layoutHkClock(); }
   }
 
   /* ------------------------------------------------------------ 🔤 탭별 글자 크기 */
@@ -2111,12 +2469,13 @@ body.th-lcd .czLcd .sg.on{ opacity:1; }
     var c = 'pane' + (active ? ' on' : '');
     var f = fsClassOf(fontScale[name]);
     if (f) c += ' ' + f;
-    if (name === 'clock' && clockStyle === 'casio') c += ' casio';
+    if (name === 'clock' && clockStyle !== 'default') c += ' ' + clockStyle;
     return c;
   }
   function applyFontScale(name) {
     var p = byId('pane-' + name);
     if (p) p.className = paneClass(name, tab === name);
+    if (name === 'clock') layoutHkClock();
     var btns = document.querySelectorAll('.fsBtn');
     for (var i = 0; i < btns.length; i++) {
       var b = btns[i];
@@ -2154,8 +2513,13 @@ body.th-lcd .czLcd .sg.on{ opacity:1; }
     lsSet(LS_CLOCK, JSON.stringify({ h24: clk.h24, sec: clk.sec, dim: clk.dim, burn: clk.burn }));
   }
 
-  /* ⌚ 시계 모양: 'default' | 'casio' — 잘못된 저장값은 'default'로 보정해 되돌려 저장한다 */
-  function normClockStyle(v) { return v === 'casio' ? 'casio' : 'default'; }
+  /* ⌚/🕰 시계 모양: 'default' | 'casio' | 'flip' | 'mondaine' | 'braun' | 'nixie' | 'qlock'
+     — 잘못된 저장값은 'default'로 보정해 되돌려 저장한다 */
+  function normClockStyle(v) {
+    if (v === 'default' || v === 'casio') return v;
+    for (var i = 0; i < HK_LIST.length; i++) { if (HK_LIST[i] === v) return v; }
+    return 'default';
+  }
   function loadClockStyle() {
     var raw = lsGet(LS_CLOCKSTYLE);
     clockStyle = normClockStyle(raw);
@@ -2168,16 +2532,23 @@ body.th-lcd .czLcd .sg.on{ opacity:1; }
     if (p) p.className = paneClass('clock', tab === 'clock');
     var cc = byId('casioClock');
     if (cc) cc.className = clockStyle === 'casio' ? 'czWrap' : 'czWrap off';
-    /* 날씨 상자는 한 벌만 두고(중복 id 없음) 모드에 따라 기본 시계 아래 ↔ 카시오 액정 안으로 옮긴다 */
+    for (var hi = 0; hi < HK_LIST.length; hi++) {
+      var he = byId(HK_LIST[hi] + 'Clock');
+      if (he) he.className = (clockStyle === HK_LIST[hi]) ? 'hkClock' : 'hkClock off';
+    }
+    /* 날씨 상자는 한 벌만 두고(중복 id 없음) 모드에 따라 기본 시계 아래 ↔ 카시오 액정 ↔ 5종 디자인 아래로 옮긴다 */
     var wxB = byId('wxBox');
-    var slot = byId(clockStyle === 'casio' ? 'czWxSlot' : 'clockShift');
+    var slotId = clockStyle === 'casio' ? 'czWxSlot' : ((clockStyle === 'default' || clockStyle === 'board') ? 'clockShift' : (clockStyle + 'WxSlot'));
+    var slot = byId(slotId);
     if (wxB && slot && wxB.parentNode !== slot) slot.appendChild(wxB);
     var bs = document.querySelectorAll('.csBtn');
     for (var i = 0; i < bs.length; i++) {
       bs[i].className = (bs[i].getAttribute('data-cs') === clockStyle) ? 'cbtn tOn csBtn' : 'cbtn tSoftBg tSub csBtn';
     }
+    applyHkSec();
     lastClockKey = '';
     renderClock(new Date());
+    layoutHkClock();
   }
   function czSetDigit(el, ch) {
     if (!el) return;
@@ -2213,6 +2584,258 @@ body.th-lcd .czLcd .sg.on{ opacity:1; }
     if (byId('czMain').getAttribute('aria-label') !== label) byId('czMain').setAttribute('aria-label', label);
   }
 
+  /* ------------------------------------------------------------ 🕰 시계 모양 5종 렌더 · 배율 */
+  function hkSetText(id, t) {
+    var e = byId(id);
+    if (e && e.textContent !== t) e.textContent = t;
+  }
+  function hkAngle(a) { return '' + (Math.round(a * 100) / 100); }
+  function hkRotate(id, ang) {
+    var e = byId(id);
+    if (!e) return;
+    var v = 'rotate(' + hkAngle(ang) + ' 300 300)';
+    if (e.getAttribute('transform') !== v) e.setAttribute('transform', v);
+  }
+  /* 초 표시 켬/끔을 5종 디자인에 반영(초 숨김 · 닉시 6관↔4관 재배치 · 워드 초 점 숨김) */
+  function applyHkSec() {
+    var fl = byId('flipSecRow');
+    if (fl) fl.style.display = clk.sec ? '' : 'none';
+    var ms = byId('mnSec');
+    if (ms) ms.style.display = clk.sec ? '' : 'none';
+    var bs = byId('brSec');
+    if (bs) bs.style.display = clk.sec ? '' : 'none';
+    var qd = byId('qlDots');
+    if (qd) qd.style.display = clk.sec ? '' : 'none';
+    var bsec = byId('boardSec');
+    if (bsec) bsec.style.display = clk.sec ? '' : 'none';
+    var xs = clk.sec ? NX_XS6 : NX_XS4;
+    for (var i = 0; i < 6; i++) {
+      var g = byId('nxT' + i);
+      if (!g) continue;
+      if (i >= 4 && !clk.sec) {
+        g.style.display = 'none';
+      } else {
+        g.style.display = '';
+        g.setAttribute('transform', 'translate(' + xs[i] + ' 0)');
+      }
+    }
+    var c2 = byId('nxColon2');
+    if (c2) c2.style.display = clk.sec ? '' : 'none';
+    var c1 = byId('nxColon1');
+    if (c1) c1.setAttribute('transform', 'translate(' + (clk.sec ? 0 : NX_COLON_OFF) + ' 0)');
+  }
+  function renderFlip(now, hh, mm, ss) {
+    var h12 = hh % 12;
+    if (h12 === 0) h12 = 12;
+    var dispH = clk.h24 ? pad2(hh) : pad2(h12);
+    var dispM = pad2(mm), dispS = pad2(ss);
+    hkSetText('flipHT', dispH); hkSetText('flipHB', dispH);
+    hkSetText('flipMT', dispM); hkSetText('flipMB', dispM);
+    hkSetText('flipST', dispS); hkSetText('flipSB', dispS);
+    hkSetText('flipPillAp', hh < 12 ? 'AM' : 'PM');
+    var pa = byId('flipPillAp'), p24 = byId('flipPill24');
+    if (pa) pa.className = clk.h24 ? 'flPill flPillDim' : 'flPill';
+    if (p24) p24.className = clk.h24 ? 'flPill' : 'flPill flPillDim';
+    var cl = byId('flipColon');
+    if (cl) cl.className = (ss % 2 === 0) ? 'flColon on' : 'flColon';
+    hkSetText('flipDay', HK_EN_DAY[now.getDay()] + ' · ' + pad2(now.getMonth() + 1) + '.' + pad2(now.getDate()));
+  }
+  function renderMondaine(now, hh, mm, ss) {
+    hkRotate('mnHour', (hh % 12) * 30 + mm * 0.5);
+    hkRotate('mnMin', mm * 6 + ss * 0.1);
+    hkRotate('mnSec', ss * 6);
+    hkSetText('mnMode', clk.h24 ? '24H' : (hh < 12 ? 'AM' : 'PM'));
+  }
+  function renderBraun(now, hh, mm, ss) {
+    hkRotate('brHour', (hh % 12) * 30 + mm * 0.5);
+    hkRotate('brMin', mm * 6 + ss * 0.1);
+    hkRotate('brSec', ss * 6);
+    hkSetText('brDate', HK_EN_DAY[now.getDay()] + ' ' + now.getDate());
+    hkSetText('brMode', clk.h24 ? '24H' : (hh < 12 ? 'AM' : 'PM'));
+  }
+  function renderNixie(now, hh, mm, ss) {
+    var d, h12 = hh % 12;
+    if (h12 === 0) h12 = 12;
+    if (clk.h24) d = pad2(hh) + pad2(mm) + pad2(ss);
+    else d = (h12 < 10 ? ' ' + h12 : '' + h12) + pad2(mm) + pad2(ss);
+    for (var i = 0; i < 6; i++) {
+      var g = byId('nxT' + i);
+      if (!g) continue;
+      var ch = d.charAt(i);
+      if (ch === ' ') ch = '';
+      var ts = g.getElementsByTagName('text');
+      for (var j = 0; j < ts.length; j++) {
+        var t = ts[j];
+        var cls = ' ' + (t.getAttribute('class') || '') + ' ';
+        if (cls.indexOf(' nxLit ') >= 0 && t.textContent !== ch) t.textContent = ch;
+      }
+    }
+    hkSetText('nxMode', clk.h24 ? '24H' : (hh < 12 ? 'AM' : 'PM'));
+  }
+  function renderQlock(now, hh, mm, ss) {
+    if (!qlCellEls) {
+      qlCellEls = document.querySelectorAll('#qlBoard .qlCell');
+      qlDotEls = document.querySelectorAll('#qlDots .qlDot');
+    }
+    var on = [], zi;
+    for (zi = 0; zi < 42; zi++) on.push(false);
+    on[0] = true;                       /* 오 */
+    on[hh < 12 ? 1 : 2] = true;         /* 전 / 후 */
+    var h12 = hh % 12;
+    if (h12 === 0) h12 = 12;
+    var hi = QL_HOUR[h12], a;
+    for (a = 0; a < hi.length; a++) on[hi[a]] = true;
+    on[21] = true;                      /* 시 */
+    if (mm === 0) {
+      on[22] = true; on[23] = true;     /* 정 각 */
+    } else {
+      var tens = Math.floor(mm / 10), unit = mm % 10;
+      var ti = QL_TENS[tens], ui = QL_UNIT[unit], b;
+      for (b = 0; b < ti.length; b++) on[ti[b]] = true;
+      for (b = 0; b < ui.length; b++) on[ui[b]] = true;
+      on[41] = true;                    /* 분 */
+    }
+    for (zi = 0; zi < qlCellEls.length; zi++) {
+      var cls2 = on[zi] ? 'qlCell on' : 'qlCell';
+      if (qlCellEls[zi].className !== cls2) qlCellEls[zi].className = cls2;
+    }
+    var full = Math.floor(ss / 15), rem = ss % 15;
+    for (zi = 0; zi < qlDotEls.length; zi++) {
+      var dc = (zi < full) ? 'qlDot on' : ((zi === full && rem > 0) ? 'qlDot half' : 'qlDot');
+      if (qlDotEls[zi].className !== dc) qlDotEls[zi].className = dc;
+    }
+  }
+  /* ------------------------------------------------------------ 🕰 보드 (딥 슬레이트 대시보드)
+     날씨는 기존 #wxBox 상태(wx)와 동기화(아이콘 SVG 는 #wxIcon 의 켜진 아이콘을 그대로 복사),
+     일정 카드는 calState(메모리)만 읽는다 — 잠금 상태면 일정 데이터는 DOM 에 전혀 나오지 않는다. */
+  var boardCardKey = '';
+  var BD_CAL_ICO = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><line x1="3.5" y1="10" x2="20.5" y2="10" stroke="currentColor" stroke-width="1.8"/><line x1="8" y1="3" x2="8" y2="6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><line x1="16" y1="3" x2="16" y2="6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+  function bdEsc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function boardEvWhen(e) {
+    var d = calDateObj(e.sDate);
+    var s = (d.getMonth() + 1) + '.' + d.getDate() + ' (' + CAL_WD[d.getDay()] + ')';
+    if (e.eDate && e.eDate !== e.sDate) s = calFmtShort(e.sDate) + '–' + calFmtShort(e.eDate);
+    if (!e.allDay && e.tStart) s += ' ' + e.tStart;
+    return s;
+  }
+  function renderBoardWeather() {
+    var loc = wxLocByKey(wx.loc);
+    var d = (wx.data && wx.data.loc === loc.key) ? wx.data : null;
+    var icoEl = byId('boardWxIco');
+    if (icoEl) {
+      var act = document.querySelector('#wxIcon .wxIco.on');
+      if (act) icoEl.innerHTML = act.innerHTML;
+    }
+    if (!d) {
+      hkSetText('boardWxTemp', '--°');
+      hkSetText('boardWxL1', loc.name + ' · ' + (wx.failed ? wxFailText(wx.err) : '날씨 확인 중…'));
+      hkSetText('boardWxL2', '');
+      return;
+    }
+    var ci = wxCodeInfo(d.code, d.isDay);
+    hkSetText('boardWxTemp', fmtDeg(d.temp));
+    hkSetText('boardWxL1', loc.name + ' · ' + ci.desc);
+    var l2 = '체감 ' + fmtDeg(d.feels);
+    if (d.tmin !== null && d.tmax !== null) l2 += ' · ' + fmtDeg(d.tmin) + '/' + fmtDeg(d.tmax);
+    if (wx.staleFlag || (new Date().getTime() - d.at) > wxStaleFor(d)) l2 += ' · 오래된 정보';
+    hkSetText('boardWxL2', l2);
+  }
+  function syncBoardCards() {
+    var ddEl = byId('boardDd'), memoEl = byId('boardMemo'), calEl = byId('boardCalBody');
+    if (!ddEl || !memoEl || !calEl) return;
+    var i, h, list = sortedDdays();
+    var ddKey = '';
+    for (i = 0; i < list.length; i++) ddKey += list[i].name + '|' + list[i].date + ';';
+    var memo = '';
+    var mi = byId('memoInput');
+    if (mi) memo = trim(mi.value || '');
+    if (!memo) memo = trim(lsGet(LS_MEMO) || '');
+    var calOn = !!calState.unlocked;
+    var up = calOn ? calUpcomingList() : [];
+    var calShow = up.length > 3 ? up.slice(0, 3) : up;
+    var calKey = calOn ? ('' + calState.fetchedAt + ';' + up.length) : 'lock';
+    for (i = 0; i < calShow.length; i++) calKey += ';' + calShow[i].sDate + '|' + calShow[i].tStart + '|' + calShow[i].title;
+    var key = ddKey + '#' + memo + '#' + calKey;
+    if (key === boardCardKey) return;
+    boardCardKey = key;
+    /* 1) 메모 / D-Day 카드 */
+    h = '';
+    var ddShown = 0;
+    for (i = 0; i < list.length && ddShown < 2; i++) {
+      var df = diffDays(list[i].date);
+      if (df !== null && df < 0) continue;
+      h += '<span class="bdLine">' + bdEsc(list[i].name) + '<em>' + bdEsc(ddLabel(df)) + '</em></span>';
+      ddShown++;
+    }
+    if (!h) h = '<span class="bdLine bdMuted">다가오는 D-Day 없음</span>';
+    ddEl.innerHTML = h;
+    memoEl.innerHTML = memo ? bdEsc(memo) : '<span class="bdMuted">메모 없음</span>';
+    /* 2) 일정 카드 — 잠금 상태면 일정 데이터 없이 안내 문구만 */
+    if (!calOn) {
+      calEl.innerHTML = '<span class="bdCalLock">캘린더 잠금됨 · 탭하여 열기</span>';
+    } else if (!calShow.length) {
+      calEl.innerHTML = '<span class="bdCalLock">다가오는 일정이 없어요</span>';
+    } else {
+      h = '';
+      for (i = 0; i < calShow.length; i++) {
+        var e = calShow[i];
+        h += '<span class="bdCalRow"><span class="bdCalIco">' + BD_CAL_ICO + '</span><span class="bdCalTxt"><span class="bdCalWhen">' +
+             bdEsc(boardEvWhen(e)) + '</span><span class="bdCalTitle">' + bdEsc(e.title) + '</span></span></span>';
+      }
+      if (up.length > calShow.length) h += '<span class="bdCalMore">+' + (up.length - calShow.length) + '개 더</span>';
+      calEl.innerHTML = h;
+    }
+  }
+  function renderBoard(now, hh, mm, ss) {
+    var h12 = hh % 12;
+    if (h12 === 0) h12 = 12;
+    var hm = clk.h24 ? (pad2(hh) + ':' + pad2(mm)) : ((h12 < 10 ? '0' + h12 : '' + h12) + ':' + pad2(mm));
+    hkSetText('boardHM', hm);
+    var secEl = byId('boardSec');
+    if (secEl) {
+      hkSetText('boardSec', ':' + pad2(ss));
+      secEl.style.display = clk.sec ? '' : 'none';
+    }
+    var bar = byId('boardBarFill');
+    if (bar) bar.style.width = (Math.round(ss / 60 * 1000) / 10) + '%';   /* 이번 분 60초 진행률 */
+    hkSetText('boardDate', now.getFullYear() + '-' + pad2(now.getMonth() + 1) + '-' + pad2(now.getDate()) + ' ' + HK_EN_DAY[now.getDay()]);
+    var frac = (hh * 3600 + mm * 60 + ss) / 86400;   /* 오늘 하루 진행률 */
+    hkSetText('boardRingPct', Math.floor(frac * 100) + '%');
+    var arc = byId('boardRingArc');
+    if (arc) arc.setAttribute('stroke-dashoffset', '' + (Math.round(351.86 * (1 - frac) * 100) / 100));
+    var rb = byId('boardRingBarFill');
+    if (rb) rb.style.width = (Math.round(frac * 1000) / 10) + '%';
+    syncBoardCards();
+  }
+  /* 5종 디자인 배율: 시계 영역(clockArea) 폭·높이에서 날씨 줄 높이를 뺀 공간에 디자인 자연 크기를 맞추고
+     탭 글자 크기(작게~아주 크게) 배율을 곱한다. 번인 방지 이동(±8px) 여유를 남긴다. */
+  function layoutHkClock() {
+    if (clockStyle === 'default' || clockStyle === 'casio') return;
+    var dim = HK_BOX[clockStyle];
+    if (!dim) return;
+    var ca = document.querySelector('.clockArea');
+    if (!ca) return;
+    var cw = ca.clientWidth, ch = ca.clientHeight;
+    if (cw < 60 || ch < 60) return;   /* 다른 탭이라 숨겨져 측정 불가 */
+    var box = byId(clockStyle + 'Box'), inn = byId(clockStyle + 'In');
+    var sl = byId(clockStyle + 'WxSlot');
+    if (!box || !inn) return;
+    var foot = sl ? sl.parentNode : null;
+    var fh = (foot && foot.offsetHeight) ? foot.offsetHeight : 0;
+    var aw = cw - 44, ah = ch - 24 - fh;
+    var fit = Math.min(aw / dim[0], ah / dim[1]);
+    if (!(fit > 0.05)) fit = 0.05;
+    var lv = fsLevel(fontScale.clock);
+    var sc = fit * HK_LEVELS[lv];
+    box.style.width = Math.floor(dim[0] * sc) + 'px';
+    box.style.height = Math.floor(dim[1] * sc) + 'px';
+    inn.style.webkitTransform = 'scale(' + sc + ')';
+    inn.style.transform = 'scale(' + sc + ')';
+  }
+  function onHkResize() { layoutHkClock(); }
+
   function applyTheme(name) {
     if (THEMES.indexOf(name) < 0) name = 'amber';
     theme = name;
@@ -2244,6 +2867,7 @@ body.th-lcd .czLcd .sg.on{ opacity:1; }
     byId('btnDday').className = 'cbtn tSoftBg tSub';
     byId('clockSec').className = clk.sec ? 'tMain clockSec' : 'tMain clockSec off';
     byId('czSecWrap').className = clk.sec ? 'czSecWrap' : 'czSecWrap off';
+    applyHkSec();
   }
 
   function applyBurn(ms) {
@@ -2290,6 +2914,12 @@ body.th-lcd .czLcd .sg.on{ opacity:1; }
     byId('clockDate').textContent = now.getFullYear() + '년 ' + (now.getMonth() + 1) + '월 ' +
       now.getDate() + '일 ' + WEEK[now.getDay()];
     if (clockStyle === 'casio') renderCasio(now, hh, mm, ss);
+    else if (clockStyle === 'flip') renderFlip(now, hh, mm, ss);
+    else if (clockStyle === 'mondaine') renderMondaine(now, hh, mm, ss);
+    else if (clockStyle === 'braun') renderBraun(now, hh, mm, ss);
+    else if (clockStyle === 'nixie') renderNixie(now, hh, mm, ss);
+    else if (clockStyle === 'qlock') renderQlock(now, hh, mm, ss);
+    else if (clockStyle === 'board') renderBoard(now, hh, mm, ss);
     applyBurn(now.getTime());
 
     var dkey = now.getFullYear() + '-' + now.getMonth() + '-' + now.getDate();
@@ -2395,6 +3025,8 @@ body.th-lcd .czLcd .sg.on{ opacity:1; }
       tempEl.textContent = '--°';
       setWxIcon('cloud');
       infoEl.textContent = loc.name + ' · ' + (wx.failed ? wxFailText(wx.err) : '날씨 확인 중…');
+      renderBoardWeather();
+      layoutHkClock();
       return;
     }
     var ci = wxCodeInfo(d.code, d.isDay);
@@ -2407,6 +3039,8 @@ body.th-lcd .czLcd .sg.on{ opacity:1; }
       parts.push(wx.staleFlag && wx.failed && wx.err ? ('오래된 정보 (' + wxErrTag(wx.err) + ')') : '오래된 정보');
     }
     infoEl.textContent = parts.join(' · ');
+    renderBoardWeather();
+    layoutHkClock();
   }
   function parseWxResponse(o, locKey) {
     if (!o || typeof o !== 'object') return null;
@@ -2954,6 +3588,7 @@ body.th-lcd .czLcd .sg.on{ opacity:1; }
     if (app) app.className = fsMode ? 'fsOn' : '';
     var b = byId('btnFs');
     if (b) b.textContent = fsMode ? '전체화면 해제' : '전체화면';
+    layoutHkClock();
   }
   function enterFullscreen() {
     if (fsMode) return;
@@ -4955,6 +5590,8 @@ body.th-lcd .czLcd .sg.on{ opacity:1; }
     });
     on(byId('btnDday'), 'click', openDdayModal);
     on(byId('btnFs'), 'click', enterFullscreen);
+    on(window, 'resize', onHkResize);
+    on(window, 'orientationchange', onHkResize);
     on(document, 'click', onFsDocClick, true);
     on(document, 'keydown', onFsKey);
     on(document, 'fullscreenchange', onFsChange);
@@ -5045,6 +5682,9 @@ body.th-lcd .czLcd .sg.on{ opacity:1; }
 
     on(byId('flash'), 'click', hideFlash);
     on(byId('wxTap'), 'click', toggleWxLoc);
+    on(byId('boardWxBtn'), 'click', toggleWxLoc);
+    on(byId('boardMemoBtn'), 'click', openDdayModal);
+    on(byId('boardCalBtn'), 'click', function () { showTab('calendar'); });
     on(byId('wxRefresh'), 'click', refreshWxNow);
     on(byId('newsRefresh'), 'click', refreshNewsNow);
     on(byId('nrBackTop'), 'click', closeNewsReader);
